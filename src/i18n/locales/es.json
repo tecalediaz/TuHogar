@@ -1,0 +1,231 @@
+{
+  "lang": { "es": "ES", "en": "EN", "switch": "Idioma" },
+  "brand": {
+    "tagline": "Alquileres con calidez y respaldo profesional",
+    "hours": "Lun a Vie 9:00–19:00 · Sáb 10:00–14:00"
+  },
+  "nav": {
+    "home": "Inicio",
+    "properties": "Propiedades",
+    "contact": "Contacto",
+    "consult": "Consultar",
+    "consultNow": "Consultar ahora",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "close": "Cerrar",
+    "main": "Principal",
+    "mobile": "Menú móvil"
+  },
+  "footer": {
+    "nav": "Navegación",
+    "office": "Oficina",
+    "viewProperties": "Ver propiedades",
+    "copyright": "© {{year}} {{name}}",
+    "designedBy": "Sitio web creado y diseñado por"
+  },
+  "a11y": {
+    "skipToContent": "Saltar al contenido principal"
+  },
+  "app": {
+    "loadingView": "Cargando vista…"
+  },
+  "preloader": {
+    "loading": "Cargando experiencia"
+  },
+  "hero": {
+    "title1": "Encontrá tu próximo",
+    "title2": "hogar en alquiler",
+    "subtitle": "Departamentos y casas seleccionadas con visitas coordinadas, contratos claros y acompañamiento humano. Experiencia premium, trato cercano.",
+    "ctaProperties": "Ver propiedades",
+    "ctaContact": "Contactanos",
+    "imageAlt": "Llaves con llavero en forma de casa sobre madera"
+  },
+  "stats": {
+    "aria": "Estadísticas",
+    "rentals": "Alquileres",
+    "market": "En el mercado",
+    "satisfaction": "Satisfacción",
+    "yearsSuffix": " años"
+  },
+  "featured": {
+    "title": "Propiedades destacadas",
+    "aria": "Propiedades destacadas",
+    "viewAll": "Explorar todas las propiedades"
+  },
+  "services": {
+    "title": "Acompañamos cada etapa del alquiler",
+    "items": {
+      "0": {
+        "title": "Tasación y pricing",
+        "body": "Analizamos comparables reales para posicionar tu alquiler con competitividad y sin sorpresas."
+      },
+      "1": {
+        "title": "Visitas guiadas",
+        "body": "Coordinamos agendas, perfil de inquilino y recorrido seguro con acompañamiento profesional."
+      },
+      "2": {
+        "title": "Contratos claros",
+        "body": "Modelos actualizados, cláusulas explicadas y revisión jurídica básica para mayor tranquilidad."
+      },
+      "3": {
+        "title": "Asesoramiento integral",
+        "body": "Del primer contacto a la entrega de llaves: mudanza, servicios y checklist de habitabilidad."
+      }
+    }
+  },
+  "howItWorks": {
+    "title": "Tres pasos, un solo equipo",
+    "steps": {
+      "0": {
+        "title": "Buscá",
+        "body": "Filtrá por zona, tipo y presupuesto. Guardá tus favoritas para comparar."
+      },
+      "1": {
+        "title": "Visitá",
+        "body": "Coordinamos recorridos presenciales o virtuales con información precisa."
+      },
+      "2": {
+        "title": "Mudate",
+        "body": "Cerramos contrato, checklist de entrega y soporte en la mudanza."
+      }
+    }
+  },
+  "testimonials": {
+    "title": "Historias reales de mudanzas felices",
+    "view": "Ver testimonio {{n}}",
+    "items": {
+      "0": {
+        "name": "Lucía Fernández",
+        "role": "Inquilina · Palermo",
+        "quote": "La visita fue puntual, la ficha coincidía con la propiedad y el contrato se entendió a la primera. Muy profesional."
+      },
+      "1": {
+        "name": "Martín Acosta",
+        "role": "Propietario · Vicente López",
+        "quote": "En dos semanas tuvimos candidatos serios y cerramos con garantías sólidas. Excelente comunicación."
+      },
+      "2": {
+        "name": "Valentina Ríos",
+        "role": "Inquilina · Belgrano",
+        "quote": "Amamos el detalle en la descripción y las fotos reales. Nos ahorró tiempo y viajes innecesarios."
+      },
+      "3": {
+        "name": "Diego Peralta",
+        "role": "Inquilino · Nordelta",
+        "quote": "Proceso transparente, sin letra chica y con acompañamiento post firma. Recomiendo totalmente."
+      }
+    }
+  },
+  "cta": {
+    "title": "¿Listo para coordinar una visita?",
+    "body": "Contanos qué estás buscando. Respondemos en menos de 24 hs hábiles con opciones a medida.",
+    "primary": "Dejanos tu consulta",
+    "secondary": "Ver catálogo"
+  },
+  "home": {
+    "metaTitle": "{{brand}} · Alquileres premium en CABA y GBA",
+    "metaDescription": "Departamentos y casas en alquiler con visitas coordinadas, contratos claros y acompañamiento profesional."
+  },
+  "properties": {
+    "metaTitle": "Propiedades · {{brand}}",
+    "metaDescription": "Catálogo de departamentos y casas en alquiler con mapa interactivo y filtros por zona y precio.",
+    "results_one": "{{count}} resultado",
+    "results_other": "{{count}} resultados",
+    "onMap": " en el mapa",
+    "tabList": "Lista",
+    "tabMap": "Mapa",
+    "tabAria": "Vista del catálogo",
+    "emptyTitle": "No hay propiedades con esos filtros",
+    "emptyBody": "Probá ampliar el rango de precio o limpiar la zona."
+  },
+  "filters": {
+    "label": "Filtros",
+    "title": "Encontrá tu próximo alquiler",
+    "clear": "Limpiar",
+    "type": "Tipo",
+    "zone": "Zona",
+    "rooms": "Ambientes",
+    "sort": "Ordenar",
+    "priceMin": "Precio mín.",
+    "priceMax": "Precio máx.",
+    "priceUnit": "(ARS/mes)",
+    "all": "Todos",
+    "allZones": "Todas las zonas",
+    "typeApartment": "Departamento",
+    "typeHouse": "Casa",
+    "roomsStudio": "Monoambiente",
+    "roomsN": "{{n}} ambientes",
+    "rooms4plus": "4 o más",
+    "sortRecent": "Más recientes",
+    "sortPriceAsc": "Precio menor",
+    "sortPriceDesc": "Precio mayor",
+    "urlNote": "Los filtros se reflejan en la URL para compartir resultados. Datos de demostración."
+  },
+  "property": {
+    "typeApartment": "Depto",
+    "typeApartmentFull": "Departamento",
+    "typeHouse": "Casa",
+    "roomsShort": "{{rooms}} amb. · {{sqm}} m² · {{beds}} dorm.",
+    "perMonth": "/ mes",
+    "breadcrumbHome": "Inicio",
+    "breadcrumbProperties": "Propiedades",
+    "inquire": "Consultar por esta propiedad",
+    "backToList": "Volver al listado",
+    "description": "Descripción",
+    "location": "Ubicación aproximada",
+    "similarBadge": "Te puede interesar",
+    "similarTitle": "Propiedades similares",
+    "similarLink": "Ver catálogo completo",
+    "specs": {
+      "sqm": "Superficie",
+      "rooms": "Ambientes",
+      "bedrooms": "Dormitorios",
+      "bathrooms": "Baños",
+      "parking": "Cochera",
+      "pets": "Mascotas",
+      "expenses": "Expensas",
+      "yes": "Sí",
+      "no": "No",
+      "petsAllowed": "Permitidas",
+      "na": "N/A"
+    }
+  },
+  "contact": {
+    "metaTitle": "Contacto · {{brand}}",
+    "metaDescription": "Enviá tu consulta sobre alquileres. Respondemos en menos de 24 hs hábiles.",
+    "badge": "Contacto",
+    "title": "Hablemos de tu próximo hogar",
+    "intro": "Completá el formulario con tu consulta.",
+    "office": "Oficina central",
+    "quickCall": "Llamar",
+    "quickEmail": "Email",
+    "name": "Nombre y apellido",
+    "email": "Email",
+    "phone": "Teléfono",
+    "phonePlaceholder": "Ej. 11 2345 6789",
+    "property": "Propiedad (opcional)",
+    "generalInquiry": "Consulta general",
+    "message": "Mensaje",
+    "submit": "Enviar consulta",
+    "submitting": "Enviando…",
+    "success": "¡Listo! Te respondemos a la brevedad (demo sin envío real).",
+    "successTitle": "¡Consulta enviada!",
+    "successSubtitle": "Recibimos tu mensaje. Te respondemos en menos de 24 hs hábiles.",
+    "successNote": "Demo: no se envía un email real.",
+    "successClose": "Enviar otra consulta",
+    "progress": {
+      "title": "Estamos procesando tu consulta",
+      "validating": "Revisamos tus datos",
+      "sending": "Enviamos tu mensaje",
+      "confirming": "Confirmamos el envío"
+    },
+    "error": "No pudimos enviar la consulta. Intentá de nuevo.",
+    "validation": {
+      "nameMin": "Ingresá al menos 2 caracteres",
+      "email": "Email inválido",
+      "phoneRequired": "Requerido",
+      "phoneMin": "Teléfono con al menos 10 dígitos",
+      "messageMin": "Contanos un poco más (10 caracteres mín.)"
+    }
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "lang": { "es": "ES", "en": "EN", "switch": "Language" },
+  "brand": {
+    "tagline": "Rentals with warmth and professional support",
+    "hours": "Mon–Fri 9:00 AM–7:00 PM · Sat 10:00 AM–2:00 PM"
+  },
+  "nav": {
+    "home": "Home",
+    "properties": "Properties",
+    "contact": "Contact",
+    "consult": "Inquire",
+    "consultNow": "Inquire now",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "close": "Close",
+    "main": "Main",
+    "mobile": "Mobile menu"
+  },
+  "footer": {
+    "nav": "Navigation",
+    "office": "Office",
+    "viewProperties": "View properties",
+    "copyright": "© {{year}} {{name}}",
+    "designedBy": "Website created and designed by"
+  },
+  "a11y": {
+    "skipToContent": "Skip to main content"
+  },
+  "app": {
+    "loadingView": "Loading page…"
+  },
+  "preloader": {
+    "loading": "Loading experience"
+  },
+  "hero": {
+    "title1": "Find your next",
+    "title2": "rental home",
+    "subtitle": "Curated apartments and houses with scheduled viewings, clear leases and human support. Premium experience, personal care.",
+    "ctaProperties": "Browse properties",
+    "ctaContact": "Contact us",
+    "imageAlt": "Keys with house-shaped keychain on wood"
+  },
+  "stats": {
+    "aria": "Statistics",
+    "rentals": "Rentals",
+    "market": "Years in market",
+    "satisfaction": "Satisfaction",
+    "yearsSuffix": " years"
+  },
+  "featured": {
+    "title": "Featured properties",
+    "aria": "Featured properties",
+    "viewAll": "Explore all properties"
+  },
+  "services": {
+    "title": "We support every stage of your rental",
+    "items": {
+      "0": {
+        "title": "Valuation & pricing",
+        "body": "We analyze real comparables to position your rental competitively and transparently."
+      },
+      "1": {
+        "title": "Guided viewings",
+        "body": "We coordinate schedules, tenant profile and safe tours with professional support."
+      },
+      "2": {
+        "title": "Clear contracts",
+        "body": "Updated templates, explained clauses and basic legal review for peace of mind."
+      },
+      "3": {
+        "title": "End-to-end advice",
+        "body": "From first contact to key handover: moving, utilities and habitability checklist."
+      }
+    }
+  },
+  "howItWorks": {
+    "title": "Three steps, one team",
+    "steps": {
+      "0": {
+        "title": "Search",
+        "body": "Filter by area, type and budget. Save favorites to compare."
+      },
+      "1": {
+        "title": "Visit",
+        "body": "We arrange in-person or virtual tours with accurate information."
+      },
+      "2": {
+        "title": "Move in",
+        "body": "We close the lease, handover checklist and moving support."
+      }
+    }
+  },
+  "testimonials": {
+    "title": "Real stories from happy moves",
+    "view": "View testimonial {{n}}",
+    "items": {
+      "0": {
+        "name": "Lucía Fernández",
+        "role": "Tenant · Palermo",
+        "quote": "The viewing was on time, the listing matched the property and the contract was clear from day one. Very professional."
+      },
+      "1": {
+        "name": "Martín Acosta",
+        "role": "Owner · Vicente López",
+        "quote": "Within two weeks we had serious applicants and closed with solid guarantees. Excellent communication."
+      },
+      "2": {
+        "name": "Valentina Ríos",
+        "role": "Tenant · Belgrano",
+        "quote": "We loved the detail in the description and real photos. It saved us time and unnecessary trips."
+      },
+      "3": {
+        "name": "Diego Peralta",
+        "role": "Tenant · Nordelta",
+        "quote": "Transparent process, no fine print and support after signing. Highly recommend."
+      }
+    }
+  },
+  "cta": {
+    "title": "Ready to schedule a viewing?",
+    "body": "Tell us what you're looking for. We reply within 24 business hours with tailored options.",
+    "primary": "Send your inquiry",
+    "secondary": "View catalog"
+  },
+  "home": {
+    "metaTitle": "{{brand}} · Premium rentals in Buenos Aires",
+    "metaDescription": "Apartments and houses for rent with scheduled viewings, clear leases and professional support."
+  },
+  "properties": {
+    "metaTitle": "Properties · {{brand}}",
+    "metaDescription": "Catalog of apartments and houses for rent with interactive map and filters by area and price.",
+    "results_one": "{{count}} result",
+    "results_other": "{{count}} results",
+    "onMap": " on the map",
+    "tabList": "List",
+    "tabMap": "Map",
+    "tabAria": "Catalog view",
+    "emptyTitle": "No properties match these filters",
+    "emptyBody": "Try widening the price range or clearing the area."
+  },
+  "filters": {
+    "label": "Filters",
+    "title": "Find your next rental",
+    "clear": "Clear",
+    "type": "Type",
+    "zone": "Area",
+    "rooms": "Rooms",
+    "sort": "Sort by",
+    "priceMin": "Min. price",
+    "priceMax": "Max. price",
+    "priceUnit": "(ARS/mo)",
+    "all": "All",
+    "allZones": "All areas",
+    "typeApartment": "Apartment",
+    "typeHouse": "House",
+    "roomsStudio": "Studio",
+    "roomsN": "{{n}} rooms",
+    "rooms4plus": "4+",
+    "sortRecent": "Newest",
+    "sortPriceAsc": "Lowest price",
+    "sortPriceDesc": "Highest price",
+    "urlNote": "Filters are reflected in the URL for sharing results. Demo data."
+  },
+  "property": {
+    "typeApartment": "Apt",
+    "typeApartmentFull": "Apartment",
+    "typeHouse": "House",
+    "roomsShort": "{{rooms}} rm · {{sqm}} m² · {{beds}} bed",
+    "perMonth": "/ mo",
+    "breadcrumbHome": "Home",
+    "breadcrumbProperties": "Properties",
+    "inquire": "Inquire about this property",
+    "backToList": "Back to listings",
+    "description": "Description",
+    "location": "Approximate location",
+    "similarBadge": "You may also like",
+    "similarTitle": "Similar properties",
+    "similarLink": "View full catalog",
+    "specs": {
+      "sqm": "Area",
+      "rooms": "Rooms",
+      "bedrooms": "Bedrooms",
+      "bathrooms": "Bathrooms",
+      "parking": "Parking",
+      "pets": "Pets",
+      "expenses": "HOA fees",
+      "yes": "Yes",
+      "no": "No",
+      "petsAllowed": "Allowed",
+      "na": "N/A"
+    }
+  },
+  "contact": {
+    "metaTitle": "Contact · {{brand}}",
+    "metaDescription": "Send your rental inquiry. We reply within 24 business hours.",
+    "badge": "Contact",
+    "title": "Let's talk about your next home",
+    "intro": "Fill out the form with your inquiry.",
+    "office": "Main office",
+    "quickCall": "Call",
+    "quickEmail": "Email",
+    "name": "Full name",
+    "email": "Email",
+    "phone": "Phone",
+    "phonePlaceholder": "e.g. 11 2345 6789",
+    "property": "Property (optional)",
+    "generalInquiry": "General inquiry",
+    "message": "Message",
+    "submit": "Send inquiry",
+    "submitting": "Sending…",
+    "success": "Done! We'll get back to you shortly (demo — no real email sent).",
+    "successTitle": "Inquiry sent!",
+    "successSubtitle": "We received your message and will reply within 24 business hours.",
+    "successNote": "Demo: no real email is sent.",
+    "successClose": "Send another inquiry",
+    "progress": {
+      "title": "Processing your inquiry",
+      "validating": "Checking your details",
+      "sending": "Sending your message",
+      "confirming": "Confirming delivery"
+    },
+    "error": "We couldn't send your inquiry. Please try again.",
+    "validation": {
+      "nameMin": "Enter at least 2 characters",
+      "email": "Invalid email",
+      "phoneRequired": "Required",
+      "phoneMin": "Phone must have at least 10 digits",
+      "messageMin": "Tell us a bit more (10 characters minimum)"
+    }
+  }
+}

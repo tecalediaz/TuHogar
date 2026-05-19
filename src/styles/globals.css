@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Blanco Crema — fondos principales */
+  --color-cream: #faf6f0;
+  /* Beige Arena — fondos claros, tarjetas */
+  --color-sand: #ede4d5;
+  /* Marrón Chocolate — logo, títulos */
+  --color-chocolate: #3c2f2f;
+  /* Negro Carbón — textos fuertes, fondos oscuros */
+  --color-carbon: #1c1c1c;
+  /* Dorado Cálido — CTA, acentos */
+  --color-gold: #d4a017;
+  --color-gold-dark: #b8860b;
+  /* Marrón Claro — subtítulos, separadores */
+  --color-muted: #8c6f5e;
+  --color-surface: #ffffff;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-carbon font-sans antialiased;
+  }
+
+  .font-display {
+    @apply text-chocolate;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Leaflet warm tile overlay */
+.leaflet-warm-tiles .leaflet-tile-pane {
+  filter: sepia(0.08) saturate(0.95) hue-rotate(5deg) brightness(1.02);
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+}
