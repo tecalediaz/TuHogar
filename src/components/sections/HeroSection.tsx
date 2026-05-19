@@ -91,7 +91,7 @@ export function HeroSection() {
         <div ref={media} className="relative">
           <div className="absolute -left-10 -top-10 h-40 w-40 rounded-full bg-gold/15 blur-3xl" />
           <div className="absolute -bottom-16 -right-6 h-52 w-52 rounded-full bg-chocolate/20 blur-3xl" />
-          <div className="relative overflow-hidden rounded-[2rem] ring-1 ring-black/10 shadow-[0_40px_120px_-50px_rgba(60,47,47,0.65)]">
+          <div className="relative overflow-hidden rounded-[2rem] ring-1 ring-edge-strong shadow-[0_40px_120px_-50px_rgba(60,47,47,0.65)]">
             <div className="aspect-[4/5] w-full sm:aspect-[5/6]">
               <img
                 src={heroImg}
@@ -101,7 +101,7 @@ export function HeroSection() {
                 decoding="async"
               />
             </div>
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-carbon/25 via-transparent to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-ink/25 via-transparent to-transparent" />
           </div>
         </div>
       </div>

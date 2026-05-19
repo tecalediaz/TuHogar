@@ -66,7 +66,7 @@ export function HowItWorksSection() {
             aria-hidden
           />
           {STEP_KEYS.map((key, i) => (
-            <article key={key} data-step className="relative rounded-3xl border border-black/5 bg-surface p-8 shadow-sm">
+            <article key={key} data-step className="relative rounded-3xl border border-edge bg-surface p-8 shadow-sm">
               <div className="mb-6 flex items-center gap-4">
                 <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold text-lg font-display text-cream">
                   {i + 1}

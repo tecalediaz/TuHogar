@@ -150,7 +150,7 @@ export function StatsSection() {
   const marqueeItems = [...stats, ...stats]
 
   return (
-    <section ref={root} className="border-y border-black/5 bg-cream py-8 md:py-20">
+    <section ref={root} className="border-y border-edge bg-cream py-8 md:py-20">
       <div
         className="overflow-hidden md:hidden"
         aria-label={t('stats.aria')}

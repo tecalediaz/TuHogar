@@ -11,7 +11,7 @@ export function PropertyGallery({ property }: { property: Property }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="group relative block w-full overflow-hidden rounded-3xl text-left ring-1 ring-black/5"
+        className="group relative block w-full overflow-hidden rounded-3xl text-left ring-1 ring-edge"
       >
         <div className="aspect-[16/10] w-full">
           <img
@@ -45,7 +45,7 @@ export function PropertyGallery({ property }: { property: Property }) {
 
       {open ? (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-carbon/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/80 p-4 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-label="Galería ampliada"

@@ -1,12 +1,14 @@
 ﻿import gsap from 'gsap'
-import { useLayoutEffect, useState } from 'react'
-import { useTranslation } from 'react-i18next'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { brand } from '../../config/brand'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 const KEY = 'raiz_preloader_seen'
 
 export function Preloader() {
-  const { t } = useTranslation()
+  const reduced = useReducedMotion()
+  const panelRef = useRef<HTMLDivElement>(null)
+  const barRef = useRef<HTMLDivElement>(null)
   const [show, setShow] = useState(() => {
     if (typeof sessionStorage === 'undefined') return true
     return !sessionStorage.getItem(KEY)
@@ -14,34 +16,56 @@ export function Preloader() {
 
   useLayoutEffect(() => {
     if (!show) return
-    const tl = gsap.timeline({ onComplete: () => setShow(false) })
-    tl.fromTo('.raiz-preload-mark', { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.55, ease: 'back.out(1.6)' })
-    tl.to('.raiz-preload-mark', { y: -6, duration: 0.45, ease: 'sine.inOut', yoyo: true, repeat: 1 })
-    tl.to('.raiz-preload-panel', { autoAlpha: 0, duration: 0.45, ease: 'power2.inOut' }, '+=0.05')
-    tl.add(() => {
+
+    const panel = panelRef.current
+    const bar = barRef.current
+    if (!panel || !bar) return
+
+    const finish = () => {
       sessionStorage.setItem(KEY, '1')
-    })
+      setShow(false)
+    }
+
+    if (reduced) {
+      gsap.set(bar, { scaleX: 1 })
+      gsap.to(panel, { autoAlpha: 0, duration: 0.2, onComplete: finish })
+      return
+    }
+
+    gsap.set(bar, { scaleX: 0, transformOrigin: 'left center' })
+
+    const tl = gsap.timeline()
+    tl.to(bar, { scaleX: 1, duration: 1.15, ease: 'power2.inOut' })
+    tl.to(panel, { autoAlpha: 0, duration: 0.4, ease: 'power2.inOut' }, '-=0.08')
+    tl.add(finish)
+
     return () => {
       tl.kill()
     }
-  }, [show])
+  }, [show, reduced])
 
   if (!show) return null
 
   return (
     <div
-      className="raiz-preload-panel fixed inset-0 z-[200] flex items-center justify-center bg-cream"
+      ref={panelRef}
+      className="fixed inset-0 z-[200] flex flex-col items-center justify-center gap-6 bg-cream px-6"
       aria-busy="true"
-      aria-live="polite"
+      aria-label={brand.name}
     >
-      <div className="raiz-preload-mark flex flex-col items-center gap-5">
-        <img
-          src={brand.assets.favicon}
-          alt=""
-          className="h-16 w-16 rounded-2xl shadow-[0_20px_60px_-30px_rgba(212,160,23,0.85)]"
-        />
-        <img src={brand.assets.logo} alt={brand.name} className="h-9 w-auto max-w-[min(100%,280px)]" />
-        <p className="text-xs font-semibold uppercase tracking-[0.35em] text-muted">{t('preloader.loading')}</p>
+      <img
+        src={brand.assets.logo}
+        alt={brand.name}
+        className="h-9 w-auto max-w-[min(100%,240px)] sm:h-10"
+      />
+      <div
+        className="h-1 w-44 max-w-[70vw] overflow-hidden rounded-full bg-sand sm:w-52"
+        role="progressbar"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-label="Cargando"
+      >
+        <div ref={barRef} className="block h-full w-full rounded-full bg-gold" />
       </div>
     </div>
   )

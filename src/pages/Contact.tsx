@@ -30,7 +30,7 @@ const fieldClass =
 
 const labelClass = 'flex min-w-0 flex-col gap-1.5 text-sm font-medium text-carbon sm:gap-2'
 
-const cardClass = 'rounded-3xl border border-black/5 bg-surface shadow-sm'
+const cardClass = 'rounded-3xl border border-edge bg-surface shadow-sm'
 
 type FormValues = {
   name: string
@@ -171,13 +171,13 @@ export default function Contact() {
               </a>
               <a
                 href={`mailto:${brand.email}`}
-                className="flex min-h-11 items-center justify-center rounded-xl border border-black/10 bg-cream px-3 text-center text-sm font-semibold text-carbon transition hover:border-gold/40"
+                className="flex min-h-11 items-center justify-center rounded-xl border border-edge-strong bg-cream px-3 text-center text-sm font-semibold text-carbon transition hover:border-gold/40"
               >
                 {t('contact.quickEmail')}
               </a>
             </div>
 
-            <div className="rounded-2xl border border-black/5 bg-cream/80 p-4 sm:p-5">
+            <div className="rounded-2xl border border-edge bg-cream/80 p-4 sm:p-5">
               <p className="text-sm font-semibold text-carbon">{t('contact.office')}</p>
               <p className="mt-2 text-sm leading-relaxed text-muted">{brand.address}</p>
               <p className="mt-1.5 text-sm text-muted">{t('brand.hours')}</p>
@@ -275,7 +275,7 @@ export default function Contact() {
                 />
               </FormFieldShell>
 
-              <div className="sticky bottom-0 z-[1] -mx-4 border-t border-black/5 bg-surface/95 px-4 py-3 backdrop-blur-md supports-[padding:max(0px)]:pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:backdrop-blur-none">
+              <div className="sticky bottom-0 z-[1] -mx-4 border-t border-edge bg-surface/95 px-4 py-3 backdrop-blur-md supports-[padding:max(0px)]:pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:backdrop-blur-none">
                 <Button type="submit" className="w-full justify-center py-3 text-base" disabled={isBusy}>
                   {isBusy ? t('contact.submitting') : t('contact.submit')}
                 </Button>

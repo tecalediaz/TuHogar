@@ -8,10 +8,10 @@ export function buttonClass(variant: Variant = 'primary', extra?: string) {
     variant === 'primary' &&
       'bg-gold text-carbon shadow-[0_10px_30px_-12px_rgba(212,160,23,0.65)] hover:bg-gold-dark',
     variant === 'secondary' &&
-      'bg-chocolate text-cream hover:brightness-110 focus-visible:outline-chocolate',
+      'bg-chocolate text-ivory hover:brightness-110 focus-visible:outline-chocolate',
     variant === 'ghost' && 'bg-transparent text-carbon hover:bg-sand/80',
     variant === 'outline' &&
-      'border border-gold/40 bg-surface text-carbon hover:border-gold hover:bg-sand/50',
+      'border border-gold/40 bg-surface text-carbon hover:border-gold hover:bg-sand/50 dark:hover:bg-chocolate/40',
     extra,
   )
 }

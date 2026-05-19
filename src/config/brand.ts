@@ -3,6 +3,7 @@
  * Paleta (tokens en `src/styles/globals.css`):
  * - chocolate #3C2F2F · carbon #1C1C1C · gold #D4A017
  * - sand #EDE4D5 · cream #FAF6F0 · muted #8C6F5E
+ * Modo oscuro: tokens semánticos en `globals.css` (clase `.dark` en `<html>`).
  */
 export const brand = {
   name: 'TuHogar',

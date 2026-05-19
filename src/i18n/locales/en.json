@@ -1,5 +1,10 @@
 {
   "lang": { "es": "ES", "en": "EN", "switch": "Language" },
+  "theme": {
+    "toggle": "Switch light or dark theme",
+    "light": "Light mode",
+    "dark": "Dark mode"
+  },
   "brand": {
     "tagline": "Rentals with warmth and professional support",
     "hours": "Mon–Fri 9:00 AM–7:00 PM · Sat 10:00 AM–2:00 PM"

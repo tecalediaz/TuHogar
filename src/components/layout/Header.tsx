@@ -6,8 +6,11 @@ import { useTranslation } from 'react-i18next'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { buttonClass } from '../../lib/buttonClass'
 import { brand } from '../../config/brand'
+import { useTheme } from '../../context/ThemeProvider'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { headerNavTheme } from '../../lib/headerNavTheme'
 import { LanguageSwitcher } from './LanguageSwitcher'
+import { ThemeToggle } from './ThemeToggle'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -21,6 +24,8 @@ function navLinkClass(compact: boolean, isActive: boolean) {
 
 export function Header() {
   const { t } = useTranslation()
+  const { theme } = useTheme()
+  const navColors = headerNavTheme[theme]
   const [open, setOpen] = useState(false)
   const [compact, setCompact] = useState(false)
   const shellRef = useRef<HTMLDivElement | null>(null)
@@ -76,11 +81,9 @@ export function Header() {
           paddingBottom: scrolled ? 10 : 12,
           paddingLeft: scrolled ? 16 : 18,
           paddingRight: scrolled ? 16 : 18,
-          boxShadow: scrolled
-            ? '0 8px 32px -12px rgba(28,28,28,0.22)'
-            : '0 4px 20px -8px rgba(28,28,28,0.12)',
-          borderColor: scrolled ? 'rgba(0,0,0,0.05)' : 'rgba(0,0,0,0)',
-          backgroundColor: scrolled ? 'rgba(250,246,240,0.8)' : 'rgba(250,246,240,0.7)',
+          boxShadow: scrolled ? navColors.boxShadowScrolled : navColors.boxShadow,
+          borderColor: scrolled ? navColors.borderColor : navColors.borderColorInitial,
+          backgroundColor: scrolled ? navColors.backgroundColorScrolled : navColors.backgroundColor,
         })
       }
       const onScroll = () => applyReduced(window.scrollY > 72)
@@ -97,9 +100,9 @@ export function Header() {
         paddingRight: 18,
         borderWidth: 1,
         borderStyle: 'solid',
-        borderColor: 'rgba(0,0,0,0)',
-        backgroundColor: 'rgba(250,246,240,0.7)',
-        boxShadow: '0 4px 20px -8px rgba(28,28,28,0.12)',
+        borderColor: navColors.borderColorInitial,
+        backgroundColor: navColors.backgroundColor,
+        boxShadow: navColors.boxShadow,
         transformOrigin: 'center top',
       })
       gsap.set(shell, { paddingTop: 14 })
@@ -121,9 +124,9 @@ export function Header() {
             paddingBottom: 10,
             paddingLeft: 16,
             paddingRight: 16,
-            borderColor: 'rgba(0,0,0,0.05)',
-            backgroundColor: 'rgba(250,246,240,0.82)',
-            boxShadow: '0 10px 36px -14px rgba(28,28,28,0.28)',
+            borderColor: navColors.borderColor,
+            backgroundColor: navColors.backgroundColorScrolled,
+            boxShadow: navColors.boxShadowScrolled,
             ease: 'none',
           },
           0,
@@ -131,7 +134,7 @@ export function Header() {
     }, shell)
 
     return () => ctx.revert()
-  }, [reduced])
+  }, [reduced, navColors])
 
   useLayoutEffect(() => {
     const p = panel.current
@@ -170,11 +173,17 @@ export function Header() {
             <Link to="/" className="flex shrink-0 items-center">
               <img
                 ref={logoRef}
-                src={brand.assets.logo}
+                src={theme === 'dark' ? brand.assets.isotipoLight : brand.assets.logo}
                 alt={brand.name}
                 className={clsx(
                   'w-auto transition-[height] duration-300',
-                  compact ? 'h-8 sm:h-8' : 'h-8 sm:h-9',
+                  theme === 'dark'
+                    ? compact
+                      ? 'h-8'
+                      : 'h-9'
+                    : compact
+                      ? 'h-8 sm:h-8'
+                      : 'h-8 sm:h-9',
                 )}
               />
             </Link>
@@ -190,7 +199,8 @@ export function Header() {
             </div>
 
             <div className="flex items-center justify-end gap-2">
-              <div className="hidden md:block">
+              <div className="hidden items-center gap-2 md:flex">
+                <ThemeToggle />
                 <LanguageSwitcher />
               </div>
               <Link
@@ -206,7 +216,7 @@ export function Header() {
               </Link>
               <button
                 type="button"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-black/10 bg-cream/90 text-carbon md:hidden"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-edge-strong bg-cream/90 text-carbon md:hidden dark:bg-carbon/90 dark:text-cream"
                 aria-expanded={open}
                 aria-controls="mobile-menu"
                 onClick={() => setOpen((v) => !v)}
@@ -232,13 +242,14 @@ export function Header() {
       <div
         id="mobile-menu"
         ref={panel}
-        className="fixed inset-0 z-50 flex flex-col bg-carbon/96 px-6 py-8 text-cream backdrop-blur-md md:hidden"
+        className="fixed inset-0 z-50 flex flex-col bg-ink/96 px-6 py-8 text-ivory backdrop-blur-md md:hidden"
         style={{ opacity: 0, visibility: 'hidden' }}
         aria-hidden={!open}
       >
         <div className="flex items-center justify-between gap-4">
           <img src={brand.assets.isotipoLight} alt={brand.name} className="h-9 w-auto" />
           <div className="flex items-center gap-3">
+            <ThemeToggle variant="mobile" />
             <LanguageSwitcher variant="mobile" />
             <button
               type="button"
@@ -259,7 +270,7 @@ export function Header() {
               className={({ isActive }) =>
                 clsx(
                   'rounded-2xl px-4 py-4 font-display text-2xl transition-colors',
-                  isActive ? 'bg-white/10 text-gold' : 'text-cream hover:bg-white/5',
+                  isActive ? 'bg-white/10 text-gold' : 'text-ivory hover:bg-white/5',
                 )
               }
             >

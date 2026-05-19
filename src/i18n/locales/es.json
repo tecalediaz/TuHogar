@@ -1,5 +1,10 @@
 {
   "lang": { "es": "ES", "en": "EN", "switch": "Idioma" },
+  "theme": {
+    "toggle": "Cambiar tema claro u oscuro",
+    "light": "Modo claro",
+    "dark": "Modo oscuro"
+  },
   "brand": {
     "tagline": "Alquileres con calidez y respaldo profesional",
     "hours": "Lun a Vie 9:00–19:00 · Sáb 10:00–14:00"

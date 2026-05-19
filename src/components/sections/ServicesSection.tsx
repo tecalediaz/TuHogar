@@ -22,7 +22,7 @@ export function ServicesSection() {
                 key={key}
                 data-reveal
                 className={[
-                  'rounded-3xl bg-surface p-8 shadow-[0_18px_60px_-40px_rgba(60,47,47,0.45)] ring-1 ring-black/5',
+                  'rounded-3xl bg-surface p-8 shadow-[0_18px_60px_-40px_rgba(60,47,47,0.45)] ring-1 ring-edge',
                   i % 2 === 1 ? 'lg:translate-x-6' : '',
                 ].join(' ')}
               >

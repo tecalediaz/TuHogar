@@ -93,14 +93,14 @@ export default function PropertyDetail() {
           <PropertySpecs property={property} />
 
           <section className="grid gap-10 lg:grid-cols-2 lg:items-start">
-            <div className="space-y-4 rounded-3xl border border-black/5 bg-surface p-8 shadow-sm">
+            <div className="space-y-4 rounded-3xl border border-edge bg-surface p-8 shadow-sm">
               <h2 className="font-display text-2xl text-carbon">{t('property.description')}</h2>
               <p className="text-lg leading-relaxed text-muted">{localized.description}</p>
               <div className="flex flex-wrap gap-2 pt-4">
                 {localized.amenities.map((a) => (
                   <span
                     key={a}
-                    className="rounded-full bg-cream px-3 py-1 text-xs font-semibold text-carbon ring-1 ring-black/5"
+                    className="rounded-full bg-cream px-3 py-1 text-xs font-semibold text-carbon ring-1 ring-edge"
                   >
                     {a}
                   </span>

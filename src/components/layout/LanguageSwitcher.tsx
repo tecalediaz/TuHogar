@@ -28,7 +28,7 @@ export const LanguageSwitcher = forwardRef<HTMLButtonElement, LanguageSwitcherPr
           'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-serif text-lg leading-none transition',
           variant === 'mobile'
             ? 'border border-white/20 bg-white/10 text-cream hover:border-white/35 hover:bg-white/15'
-            : 'border border-black/10 bg-cream/90 text-carbon hover:bg-sand',
+            : 'border border-edge-strong bg-cream/90 text-carbon hover:bg-sand dark:bg-carbon/90 dark:text-cream dark:hover:bg-chocolate/80',
         )}
       >
         <span className="sr-only">{isEn ? 'English' : 'Español'}</span>

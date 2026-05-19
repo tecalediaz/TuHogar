@@ -93,7 +93,7 @@ export function PropertyMap({
   }, [properties, onSelect, selectedId])
 
   return (
-    <div className={['leaflet-warm-tiles h-full min-h-[300px] overflow-hidden rounded-3xl ring-1 ring-black/5 lg:min-h-[500px]', className].filter(Boolean).join(' ')}>
+    <div className={['leaflet-warm-tiles h-full min-h-[300px] overflow-hidden rounded-3xl ring-1 ring-edge lg:min-h-[500px]', className].filter(Boolean).join(' ')}>
       <MapContainer center={center} zoom={12} className="h-full w-full" scrollWheelZoom>
         <TileLayer attribution='&copy; OpenStreetMap' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
         <InvalidateOnResize />

@@ -42,7 +42,7 @@ export function TestimonialsSection() {
         </header>
         <div
           ref={card}
-          className="mx-auto rounded-[2rem] bg-surface p-10 text-center shadow-[0_30px_90px_-50px_rgba(60,47,47,0.55)] ring-1 ring-black/5 md:p-14"
+          className="mx-auto rounded-[2rem] bg-surface p-10 text-center shadow-[0_30px_90px_-50px_rgba(60,47,47,0.55)] ring-1 ring-edge md:p-14"
         >
           <img
             src={AVATARS[i]}

@@ -60,7 +60,7 @@ export function ContactSubmitProgress({ activeStep }: { activeStep: SubmitStep |
                   ? 'border-gold/30 bg-gold/5'
                   : current
                     ? 'border-gold/50 bg-gold/10 shadow-sm'
-                    : 'border-black/5 bg-cream/50 opacity-60'
+                    : 'border-edge bg-cream/50 opacity-60'
               }`}
             >
               <span

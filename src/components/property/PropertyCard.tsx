@@ -35,7 +35,7 @@ export function PropertyCard({
           sizes="(max-width:768px) 100vw, (max-width:1200px) 50vw, 33vw"
           className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-carbon/45 via-transparent to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent" />
         <div className="pointer-events-none absolute left-4 top-4 flex flex-wrap gap-2">
           <Badge className="bg-cream/95 text-carbon">
             {property.type === 'casa' ? t('property.typeHouse') : t('property.typeApartment')}

@@ -40,7 +40,7 @@ export function FilterBar() {
   const zoneOptions = useMemo(() => zones.slice().sort((a, b) => a.localeCompare(b)), [])
 
   return (
-    <div className="space-y-4 rounded-3xl border border-black/5 bg-surface p-4 shadow-sm sm:space-y-5 sm:p-6 md:space-y-6 md:p-8">
+    <div className="space-y-4 rounded-3xl border border-edge bg-surface p-4 shadow-sm sm:space-y-5 sm:p-6 md:space-y-6 md:p-8">
       <div className="flex flex-wrap items-start justify-between gap-3 sm:items-end sm:gap-4">
         <div className="min-w-0 flex-1">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">{t('filters.label')}</p>

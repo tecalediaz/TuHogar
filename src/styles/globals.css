@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
@@ -18,6 +20,25 @@
   /* Marrón Claro — subtítulos, separadores */
   --color-muted: #8c6f5e;
   --color-surface: #ffffff;
+
+  /* Fijos: secciones siempre oscuras (footer, overlays) */
+  --color-ink: #1c1c1c;
+  --color-ivory: #faf6f0;
+
+  /* Bordes adaptativos */
+  --color-edge: rgb(28 28 28 / 0.06);
+  --color-edge-strong: rgb(28 28 28 / 0.1);
+}
+
+.dark {
+  --color-cream: #1c1c1c;
+  --color-sand: #3c2f2f;
+  --color-chocolate: #ede4d5;
+  --color-carbon: #faf6f0;
+  --color-muted: #b8a090;
+  --color-surface: #2a2424;
+  --color-edge: rgb(250 246 240 / 0.08);
+  --color-edge-strong: rgb(250 246 240 / 0.12);
 }
 
 @layer base {
@@ -25,8 +46,12 @@
     scroll-behavior: smooth;
   }
 
+  html.dark {
+    color-scheme: dark;
+  }
+
   body {
-    @apply bg-cream text-carbon font-sans antialiased;
+    @apply bg-cream text-carbon font-sans antialiased transition-colors duration-300;
   }
 
   .font-display {
@@ -37,12 +62,20 @@
     html {
       scroll-behavior: auto;
     }
+
+    body {
+      transition-duration: 0ms;
+    }
   }
 }
 
 /* Leaflet warm tile overlay */
 .leaflet-warm-tiles .leaflet-tile-pane {
   filter: sepia(0.08) saturate(0.95) hue-rotate(5deg) brightness(1.02);
+}
+
+.dark .leaflet-warm-tiles .leaflet-tile-pane {
+  filter: sepia(0.12) saturate(0.85) hue-rotate(5deg) brightness(0.72);
 }
 
 .leaflet-container {

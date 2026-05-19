@@ -84,7 +84,7 @@ export default function Properties() {
               {viewTab === 'mapa' ? t('properties.onMap') : ''}
             </p>
             <div
-              className="inline-flex rounded-full border border-black/10 bg-surface p-1"
+              className="inline-flex rounded-full border border-edge-strong bg-surface p-1"
               role="tablist"
               aria-label={t('properties.tabAria')}
             >
