@@ -6,11 +6,11 @@
  * Modo oscuro: tokens semánticos en `globals.css` (clase `.dark` en `<html>`).
  */
 export const brand = {
-  name: 'TuHogar',
+  name: 'Hougar',
   tagline: 'Alquileres con calidez y respaldo profesional',
-  legalName: 'TuHogar',
+  legalName: 'Hougar',
   phoneDisplay: '+54 11 4000-0000',
-  email: 'hola@tuhogar.com.ar',
+  email: 'hola@hougar.com.ar',
   address: 'Av. Santa Fe 1860, CABA',
   hours: 'Lun a Vie 9:00–19:00 · Sáb 10:00–14:00',
   credits: {
@@ -20,9 +20,7 @@ export const brand = {
   /** Rango demo para filtros (ARS/mes) */
   priceRange: { min: 300_000, max: 2_500_000 },
   assets: {
-    logo: '/Logo-TuHogar.svg',
-    favicon: '/favicon-TuHogar.svg',
-    isotipoLight: '/isotipoClaro-TuHogar.svg',
-    isotipoDark: '/isotipoOscuro-TuHogar.svg',
+    logo: '/logo-hougar.png',
+    favicon: '/favicon-hougar.png',
   },
 } as const

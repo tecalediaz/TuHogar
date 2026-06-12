@@ -1,4 +1,6 @@
-export type PropertyType = 'departamento' | 'casa'
+export type PropertyType = 'departamento' | 'casa' | 'hotel' | 'cabana'
+
+export const PROPERTY_TYPES = ['departamento', 'casa', 'hotel', 'cabana'] as const satisfies readonly PropertyType[]
 
 export interface Property {
   id: string

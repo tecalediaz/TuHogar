@@ -53,9 +53,11 @@ function InvalidateWhenShown({ shown }: { shown: boolean }) {
   const map = useMap()
   useEffect(() => {
     if (!shown) return
+    const invalidate = () => map.invalidateSize({ animate: false })
     const id = window.requestAnimationFrame(() => {
-      map.invalidateSize()
-      window.setTimeout(() => map.invalidateSize(), 120)
+      invalidate()
+      window.setTimeout(invalidate, 50)
+      window.setTimeout(invalidate, 200)
     })
     return () => window.cancelAnimationFrame(id)
   }, [map, shown])
@@ -92,8 +94,15 @@ export function PropertyMap({
     ))
   }, [properties, onSelect, selectedId])
 
+  const shellClass = [
+    'leaflet-warm-tiles h-[min(68vh,320px)] overflow-hidden rounded-3xl ring-1 ring-edge sm:h-[420px] lg:h-[560px]',
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ')
+
   return (
-    <div className={['leaflet-warm-tiles h-full min-h-[300px] overflow-hidden rounded-3xl ring-1 ring-edge lg:min-h-[500px]', className].filter(Boolean).join(' ')}>
+    <div className={shellClass}>
       <MapContainer center={center} zoom={12} className="h-full w-full" scrollWheelZoom>
         <TileLayer attribution='&copy; OpenStreetMap' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
         <InvalidateOnResize />

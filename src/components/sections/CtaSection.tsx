@@ -8,13 +8,11 @@ import { useReducedMotion } from '../../hooks/useReducedMotion'
 export function CtaSection() {
   const { t } = useTranslation()
   const root = useRef<HTMLElement | null>(null)
-  const btn = useRef<HTMLAnchorElement | null>(null)
   const reduced = useReducedMotion()
 
   useLayoutEffect(() => {
     const el = root.current
-    const b = btn.current
-    if (!el || !b || reduced) return
+    if (!el || reduced) return
     const ctx = gsap.context(() => {
       gsap.fromTo(
         el.querySelectorAll('[data-cta]'),
@@ -28,44 +26,44 @@ export function CtaSection() {
           scrollTrigger: { trigger: el, start: 'top 85%', once: true },
         },
       )
-      gsap.to(b, {
-        boxShadow: '0 0 0 6px rgba(250,246,240,0.45)',
-        repeat: -1,
-        yoyo: true,
-        duration: 1.6,
-        ease: 'sine.inOut',
-      })
     }, el)
     return () => ctx.revert()
   }, [reduced])
 
   return (
-    <section ref={root} className="bg-cream py-16 md:py-24">
+    <section ref={root} className="border-b border-edge bg-gold py-16 text-ivory md:py-24">
       <div className="mx-auto max-w-7xl px-4 md:px-8">
-        <div className="relative overflow-hidden rounded-[2.5rem] bg-gold px-8 py-14 text-cream shadow-[0_40px_120px_-50px_rgba(212,160,23,0.55)] md:px-16 md:py-16">
-          <div className="pointer-events-none absolute -right-10 -top-10 h-56 w-56 rounded-full bg-cream/10 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-16 left-10 h-48 w-48 rounded-full bg-carbon/10 blur-3xl" />
-          <div className="relative grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+        <div className="relative grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div className="space-y-4">
-              <h2 data-cta className="font-display text-4xl leading-tight text-carbon md:text-5xl">
+              <h2 data-cta className="font-display text-4xl leading-tight text-ink md:text-5xl">
                 {t('cta.title')}
               </h2>
-              <p data-cta className="max-w-xl text-cream/90">
+              <p data-cta className="max-w-xl text-ink/80">
                 {t('cta.body')}
               </p>
             </div>
-            <div data-cta className="flex flex-wrap gap-4 lg:justify-end">
-              <Link ref={btn} to="/contacto" className={buttonClass('secondary', 'px-8 py-3 text-base')}>
+            <div data-cta className="inline-flex w-full flex-nowrap lg:ml-auto lg:w-auto">
+              <Link
+                to="/contacto"
+                className={buttonClass(
+                  'secondary',
+                  'flex-1 border border-ink px-4 py-3.5 text-center text-sm sm:flex-none sm:px-8 md:text-base',
+                  { square: true },
+                )}
+              >
                 {t('cta.primary')}
               </Link>
               <Link
                 to="/propiedades"
-                className={buttonClass('outline', 'border-cream/40 bg-transparent px-8 py-3 text-base text-cream hover:bg-cream/10')}
+                className={buttonClass(
+                  'outline',
+                  'flex-1 border border-l-0 border-ink/40 !bg-transparent px-4 py-3.5 text-center text-sm !text-ink hover:border-ink/60 hover:!bg-ink/10 sm:flex-none sm:px-8 md:text-base dark:hover:!bg-ink/10',
+                  { square: true },
+                )}
               >
                 {t('cta.secondary')}
               </Link>
             </div>
-          </div>
         </div>
       </div>
     </section>

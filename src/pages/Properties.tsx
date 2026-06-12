@@ -4,21 +4,33 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router-dom'
-import { FilterBar } from '../components/filters/FilterBar'
 import { PropertyMap } from '../components/map/PropertyMap'
-import { PropertyCard } from '../components/property/PropertyCard'
+import { PropertyGridItem } from '../components/property/PropertyGridItem'
 import { brand } from '../config/brand'
 import { filterProperties, properties } from '../data/properties'
 import { useGsapReveal } from '../hooks/useGsapReveal'
 import { buildDefaultSearchParams, parsePropertySearchParams } from '../lib/searchParams'
+import type { PropertyType } from '../types/property'
 
 type ViewTab = 'lista' | 'mapa'
 
-function tabButtonClass(active: boolean) {
+const TYPE_FILTERS: { value: PropertyType | ''; labelKey: string }[] = [
+  { value: '', labelKey: 'properties.typeAll' },
+  { value: 'casa', labelKey: 'property.typeHouse' },
+  { value: 'departamento', labelKey: 'property.typeApartment' },
+  { value: 'hotel', labelKey: 'property.typeHotel' },
+  { value: 'cabana', labelKey: 'property.typeCabin' },
+]
+
+function pillButtonClass(active: boolean) {
   return clsx(
-    'rounded-full px-4 py-2 text-xs font-semibold transition sm:px-5 sm:py-2.5 sm:text-sm',
-    active ? 'bg-gold text-cream shadow-sm' : 'text-muted hover:text-carbon',
+    'rounded-full px-3 py-2 text-xs font-semibold transition sm:px-4 sm:py-2.5 sm:text-sm',
+    active ? 'bg-gold text-cream' : 'text-muted hover:text-carbon',
   )
+}
+
+function toolbarShellClass() {
+  return 'inline-flex flex-wrap items-center gap-1 rounded-full border border-edge-strong bg-surface p-1'
 }
 
 export default function Properties() {
@@ -49,7 +61,7 @@ export default function Properties() {
   const gridRef = useGsapReveal<HTMLDivElement>({
     y: 40,
     stagger: 0.06,
-    childSelector: '[data-list-card]',
+    childSelector: '[data-grid-item]',
   })
 
   useLayoutEffect(() => {
@@ -67,6 +79,14 @@ export default function Properties() {
   }, [selectedId, viewTab])
 
   const resultsLabel = t('properties.results', { count: list.length })
+  const activeTipo = filters.tipo ?? ''
+
+  const setTipoFilter = (tipo: PropertyType | '') => {
+    const next = new URLSearchParams(searchParams)
+    if (tipo) next.set('tipo', tipo)
+    else next.delete('tipo')
+    setSearchParams(next, { replace: true })
+  }
 
   return (
     <>
@@ -76,36 +96,50 @@ export default function Properties() {
       </Helmet>
       <div className="bg-cream pb-20 pt-4 md:pt-8">
         <div className="mx-auto max-w-7xl space-y-8 px-4 md:space-y-10 md:px-8">
-          <FilterBar />
-
-          <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <p className="text-sm text-muted">
               {resultsLabel}
               {viewTab === 'mapa' ? t('properties.onMap') : ''}
             </p>
-            <div
-              className="inline-flex rounded-full border border-edge-strong bg-surface p-1"
-              role="tablist"
-              aria-label={t('properties.tabAria')}
-            >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={viewTab === 'lista'}
-                className={tabButtonClass(viewTab === 'lista')}
-                onClick={() => setViewTab('lista')}
+            <div className="flex flex-wrap items-center gap-2">
+              <div className={toolbarShellClass()} role="tablist" aria-label={t('properties.tabAria')}>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={viewTab === 'lista'}
+                  className={pillButtonClass(viewTab === 'lista')}
+                  onClick={() => setViewTab('lista')}
+                >
+                  {t('properties.tabList')}
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={viewTab === 'mapa'}
+                  className={pillButtonClass(viewTab === 'mapa')}
+                  onClick={() => setViewTab('mapa')}
+                >
+                  {t('properties.tabMap')}
+                </button>
+              </div>
+
+              <div
+                className={toolbarShellClass()}
+                role="group"
+                aria-label={t('properties.typeFilterAria')}
               >
-                {t('properties.tabList')}
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={viewTab === 'mapa'}
-                className={tabButtonClass(viewTab === 'mapa')}
-                onClick={() => setViewTab('mapa')}
-              >
-                {t('properties.tabMap')}
-              </button>
+                {TYPE_FILTERS.map(({ value, labelKey }) => (
+                  <button
+                    key={value || 'all'}
+                    type="button"
+                    aria-pressed={activeTipo === value}
+                    className={pillButtonClass(activeTipo === value)}
+                    onClick={() => setTipoFilter(value)}
+                  >
+                    {t(labelKey)}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -113,34 +147,34 @@ export default function Properties() {
             {list.length === 0 ? (
               <div
                 ref={emptyRef}
-                className="rounded-3xl border border-dashed border-gold/40 bg-surface/80 p-12 text-center shadow-inner"
+                className="rounded-3xl border border-dashed border-gold/40 bg-surface/80 p-12 text-center"
               >
                 <p className="font-display text-3xl text-carbon">{t('properties.emptyTitle')}</p>
                 <p className="mt-3 text-muted">{t('properties.emptyBody')}</p>
               </div>
             ) : (
-              <div ref={gridRef} className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              <div
+                ref={gridRef}
+                className="grid grid-cols-1 gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+              >
                 {list.map((p) => (
-                  <div key={p.id} data-list-card>
-                    <PropertyCard property={p} highlight={p.id === selectedId} />
-                  </div>
+                  <PropertyGridItem key={p.id} property={p} highlight={p.id === selectedId} />
                 ))}
               </div>
             )}
           </div>
 
-          <div className={viewTab === 'mapa' ? 'block' : 'hidden'} aria-hidden={viewTab !== 'mapa'}>
+          {viewTab === 'mapa' ? (
             <PropertyMap
+              key={`map-${list.map((p) => p.id).join(',')}`}
               properties={list}
               selectedId={selectedId}
-              shown={viewTab === 'mapa'}
-              className="min-h-[min(68vh,320px)] sm:min-h-[420px] lg:min-h-[560px]"
               onSelect={(id) => {
                 setSelectedId(id)
                 setViewTab('lista')
               }}
             />
-          </div>
+          ) : null}
         </div>
       </div>
     </>

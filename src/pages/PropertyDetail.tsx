@@ -12,6 +12,7 @@ import { brand } from '../config/brand'
 import { getPropertyBySlug, getSimilarProperties } from '../data/properties'
 import { useLocalizedProperty } from '../hooks/useLocalizedProperty'
 import { formatPriceArs } from '../lib/format'
+import { propertyTypeLabelKey } from '../lib/propertyType'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
 export default function PropertyDetail() {
@@ -64,7 +65,7 @@ export default function PropertyDetail() {
             <div className="space-y-6">
               <div className="flex flex-wrap gap-2">
                 <span className="rounded-full bg-sand px-3 py-1 text-xs font-semibold uppercase tracking-wider text-muted">
-                  {property.type === 'casa' ? t('property.typeHouse') : t('property.typeApartmentFull')}
+                  {t(propertyTypeLabelKey(property.type))}
                 </span>
                 <span className="rounded-full bg-gold/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold">
                   {property.zone}
@@ -87,7 +88,7 @@ export default function PropertyDetail() {
                 </Link>
               </div>
             </div>
-            <PropertyGallery property={property} />
+            <PropertyGallery />
           </header>
 
           <PropertySpecs property={property} />
@@ -109,7 +110,7 @@ export default function PropertyDetail() {
             </div>
             <div className="space-y-3">
               <h2 className="font-display text-2xl text-carbon">{t('property.location')}</h2>
-              <PropertyMap properties={[property]} selectedId={property.id} className="min-h-[320px] lg:min-h-[420px]" />
+              <PropertyMap properties={[property]} selectedId={property.id} className="h-[320px] lg:h-[420px]" />
             </div>
           </section>
 

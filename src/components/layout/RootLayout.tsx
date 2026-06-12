@@ -17,7 +17,7 @@ export function RootLayout() {
       <Header />
       <main
         id="contenido-principal"
-        className="flex-1 scroll-mt-36 pt-[8.25rem] sm:pt-[8.5rem] md:scroll-mt-32 md:pt-32"
+        className="flex-1 scroll-mt-14 pt-14 md:scroll-mt-16 md:pt-16"
       >
         <Outlet />
       </main>

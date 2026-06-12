@@ -30,7 +30,7 @@ const fieldClass =
 
 const labelClass = 'flex min-w-0 flex-col gap-1.5 text-sm font-medium text-carbon sm:gap-2'
 
-const cardClass = 'rounded-3xl border border-edge bg-surface shadow-sm'
+const cardClass = 'rounded-3xl border border-edge bg-surface'
 
 type FormValues = {
   name: string
@@ -153,7 +153,7 @@ export default function Contact() {
       </Helmet>
       <div className="bg-cream pb-20 pt-4 md:pt-8">
         <div className="mx-auto max-w-7xl space-y-6 px-4 sm:space-y-8 md:space-y-10 md:px-8 lg:grid lg:grid-cols-[0.92fr_1.08fr] lg:items-start lg:gap-10 lg:space-y-0">
-          <header className={clsx(cardClass, 'space-y-4 p-4 sm:space-y-5 sm:p-6 lg:sticky lg:top-36')}>
+          <header className={clsx(cardClass, 'space-y-4 p-4 sm:space-y-5 sm:p-6 lg:sticky lg:top-16')}>
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">{t('contact.badge')}</p>
               <h1 className="mt-2 font-display text-2xl leading-tight text-carbon sm:text-3xl md:text-4xl lg:text-[2.35rem]">
@@ -201,7 +201,7 @@ export default function Contact() {
             onSubmit={onSubmit}
             className={clsx(
               cardClass,
-              'relative min-h-[min(72vh,560px)] p-4 shadow-[0_30px_90px_-55px_rgba(60,47,47,0.45)] sm:min-h-[480px] sm:p-6 md:p-8',
+              'relative min-h-[min(72vh,560px)] p-4 sm:min-h-[480px] sm:p-6 md:p-8',
               isBusy && 'overflow-hidden',
             )}
             noValidate

@@ -1,12 +1,10 @@
 import { Helmet } from 'react-helmet-async'
 import { useTranslation } from 'react-i18next'
 import { CtaSection } from '../components/sections/CtaSection'
-import { FeaturedSection } from '../components/sections/FeaturedSection'
+import { HeroPropertyTypePicks } from '../components/sections/HeroPropertyTypePicks'
 import { HeroSection } from '../components/sections/HeroSection'
-import { HowItWorksSection } from '../components/sections/HowItWorksSection'
-import { ServicesSection } from '../components/sections/ServicesSection'
-import { StatsSection } from '../components/sections/StatsSection'
-import { TestimonialsSection } from '../components/sections/TestimonialsSection'
+import { HeroTrustSection } from '../components/sections/HeroTrustSection'
+import { PropertiesCarouselSection } from '../components/sections/PropertiesCarouselSection'
 import { brand } from '../config/brand'
 
 export default function Home() {
@@ -18,13 +16,13 @@ export default function Home() {
         <title>{t('home.metaTitle', { brand: brand.name })}</title>
         <meta name="description" content={t('home.metaDescription')} />
       </Helmet>
-      <HeroSection />
-      <StatsSection />
-      <FeaturedSection />
-      <ServicesSection />
-      <HowItWorksSection />
-      <TestimonialsSection />
-      <CtaSection />
+      <div className="overflow-x-hidden">
+        <HeroSection />
+        <HeroPropertyTypePicks />
+        <HeroTrustSection />
+        <PropertiesCarouselSection />
+        <CtaSection />
+      </div>
     </>
   )
 }

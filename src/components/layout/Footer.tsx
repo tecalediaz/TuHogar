@@ -1,4 +1,4 @@
-﻿import { useTranslation } from 'react-i18next'
+import { useTranslation } from 'react-i18next'
 import { Link, NavLink } from 'react-router-dom'
 import { brand } from '../../config/brand'
 
@@ -17,7 +17,7 @@ export function Footer() {
     <footer className="border-t border-white/10 bg-ink text-ivory">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 md:grid-cols-3 md:px-8">
         <div className="space-y-4">
-          <img src={brand.assets.isotipoLight} alt={brand.name} className="h-12 w-auto" />
+          <img src={brand.assets.logo} alt={brand.name} className="h-12 w-auto" />
           <p className="max-w-xs text-sm leading-relaxed text-ivory/75">{t('brand.tagline')}</p>
         </div>
         <div>

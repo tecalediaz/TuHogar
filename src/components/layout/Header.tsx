@@ -1,5 +1,4 @@
 ﻿import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import clsx from 'clsx'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -12,31 +11,77 @@ import { headerNavTheme } from '../../lib/headerNavTheme'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { ThemeToggle } from './ThemeToggle'
 
-gsap.registerPlugin(ScrollTrigger)
+const cellBorder = 'border-edge'
 
-function navLinkClass(compact: boolean, isActive: boolean) {
+/** Píxeles de scroll para pasar de expandido a compacto (1:1 con el scroll, sin lag). */
+const COMPACT_RANGE_PX = 72
+
+function navLinkClass(isActive: boolean) {
   return clsx(
-    'rounded-full text-sm font-semibold antialiased transition-[color,background-color,padding] duration-300',
-    compact ? 'px-3.5 py-2' : 'px-4 py-2',
-    isActive ? 'bg-sand text-carbon' : 'text-muted hover:bg-sand/70 hover:text-carbon',
+    'flex h-full w-full items-center justify-center px-2.5 text-sm font-semibold antialiased',
+    isActive
+      ? 'bg-gold/12 text-gold'
+      : 'text-muted hover:bg-sand hover:text-carbon dark:hover:bg-white/5 dark:hover:text-ivory',
   )
+}
+
+function compactMetrics() {
+  const desktop = window.matchMedia('(min-width: 768px)').matches
+  const wide = window.matchMedia('(min-width: 1024px)').matches
+
+  if (desktop) {
+    return {
+      navHeight: wide ? [64, 48] : [64, 48],
+      logoHeight: [36, 28],
+      logoPadX: [20, 14],
+      cellWidth: wide ? [120, 104] : [108, 96],
+      linkFontSize: [14, 12],
+      consultPadX: [32, 24],
+      consultFontSize: [14, 12],
+      iconCellWidth: [56, 44],
+      menuPadX: [16, 12],
+      menuIconSize: [20, 16],
+    } as const
+  }
+
+  return {
+    navHeight: [56, 44],
+    logoHeight: [32, 26],
+    logoPadX: [16, 12],
+    cellWidth: [108, 96],
+    linkFontSize: [14, 12],
+    consultPadX: [20, 16],
+    consultFontSize: [14, 12],
+    iconCellWidth: [56, 44],
+    menuPadX: [16, 12],
+    menuIconSize: [20, 16],
+  } as const
+}
+
+function lerpPair([from, to]: readonly [number, number], progress: number) {
+  return gsap.utils.interpolate(from, to, progress)
 }
 
 export function Header() {
   const { t } = useTranslation()
   const { theme } = useTheme()
   const navColors = headerNavTheme[theme]
+  const reduced = useReducedMotion()
   const [open, setOpen] = useState(false)
-  const [compact, setCompact] = useState(false)
-  const shellRef = useRef<HTMLDivElement | null>(null)
+  const headerRef = useRef<HTMLElement | null>(null)
   const navRef = useRef<HTMLElement | null>(null)
+  const logoWrapRef = useRef<HTMLDivElement | null>(null)
   const logoRef = useRef<HTMLImageElement | null>(null)
-  const ctaRef = useRef<HTMLAnchorElement | null>(null)
+  const consultRef = useRef<HTMLAnchorElement | null>(null)
+  const langCellRef = useRef<HTMLDivElement | null>(null)
+  const themeCellRef = useRef<HTMLDivElement | null>(null)
+  const menuBtnRef = useRef<HTMLButtonElement | null>(null)
+  const menuIconRef = useRef<SVGSVGElement | null>(null)
+  const navCellRefs = useRef<(HTMLDivElement | null)[]>([])
+  const navLinkRefs = useRef<(HTMLAnchorElement | null)[]>([])
   const panel = useRef<HTMLDivElement | null>(null)
   const mobileLinks = useRef<HTMLElement | null>(null)
-  const compactRef = useRef(false)
   const location = useLocation()
-  const reduced = useReducedMotion()
 
   const navLinks = useMemo(
     () =>
@@ -50,7 +95,6 @@ export function Header() {
 
   useEffect(() => {
     const id = window.requestAnimationFrame(() => setOpen(false))
-    ScrollTrigger.refresh()
     return () => window.cancelAnimationFrame(id)
   }, [location.pathname])
 
@@ -62,79 +106,83 @@ export function Header() {
   }, [open])
 
   useLayoutEffect(() => {
-    const shell = shellRef.current
+    const header = headerRef.current
     const nav = navRef.current
-    if (!shell || !nav) return
+    const logoWrap = logoWrapRef.current
+    const logo = logoRef.current
+    const consult = consultRef.current
+    const langCell = langCellRef.current
+    const themeCell = themeCellRef.current
+    const menuBtn = menuBtnRef.current
+    const menuIcon = menuIconRef.current
+    const navCells = navCellRefs.current.filter(Boolean) as HTMLDivElement[]
+    const links = navLinkRefs.current.filter(Boolean) as HTMLAnchorElement[]
 
-    const setCompactState = (value: boolean) => {
-      if (compactRef.current === value) return
-      compactRef.current = value
-      setCompact(value)
-    }
+    if (!header || !nav || !logoWrap || !logo) return
 
-    if (reduced) {
-      const applyReduced = (scrolled: boolean) => {
-        setCompactState(scrolled)
-        gsap.set(shell, { paddingTop: scrolled ? 10 : 14 })
-        gsap.set(nav, {
-          paddingTop: scrolled ? 10 : 12,
-          paddingBottom: scrolled ? 10 : 12,
-          paddingLeft: scrolled ? 16 : 18,
-          paddingRight: scrolled ? 16 : 18,
-          boxShadow: scrolled ? navColors.boxShadowScrolled : navColors.boxShadow,
-          borderColor: scrolled ? navColors.borderColor : navColors.borderColorInitial,
-          backgroundColor: scrolled ? navColors.backgroundColorScrolled : navColors.backgroundColor,
+    const surfaceColor = theme === 'dark' ? 'rgb(17, 17, 17)' : 'rgb(255, 255, 255)'
+
+    const applyAt = (progress: number) => {
+      const m = compactMetrics()
+      const pad = (pair: readonly [number, number]) => lerpPair(pair, progress)
+
+      gsap.set(nav, { height: pad(m.navHeight) })
+      gsap.set(logo, { height: pad(m.logoHeight) })
+      gsap.set(logoWrap, { paddingLeft: pad(m.logoPadX), paddingRight: pad(m.logoPadX) })
+      gsap.set(navCells, { width: pad(m.cellWidth) })
+      gsap.set(links, { fontSize: pad(m.linkFontSize) })
+      if (consult) {
+        gsap.set(consult, {
+          paddingLeft: pad(m.consultPadX),
+          paddingRight: pad(m.consultPadX),
+          fontSize: pad(m.consultFontSize),
         })
       }
-      const onScroll = () => applyReduced(window.scrollY > 72)
-      onScroll()
-      window.addEventListener('scroll', onScroll, { passive: true })
-      return () => window.removeEventListener('scroll', onScroll)
+      if (langCell) gsap.set(langCell, { width: pad(m.iconCellWidth) })
+      if (themeCell) gsap.set(themeCell, { width: pad(m.iconCellWidth) })
+      if (menuBtn) {
+        gsap.set(menuBtn, { paddingLeft: pad(m.menuPadX), paddingRight: pad(m.menuPadX) })
+      }
+      if (menuIcon) {
+        const size = pad(m.menuIconSize)
+        gsap.set(menuIcon, { width: size, height: size })
+      }
+      gsap.set(header, {
+        boxShadow: progress > 0.02 ? navColors.boxShadowScrolled : 'none',
+        backgroundColor:
+          progress > 0.02
+            ? gsap.utils.interpolate(surfaceColor, navColors.backgroundColorScrolled, progress)
+            : surfaceColor,
+        backdropFilter: `blur(${pad([0, 12])}px)`,
+        WebkitBackdropFilter: `blur(${pad([0, 12])}px)`,
+      })
     }
 
-    const ctx = gsap.context(() => {
-      gsap.set(nav, {
-        paddingTop: 12,
-        paddingBottom: 12,
-        paddingLeft: 18,
-        paddingRight: 18,
-        borderWidth: 1,
-        borderStyle: 'solid',
-        borderColor: navColors.borderColorInitial,
-        backgroundColor: navColors.backgroundColor,
-        boxShadow: navColors.boxShadow,
-        transformOrigin: 'center top',
-      })
-      gsap.set(shell, { paddingTop: 14 })
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: document.documentElement,
-          start: 'top top',
-          end: '+=140',
-          scrub: 0.45,
-          onUpdate: (self) => setCompactState(self.progress > 0.82),
-        },
-      })
+    const scrollProgress = () => {
+      if (reduced) return window.scrollY > COMPACT_RANGE_PX * 0.5 ? 1 : 0
+      return Math.min(Math.max(window.scrollY / COMPACT_RANGE_PX, 0), 1)
+    }
 
-      tl.to(shell, { paddingTop: 10, ease: 'none' }, 0)
-        .to(
-          nav,
-          {
-            paddingTop: 10,
-            paddingBottom: 10,
-            paddingLeft: 16,
-            paddingRight: 16,
-            borderColor: navColors.borderColor,
-            backgroundColor: navColors.backgroundColorScrolled,
-            boxShadow: navColors.boxShadowScrolled,
-            ease: 'none',
-          },
-          0,
-        )
-    }, shell)
+    let rafId = 0
+    const tick = () => {
+      rafId = 0
+      applyAt(scrollProgress())
+    }
+    const onScroll = () => {
+      if (rafId) return
+      rafId = window.requestAnimationFrame(tick)
+    }
 
-    return () => ctx.revert()
-  }, [reduced, navColors])
+    tick()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', tick)
+
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', tick)
+      if (rafId) window.cancelAnimationFrame(rafId)
+    }
+  }, [reduced, navColors, theme, navLinks])
 
   useLayoutEffect(() => {
     const p = panel.current
@@ -163,80 +211,102 @@ export function Header() {
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-40">
-        <div ref={shellRef} className="mx-auto max-w-7xl px-4 sm:px-6">
-          <nav
-            ref={navRef}
-            aria-label={t('nav.main')}
-            className="pointer-events-auto grid grid-cols-[auto_1fr_auto] items-center gap-3 rounded-full backdrop-blur-sm md:backdrop-blur-md"
+      <header
+        ref={headerRef}
+        className="fixed inset-x-0 top-0 z-40 border-b border-edge bg-surface"
+      >
+        <nav
+          ref={navRef}
+          aria-label={t('nav.main')}
+          className="grid grid-cols-[1fr_auto] md:grid-cols-[auto_1fr_auto]"
+        >
+          <div
+            ref={logoWrapRef}
+            className={clsx('flex items-center justify-center border-r px-5', cellBorder)}
           >
-            <Link to="/" className="flex shrink-0 items-center">
+            <Link to="/" className="flex items-center">
               <img
                 ref={logoRef}
-                src={theme === 'dark' ? brand.assets.isotipoLight : brand.assets.logo}
+                src={brand.assets.logo}
                 alt={brand.name}
-                className={clsx(
-                  'w-auto transition-[height] duration-300',
-                  theme === 'dark'
-                    ? compact
-                      ? 'h-8'
-                      : 'h-9'
-                    : compact
-                      ? 'h-8 sm:h-8'
-                      : 'h-8 sm:h-9',
-                )}
+                className="h-auto w-auto"
               />
             </Link>
+          </div>
 
-            <div className="hidden justify-center md:flex">
-              <div className="flex items-center gap-0.5">
-                {navLinks.map(({ to, label }) => (
-                  <NavLink key={to} to={to} className={({ isActive }) => navLinkClass(compact, isActive)}>
+          <div className="hidden items-stretch justify-center md:flex">
+            <div className={clsx('grid h-full grid-cols-3 border-x', cellBorder)}>
+              {navLinks.map(({ to, label }, index) => (
+                <div
+                  key={to}
+                  ref={(el) => {
+                    navCellRefs.current[index] = el
+                  }}
+                  className={clsx(
+                    'w-[7.5rem]',
+                    index < navLinks.length - 1 && 'border-r',
+                    cellBorder,
+                  )}
+                >
+                  <NavLink
+                    ref={(el) => {
+                      navLinkRefs.current[index] = el
+                    }}
+                    to={to}
+                    className={({ isActive }) => navLinkClass(isActive)}
+                  >
                     {label}
                   </NavLink>
-                ))}
-              </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="hidden h-full md:grid md:grid-cols-[auto_auto_auto]">
+            <div ref={langCellRef} className={clsx('h-full w-14 border-l', cellBorder)}>
+              <LanguageSwitcher variant="cell" />
             </div>
 
-            <div className="flex items-center justify-end gap-2">
-              <div className="hidden items-center gap-2 md:flex">
-                <ThemeToggle />
-                <LanguageSwitcher />
-              </div>
-              <Link
-                ref={ctaRef}
-                to="/contacto"
-                className={clsx(
-                  buttonClass('primary'),
-                  'hidden md:inline-flex',
-                  compact ? 'px-4 py-2.5 text-sm' : 'px-5 py-2.5 text-sm',
-                )}
-              >
-                {t('nav.consult')}
-              </Link>
-              <button
-                type="button"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-edge-strong bg-cream/90 text-carbon md:hidden dark:bg-carbon/90 dark:text-cream"
-                aria-expanded={open}
-                aria-controls="mobile-menu"
-                onClick={() => setOpen((v) => !v)}
-              >
-                <span className="sr-only">{open ? t('nav.closeMenu') : t('nav.openMenu')}</span>
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-5 w-5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  aria-hidden
-                >
-                  {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-                </svg>
-              </button>
+            <div ref={themeCellRef} className={clsx('h-full w-14 border-l', cellBorder)}>
+              <ThemeToggle variant="cell" />
             </div>
-          </nav>
-        </div>
+
+            <Link
+              ref={consultRef}
+              to="/contacto"
+              className={clsx(
+                buttonClass('primary'),
+                'h-full !rounded-none border-l px-5 text-sm md:px-8',
+                cellBorder,
+              )}
+            >
+              {t('nav.consult')}
+            </Link>
+          </div>
+
+          <button
+            ref={menuBtnRef}
+            type="button"
+            className="inline-flex h-full items-center justify-center px-4 text-carbon md:hidden dark:text-carbon"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span className="sr-only">{open ? t('nav.closeMenu') : t('nav.openMenu')}</span>
+            <svg
+              ref={menuIconRef}
+              viewBox="0 0 24 24"
+              className="h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              aria-hidden
+            >
+              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
+        </nav>
       </header>
 
       <div
@@ -247,13 +317,17 @@ export function Header() {
         aria-hidden={!open}
       >
         <div className="flex items-center justify-between gap-4">
-          <img src={brand.assets.isotipoLight} alt={brand.name} className="h-9 w-auto" />
-          <div className="flex items-center gap-3">
-            <ThemeToggle variant="mobile" />
-            <LanguageSwitcher variant="mobile" />
+          <img src={brand.assets.logo} alt={brand.name} className="h-9 w-auto" />
+          <div className="inline-flex h-10 items-stretch">
+            <div className="w-10">
+              <LanguageSwitcher variant="mobile" />
+            </div>
+            <div className="w-10">
+              <ThemeToggle variant="mobile" />
+            </div>
             <button
               type="button"
-              className="rounded-full border border-white/20 px-4 py-2 text-sm font-semibold"
+              className="px-4 text-sm font-semibold transition hover:bg-white/10"
               onClick={() => setOpen(false)}
             >
               {t('nav.close')}
@@ -269,8 +343,10 @@ export function Header() {
               onClick={() => setOpen(false)}
               className={({ isActive }) =>
                 clsx(
-                  'rounded-2xl px-4 py-4 font-display text-2xl transition-colors',
-                  isActive ? 'bg-white/10 text-gold' : 'text-ivory hover:bg-white/5',
+                  'px-4 py-4 font-display text-2xl transition-colors',
+                  isActive
+                    ? 'bg-gold/12 font-bold text-gold'
+                    : 'text-ivory/85 hover:bg-white/5 hover:text-ivory',
                 )
               }
             >
@@ -282,7 +358,7 @@ export function Header() {
         <Link
           to="/contacto"
           onClick={() => setOpen(false)}
-          className={buttonClass('primary', 'w-full justify-center py-3.5 text-base')}
+          className={buttonClass('primary', 'w-full justify-center py-3.5 text-base', { square: true })}
         >
           {t('nav.consultNow')}
         </Link>

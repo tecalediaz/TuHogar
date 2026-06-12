@@ -38,12 +38,85 @@
     "loading": "Loading experience"
   },
   "hero": {
-    "title1": "Find your next",
-    "title2": "rental home",
-    "subtitle": "Curated apartments and houses with scheduled viewings, clear leases and human support. Premium experience, personal care.",
+    "eyebrow": "Rentals in Buenos Aires & GBA",
+    "titleLead": "Find your next",
+    "titleAccent": "home",
+    "subtitle": "Filter by area, type and rooms. Scheduled viewings, clear leases and personal support from the first click.",
+    "searchAria": "Search rental properties",
+    "searchZone": "Where?",
+    "searchType": "Type",
+    "searchRooms": "Rooms",
+    "searchSubmit": "Search",
+    "searchFilterPlaceholder": "Type to filter…",
+    "searchNoResults": "No results",
+    "searchHint": "Demo prices from ${{min}} to ${{max}} ARS/month · Filters are saved in the URL",
+    "popularLabel": "Popular searches",
+    "chipApartments": "Apartments",
+    "chipHouses": "Houses",
+    "chipBudgetMid": "Up to $900k",
+    "chipBudgetHigh": "From $900k",
+    "quickPicksTitle": "Featured to get started",
+    "quickPicksSubtitle": "Hand-picked listings ready to schedule a viewing",
+    "quickPicksViewAll": "View all",
+    "quickPicksAria": "Featured properties on home",
     "ctaProperties": "Browse properties",
     "ctaContact": "Contact us",
-    "imageAlt": "Keys with house-shaped keychain on wood"
+    "imageAlt": "Keys with house-shaped keychain on wood",
+    "julia": {
+      "name": "Julia",
+      "badge": "AI assistant",
+      "thinking": "Searching the catalog…",
+      "resultsLead": "I found {{count}} options for you:",
+      "noResults": "No matches. Try a neighborhood or property type.",
+      "close": "Close results",
+      "clear": "Clear search",
+      "placeholders": [
+        "Hi, I'm Julia, your assistant…",
+        "I use artificial intelligence to help you",
+        "Looking for an apartment or house?",
+        "Tell me an area: Palermo, Recoleta…",
+        "Ask me about rooms or budget"
+      ]
+    },
+    "voice": {
+      "button": "Voice search",
+      "title": "Talk to Julia",
+      "greeting": "Hi, I'm Julia, your assistant.",
+      "prompt": "Try saying house, hotel, apartment or cabin, and I'll show you what we have.",
+      "demoBadge": "Demo · not real AI",
+      "speaking": "Julia is speaking…",
+      "listening": "Listening…",
+      "listeningHint": "Say a keyword when you're ready.",
+      "listeningCountdown": "{{seconds}} seconds left to speak",
+      "success": "Got it — I heard “{{phrase}}”. Taking you to the listings…",
+      "successSpeak": "Perfect, let me show you what we have.",
+      "successSpeakFollowUp": "Hope you like one of them.",
+      "unrecognized": "I didn't recognize “{{phrase}}”.",
+      "unrecognizedSpeak": "I didn't understand what you said. Please repeat it.",
+      "tooManyAttemptsSpeak": "I couldn't understand you after several tries. Please try again later.",
+      "retrying": "Let's try again in a moment…",
+      "retry": "Try again",
+      "errors": {
+        "unsupported": "Your browser doesn't support speech recognition. Try Chrome or Safari on desktop.",
+        "denied": "We need microphone permission for the demo. Check your browser settings.",
+        "generic": "Couldn't use the microphone. Please try again."
+      }
+    },
+    "spotlight": {
+      "eyebrow": "Featured now",
+      "title": "One listing at a time",
+      "goTo": "Go to highlight {{n}}"
+    },
+    "typePicks": {
+      "title": "What are you looking for?",
+      "aria": "Choose a property type"
+    },
+    "trust": {
+      "headline": "See every home in detail",
+      "subline": "Explore spaces in 360° before you schedule a viewing.",
+      "hint": "Drag or swipe to look around",
+      "aria": "360-degree virtual tour of a property interior"
+    }
   },
   "stats": {
     "aria": "Statistics",
@@ -129,19 +202,29 @@
   },
   "home": {
     "metaTitle": "{{brand}} · Premium rentals in Buenos Aires",
-    "metaDescription": "Apartments and houses for rent with scheduled viewings, clear leases and professional support."
+    "metaDescription": "Apartments and houses for rent with scheduled viewings, clear leases and professional support.",
+    "carousel": {
+      "title": "All properties",
+      "subtitle": "{{count}} rentals available for you",
+      "aria": "Full rental properties catalog",
+      "viewAll": "View full catalog",
+      "viewAllHint": "{{count}} listings in total"
+    }
   },
   "properties": {
     "metaTitle": "Properties · {{brand}}",
-    "metaDescription": "Catalog of apartments and houses for rent with interactive map and filters by area and price.",
+    "metaDescription": "Catalog of apartments, houses, hotels and cabins for rent with interactive map and filters by area and price.",
     "results_one": "{{count}} result",
     "results_other": "{{count}} results",
     "onMap": " on the map",
     "tabList": "List",
     "tabMap": "Map",
     "tabAria": "Catalog view",
+    "typeAll": "All",
+    "typeFilterAria": "Filter by property type",
     "emptyTitle": "No properties match these filters",
-    "emptyBody": "Try widening the price range or clearing the area."
+    "emptyBody": "Try widening the price range or clearing the area.",
+    "viewDetail": "View details"
   },
   "filters": {
     "label": "Filters",
@@ -158,6 +241,8 @@
     "allZones": "All areas",
     "typeApartment": "Apartment",
     "typeHouse": "House",
+    "typeHotel": "Hotel",
+    "typeCabin": "Cabin",
     "roomsStudio": "Studio",
     "roomsN": "{{n}} rooms",
     "rooms4plus": "4+",
@@ -170,6 +255,10 @@
     "typeApartment": "Apt",
     "typeApartmentFull": "Apartment",
     "typeHouse": "House",
+    "typeHotel": "Hotel",
+    "typeHotelFull": "Hotel",
+    "typeCabin": "Cabin",
+    "typeCabinFull": "Cabin",
     "roomsShort": "{{rooms}} rm · {{sqm}} m² · {{beds}} bed",
     "perMonth": "/ mo",
     "breadcrumbHome": "Home",

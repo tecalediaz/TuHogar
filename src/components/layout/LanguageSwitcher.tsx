@@ -2,7 +2,7 @@ import clsx from 'clsx'
 import { forwardRef } from 'react'
 import { useTranslation } from 'react-i18next'
 
-type Variant = 'header' | 'mobile'
+type Variant = 'header' | 'cell' | 'mobile'
 
 type LanguageSwitcherProps = {
   variant?: Variant
@@ -25,16 +25,21 @@ export const LanguageSwitcher = forwardRef<HTMLButtonElement, LanguageSwitcherPr
         aria-label={t('lang.switch')}
         title={isEn ? 'Español' : 'English'}
         className={clsx(
-          'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-serif text-lg leading-none transition',
-          variant === 'mobile'
-            ? 'border border-white/20 bg-white/10 text-cream hover:border-white/35 hover:bg-white/15'
-            : 'border border-edge-strong bg-cream/90 text-carbon hover:bg-sand dark:bg-carbon/90 dark:text-cream dark:hover:bg-chocolate/80',
+          'inline-flex shrink-0 items-center justify-center transition',
+          variant === 'cell' &&
+            'h-full w-full text-carbon hover:bg-sand dark:text-carbon dark:hover:bg-white/5',
+          variant === 'header' &&
+            'h-10 w-10 rounded-full border border-edge-strong bg-cream/90 text-carbon hover:bg-sand dark:bg-white/10 dark:text-ivory dark:hover:bg-white/15',
+          variant === 'mobile' &&
+            'h-full w-full text-ivory hover:bg-white/10',
         )}
       >
         <span className="sr-only">{isEn ? 'English' : 'Español'}</span>
-        <span aria-hidden className="translate-y-px select-none">
-          文
-        </span>
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+          <circle cx="12" cy="12" r="10" />
+          <path d="M2 12h20" />
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+        </svg>
       </button>
     )
   },

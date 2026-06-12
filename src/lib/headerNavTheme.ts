@@ -10,8 +10,8 @@ export const headerNavTheme = {
     boxShadowScrolled: '0 10px 36px -14px rgba(28,28,28,0.28)',
   },
   dark: {
-    backgroundColor: 'rgba(28,28,28,0.75)',
-    backgroundColorScrolled: 'rgba(28,28,28,0.9)',
+    backgroundColor: 'rgba(10,10,10,0.78)',
+    backgroundColorScrolled: 'rgba(10,10,10,0.94)',
     borderColor: 'rgba(255,255,255,0.08)',
     borderColorInitial: 'rgba(255,255,255,0)',
     boxShadow: '0 4px 24px -8px rgba(0,0,0,0.5)',

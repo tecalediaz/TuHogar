@@ -38,12 +38,85 @@
     "loading": "Cargando experiencia"
   },
   "hero": {
-    "title1": "Encontrá tu próximo",
-    "title2": "hogar en alquiler",
-    "subtitle": "Departamentos y casas seleccionadas con visitas coordinadas, contratos claros y acompañamiento humano. Experiencia premium, trato cercano.",
+    "eyebrow": "Alquileres en CABA y GBA",
+    "titleLead": "Encontrá tu próximo",
+    "titleAccent": "hogar",
+    "subtitle": "Filtrá por zona, tipo y ambientes. Visitas coordinadas, contratos claros y acompañamiento humano desde el primer clic.",
+    "searchAria": "Buscar propiedades en alquiler",
+    "searchZone": "¿Dónde?",
+    "searchType": "Tipo",
+    "searchRooms": "Ambientes",
+    "searchSubmit": "Buscar",
+    "searchFilterPlaceholder": "Escribí para filtrar…",
+    "searchNoResults": "Sin resultados",
+    "searchHint": "Precios demo entre ${{min}} y ${{max}} ARS/mes · Los filtros se guardan en la URL",
+    "popularLabel": "Búsquedas populares",
+    "chipApartments": "Departamentos",
+    "chipHouses": "Casas",
+    "chipBudgetMid": "Hasta $900k",
+    "chipBudgetHigh": "Desde $900k",
+    "quickPicksTitle": "Destacados para empezar",
+    "quickPicksSubtitle": "Propiedades seleccionadas con disponibilidad inmediata para visitar",
+    "quickPicksViewAll": "Ver todas",
+    "quickPicksAria": "Propiedades destacadas en el inicio",
     "ctaProperties": "Ver propiedades",
     "ctaContact": "Contactanos",
-    "imageAlt": "Llaves con llavero en forma de casa sobre madera"
+    "imageAlt": "Llaves con llavero en forma de casa sobre madera",
+    "julia": {
+      "name": "Julia",
+      "badge": "Asistente IA",
+      "thinking": "Estoy buscando en el catálogo…",
+      "resultsLead": "Encontré {{count}} opciones para vos:",
+      "noResults": "No encontré coincidencias. Probá con una zona o tipo de vivienda.",
+      "close": "Cerrar resultados",
+      "clear": "Borrar búsqueda",
+      "placeholders": [
+        "Hola, soy Julia, tu asistente…",
+        "Uso inteligencia artificial para ayudarte",
+        "¿Buscás departamento o casa?",
+        "Decime una zona: Palermo, Recoleta…",
+        "Preguntame por ambientes o precio"
+      ]
+    },
+    "voice": {
+      "button": "Búsqueda por voz",
+      "title": "Hablá con Julia",
+      "greeting": "Hola, soy Julia, tu asistente.",
+      "prompt": "Probá decir casa, hotel, departamento o cabaña, y te muestro las opciones que tenemos.",
+      "demoBadge": "Demo · no es IA real",
+      "speaking": "Julia está hablando…",
+      "listening": "Te escucho…",
+      "listeningHint": "Decí una palabra cuando estés listo.",
+      "listeningCountdown": "Quedan {{seconds}} segundos para hablar",
+      "success": "Perfecto, escuché «{{phrase}}». Te llevo al listado…",
+      "successSpeak": "Perfecto, te muestro las opciones que tenemos.",
+      "successSpeakFollowUp": "Espero que te guste alguna.",
+      "unrecognized": "No reconocí «{{phrase}}».",
+      "unrecognizedSpeak": "No entendí lo que me dijiste. Por favor, repetilo.",
+      "tooManyAttemptsSpeak": "No pude entenderte después de varios intentos. Probá de nuevo más tarde.",
+      "retrying": "Volvé a intentarlo en un momento…",
+      "retry": "Intentar de nuevo",
+      "errors": {
+        "unsupported": "Tu navegador no soporta reconocimiento de voz. Usá Chrome o Safari en desktop.",
+        "denied": "Necesitamos permiso del micrófono para la demo. Revisá la configuración del navegador.",
+        "generic": "No pudimos usar el micrófono. Intentá de nuevo."
+      }
+    },
+    "spotlight": {
+      "eyebrow": "Destacado ahora",
+      "title": "Una propiedad cada momento",
+      "goTo": "Ver destacado {{n}}"
+    },
+    "typePicks": {
+      "title": "¿Qué estás buscando?",
+      "aria": "Elegí un tipo de propiedad"
+    },
+    "trust": {
+      "headline": "Mirá cada hogar en detalle",
+      "subline": "Explorá los ambientes con tecnología 360° antes de coordinar tu visita.",
+      "hint": "Arrastrá o deslizá para mirar alrededor",
+      "aria": "Recorrido virtual 360 grados del interior de una propiedad"
+    }
   },
   "stats": {
     "aria": "Estadísticas",
@@ -129,19 +202,29 @@
   },
   "home": {
     "metaTitle": "{{brand}} · Alquileres premium en CABA y GBA",
-    "metaDescription": "Departamentos y casas en alquiler con visitas coordinadas, contratos claros y acompañamiento profesional."
+    "metaDescription": "Departamentos y casas en alquiler con visitas coordinadas, contratos claros y acompañamiento profesional.",
+    "carousel": {
+      "title": "Todas las propiedades",
+      "subtitle": "{{count}} alquileres disponibles para vos",
+      "aria": "Catálogo completo de propiedades en alquiler",
+      "viewAll": "Ver catálogo completo",
+      "viewAllHint": "{{count}} alquileres en total"
+    }
   },
   "properties": {
     "metaTitle": "Propiedades · {{brand}}",
-    "metaDescription": "Catálogo de departamentos y casas en alquiler con mapa interactivo y filtros por zona y precio.",
+    "metaDescription": "Catálogo de departamentos, casas, hoteles y cabañas en alquiler con mapa interactivo y filtros por zona y precio.",
     "results_one": "{{count}} resultado",
     "results_other": "{{count}} resultados",
     "onMap": " en el mapa",
     "tabList": "Lista",
     "tabMap": "Mapa",
     "tabAria": "Vista del catálogo",
+    "typeAll": "Todos",
+    "typeFilterAria": "Filtrar por tipo de propiedad",
     "emptyTitle": "No hay propiedades con esos filtros",
-    "emptyBody": "Probá ampliar el rango de precio o limpiar la zona."
+    "emptyBody": "Probá ampliar el rango de precio o limpiar la zona.",
+    "viewDetail": "Ver detalle"
   },
   "filters": {
     "label": "Filtros",
@@ -158,6 +241,8 @@
     "allZones": "Todas las zonas",
     "typeApartment": "Departamento",
     "typeHouse": "Casa",
+    "typeHotel": "Hotel",
+    "typeCabin": "Cabaña",
     "roomsStudio": "Monoambiente",
     "roomsN": "{{n}} ambientes",
     "rooms4plus": "4 o más",
@@ -170,6 +255,10 @@
     "typeApartment": "Depto",
     "typeApartmentFull": "Departamento",
     "typeHouse": "Casa",
+    "typeHotel": "Hotel",
+    "typeHotelFull": "Hotel",
+    "typeCabin": "Cabaña",
+    "typeCabinFull": "Cabaña",
     "roomsShort": "{{rooms}} amb. · {{sqm}} m² · {{beds}} dorm.",
     "perMonth": "/ mes",
     "breadcrumbHome": "Inicio",
