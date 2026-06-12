@@ -1,11 +1,11 @@
-import type { SVGProps } from 'react'
+import type { ReactElement, SVGProps } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { propertyTypeLabelKey } from '../../lib/propertyType'
 import { propertySearchHref } from '../../lib/searchParams'
 import type { PropertyType } from '../../types/property'
 
-const TYPE_PICKS: { type: PropertyType; Icon: (props: SVGProps<SVGSVGElement>) => JSX.Element }[] = [
+const TYPE_PICKS: { type: PropertyType; Icon: (props: SVGProps<SVGSVGElement>) => ReactElement }[] = [
   { type: 'casa', Icon: CasaIcon },
   { type: 'departamento', Icon: DepartamentoIcon },
   { type: 'hotel', Icon: HotelIcon },

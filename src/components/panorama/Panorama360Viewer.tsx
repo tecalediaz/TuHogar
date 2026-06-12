@@ -46,7 +46,7 @@ export function Panorama360Viewer({
         maxFov: 90,
         fisheye: false,
         // null oculta el texto; '' cae al default "Loading..." de la librería
-        loadingTxt: null,
+        loadingTxt: null as unknown as string,
       })
 
       viewerRef.current = viewer

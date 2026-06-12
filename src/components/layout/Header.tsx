@@ -31,30 +31,30 @@ function compactMetrics() {
 
   if (desktop) {
     return {
-      navHeight: wide ? [64, 48] : [64, 48],
-      logoHeight: [36, 28],
-      logoPadX: [20, 14],
-      cellWidth: wide ? [120, 104] : [108, 96],
-      linkFontSize: [14, 12],
-      consultPadX: [32, 24],
-      consultFontSize: [14, 12],
-      iconCellWidth: [56, 44],
-      menuPadX: [16, 12],
-      menuIconSize: [20, 16],
+      navHeight: [64, 48] as const,
+      logoHeight: [36, 28] as const,
+      logoPadX: [20, 14] as const,
+      cellWidth: wide ? ([120, 104] as const) : ([108, 96] as const),
+      linkFontSize: [14, 12] as const,
+      consultPadX: [32, 24] as const,
+      consultFontSize: [14, 12] as const,
+      iconCellWidth: [56, 44] as const,
+      menuPadX: [16, 12] as const,
+      menuIconSize: [20, 16] as const,
     } as const
   }
 
   return {
-    navHeight: [56, 44],
-    logoHeight: [32, 26],
-    logoPadX: [16, 12],
-    cellWidth: [108, 96],
-    linkFontSize: [14, 12],
-    consultPadX: [20, 16],
-    consultFontSize: [14, 12],
-    iconCellWidth: [56, 44],
-    menuPadX: [16, 12],
-    menuIconSize: [20, 16],
+    navHeight: [56, 44] as const,
+    logoHeight: [32, 26] as const,
+    logoPadX: [16, 12] as const,
+    cellWidth: [108, 96] as const,
+    linkFontSize: [14, 12] as const,
+    consultPadX: [20, 16] as const,
+    consultFontSize: [14, 12] as const,
+    iconCellWidth: [56, 44] as const,
+    menuPadX: [16, 12] as const,
+    menuIconSize: [20, 16] as const,
   } as const
 }
 
