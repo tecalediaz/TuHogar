@@ -1,6 +1,7 @@
 import L from 'leaflet'
 import { useEffect, useMemo } from 'react'
 import { MapContainer, Marker, TileLayer, useMap } from 'react-leaflet'
+import { cn } from '../../lib/cn'
 import type { Property } from '../../types/property'
 
 import 'leaflet/dist/leaflet.css'
@@ -10,8 +11,8 @@ function buildIcon(active: boolean) {
     className: 'raiz-marker',
     html: `<div style="
       width:28px;height:28px;border-radius:9999px;
-      background:${active ? '#B8860B' : '#D4A017'};
-      border:3px solid #faf6f0;
+      background:var(${active ? '--color-gold-dark' : '--color-gold'});
+      border:3px solid var(--color-ivory);
       box-shadow:0 10px 25px rgba(60,47,47,.35);
       transform:translate(-2px,-2px);
     "></div>`,
@@ -94,12 +95,10 @@ export function PropertyMap({
     ))
   }, [properties, onSelect, selectedId])
 
-  const shellClass = [
+  const shellClass = cn(
     'leaflet-warm-tiles h-[min(68vh,320px)] overflow-hidden rounded-3xl ring-1 ring-edge sm:h-[420px] lg:h-[560px]',
     className,
-  ]
-    .filter(Boolean)
-    .join(' ')
+  )
 
   return (
     <div className={shellClass}>

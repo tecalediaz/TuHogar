@@ -1,6 +1,6 @@
-import clsx from 'clsx'
 import { useCallback, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { cn } from '../../lib/cn'
 
 type TiltState = {
   rotateX: number
@@ -57,7 +57,7 @@ export function PropertyTiltImage({
   return (
     <div
       ref={rootRef}
-      className={clsx('relative', className)}
+      className={cn('relative', className)}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       style={reduced ? undefined : { perspective: '900px' }}
@@ -77,7 +77,7 @@ export function PropertyTiltImage({
         <img
           src={src}
           alt={alt}
-          className={clsx('absolute inset-0 h-full w-full object-cover', imageClassName)}
+          className={cn('absolute inset-0 h-full w-full object-cover', imageClassName)}
           loading="lazy"
           draggable={false}
         />

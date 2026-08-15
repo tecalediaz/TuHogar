@@ -1,5 +1,5 @@
-import clsx from 'clsx'
 import { type InputHTMLAttributes, forwardRef } from 'react'
+import { cn } from '../../lib/cn'
 
 export type InputProps = InputHTMLAttributes<HTMLInputElement> & {
   label: string
@@ -19,7 +19,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       <input
         ref={ref}
         id={inputId}
-        className={clsx(
+        className={cn(
           'min-h-11 rounded-xl border border-sand bg-surface px-4 py-2 text-carbon shadow-sm transition placeholder:text-muted/70 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/25',
           error && 'border-red-500/80 focus:border-red-500 focus:ring-red-200',
           className,

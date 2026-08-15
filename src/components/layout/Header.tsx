@@ -3,25 +3,32 @@ import clsx from 'clsx'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { buttonClass } from '../../lib/buttonClass'
 import { brand } from '../../config/brand'
+import { JULIA_VOICE_MODE } from '../../config/juliaVoice'
+import { useJuliaVoice } from '../../context/JuliaVoiceProvider'
 import { useTheme } from '../../context/ThemeProvider'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { headerNavTheme } from '../../lib/headerNavTheme'
+import { HeaderJuliaControl } from './HeaderJuliaControl'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { ThemeToggle } from './ThemeToggle'
-
-const cellBorder = 'border-edge'
 
 /** Píxeles de scroll para pasar de expandido a compacto (1:1 con el scroll, sin lag). */
 const COMPACT_RANGE_PX = 72
 
 function navLinkClass(isActive: boolean) {
   return clsx(
-    'flex h-full w-full items-center justify-center px-2.5 text-sm font-semibold antialiased',
+    'group relative flex h-full w-full items-center justify-center px-2.5 text-sm font-semibold antialiased transition-colors duration-300',
+    isActive ? 'text-gold' : 'text-muted hover:text-carbon dark:hover:text-ivory',
+  )
+}
+
+function navLinkFillClass(isActive: boolean) {
+  return clsx(
+    'pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 ease-out',
     isActive
-      ? 'bg-gold/12 text-gold'
-      : 'text-muted hover:bg-sand hover:text-carbon dark:hover:bg-white/5 dark:hover:text-ivory',
+      ? 'bg-gold/12 opacity-100'
+      : 'bg-sand group-hover:opacity-100 dark:bg-white/5',
   )
 }
 
@@ -36,9 +43,8 @@ function compactMetrics() {
       logoPadX: [20, 14] as const,
       cellWidth: wide ? ([120, 104] as const) : ([108, 96] as const),
       linkFontSize: [14, 12] as const,
-      consultPadX: [32, 24] as const,
-      consultFontSize: [14, 12] as const,
-      iconCellWidth: [56, 44] as const,
+      iconCellWidth: [64, 48] as const,
+      juliaCellWidth: wide ? ([152, 128] as const) : ([136, 116] as const),
       menuPadX: [16, 12] as const,
       menuIconSize: [20, 16] as const,
     } as const
@@ -50,9 +56,8 @@ function compactMetrics() {
     logoPadX: [16, 12] as const,
     cellWidth: [108, 96] as const,
     linkFontSize: [14, 12] as const,
-    consultPadX: [20, 16] as const,
-    consultFontSize: [14, 12] as const,
     iconCellWidth: [56, 44] as const,
+    juliaCellWidth: [120, 104] as const,
     menuPadX: [16, 12] as const,
     menuIconSize: [20, 16] as const,
   } as const
@@ -72,9 +77,9 @@ export function Header() {
   const navRef = useRef<HTMLElement | null>(null)
   const logoWrapRef = useRef<HTMLDivElement | null>(null)
   const logoRef = useRef<HTMLImageElement | null>(null)
-  const consultRef = useRef<HTMLAnchorElement | null>(null)
   const langCellRef = useRef<HTMLDivElement | null>(null)
   const themeCellRef = useRef<HTMLDivElement | null>(null)
+  const juliaCellRef = useRef<HTMLDivElement | null>(null)
   const menuBtnRef = useRef<HTMLButtonElement | null>(null)
   const menuIconRef = useRef<SVGSVGElement | null>(null)
   const navCellRefs = useRef<(HTMLDivElement | null)[]>([])
@@ -82,6 +87,9 @@ export function Header() {
   const panel = useRef<HTMLDivElement | null>(null)
   const mobileLinks = useRef<HTMLElement | null>(null)
   const location = useLocation()
+  const julia = useJuliaVoice()
+  const juliaInHeader =
+    JULIA_VOICE_MODE === 'realtime' && julia.conversation.active && location.pathname !== '/'
 
   const navLinks = useMemo(
     () =>
@@ -110,9 +118,9 @@ export function Header() {
     const nav = navRef.current
     const logoWrap = logoWrapRef.current
     const logo = logoRef.current
-    const consult = consultRef.current
     const langCell = langCellRef.current
     const themeCell = themeCellRef.current
+    const juliaCell = juliaCellRef.current
     const menuBtn = menuBtnRef.current
     const menuIcon = menuIconRef.current
     const navCells = navCellRefs.current.filter(Boolean) as HTMLDivElement[]
@@ -131,15 +139,9 @@ export function Header() {
       gsap.set(logoWrap, { paddingLeft: pad(m.logoPadX), paddingRight: pad(m.logoPadX) })
       gsap.set(navCells, { width: pad(m.cellWidth) })
       gsap.set(links, { fontSize: pad(m.linkFontSize) })
-      if (consult) {
-        gsap.set(consult, {
-          paddingLeft: pad(m.consultPadX),
-          paddingRight: pad(m.consultPadX),
-          fontSize: pad(m.consultFontSize),
-        })
-      }
       if (langCell) gsap.set(langCell, { width: pad(m.iconCellWidth) })
       if (themeCell) gsap.set(themeCell, { width: pad(m.iconCellWidth) })
+      if (juliaCell) gsap.set(juliaCell, { width: pad(m.juliaCellWidth) })
       if (menuBtn) {
         gsap.set(menuBtn, { paddingLeft: pad(m.menuPadX), paddingRight: pad(m.menuPadX) })
       }
@@ -182,7 +184,7 @@ export function Header() {
       window.removeEventListener('resize', tick)
       if (rafId) window.cancelAnimationFrame(rafId)
     }
-  }, [reduced, navColors, theme, navLinks])
+  }, [reduced, navColors, theme, navLinks, juliaInHeader])
 
   useLayoutEffect(() => {
     const p = panel.current
@@ -211,19 +213,13 @@ export function Header() {
 
   return (
     <>
-      <header
-        ref={headerRef}
-        className="fixed inset-x-0 top-0 z-40 border-b border-edge bg-surface"
-      >
+      <header ref={headerRef} className="fixed inset-x-0 top-0 z-40 bg-surface">
         <nav
           ref={navRef}
           aria-label={t('nav.main')}
-          className="grid grid-cols-[1fr_auto] md:grid-cols-[auto_1fr_auto]"
+          className="mx-auto flex max-w-7xl items-stretch justify-between px-4 md:px-8"
         >
-          <div
-            ref={logoWrapRef}
-            className={clsx('flex items-center justify-center border-r px-5', cellBorder)}
-          >
+          <div ref={logoWrapRef} className="flex items-center justify-center">
             <Link to="/" className="flex items-center">
               <img
                 ref={logoRef}
@@ -234,78 +230,80 @@ export function Header() {
             </Link>
           </div>
 
-          <div className="hidden items-stretch justify-center md:flex">
-            <div className={clsx('grid h-full grid-cols-3 border-x', cellBorder)}>
-              {navLinks.map(({ to, label }, index) => (
-                <div
-                  key={to}
+          <div className="hidden h-full flex-1 items-stretch justify-center gap-px md:flex">
+            {navLinks.map(({ to, label }, index) => (
+              <div
+                key={to}
+                ref={(el) => {
+                  navCellRefs.current[index] = el
+                }}
+                className="h-full w-[7.5rem]"
+              >
+                <NavLink
                   ref={(el) => {
-                    navCellRefs.current[index] = el
+                    navLinkRefs.current[index] = el
                   }}
-                  className={clsx(
-                    'w-[7.5rem]',
-                    index < navLinks.length - 1 && 'border-r',
-                    cellBorder,
-                  )}
+                  to={to}
+                  className={({ isActive }) => navLinkClass(isActive)}
                 >
-                  <NavLink
-                    ref={(el) => {
-                      navLinkRefs.current[index] = el
-                    }}
-                    to={to}
-                    className={({ isActive }) => navLinkClass(isActive)}
-                  >
-                    {label}
-                  </NavLink>
+                  {({ isActive }) => (
+                    <>
+                      <span aria-hidden className={navLinkFillClass(isActive)} />
+                      <span className="relative">{label}</span>
+                    </>
+                  )}
+                </NavLink>
+              </div>
+            ))}
+          </div>
+
+          <div className="hidden h-full items-stretch gap-px md:flex">
+            {juliaInHeader ? (
+              <div ref={juliaCellRef} className="flex h-full w-[8.5rem] shrink-0 items-center px-1 lg:w-[9.5rem]">
+                <HeaderJuliaControl className="w-full" />
+              </div>
+            ) : (
+              <>
+                <div ref={langCellRef} className="flex h-full w-16 shrink-0 items-stretch justify-center">
+                  <LanguageSwitcher variant="cell" />
                 </div>
-              ))}
-            </div>
+
+                <div ref={themeCellRef} className="flex h-full w-16 shrink-0 items-stretch justify-center">
+                  <ThemeToggle variant="cell" />
+                </div>
+              </>
+            )}
           </div>
 
-          <div className="hidden h-full md:grid md:grid-cols-[auto_auto_auto]">
-            <div ref={langCellRef} className={clsx('h-full w-14 border-l', cellBorder)}>
-              <LanguageSwitcher variant="cell" />
-            </div>
-
-            <div ref={themeCellRef} className={clsx('h-full w-14 border-l', cellBorder)}>
-              <ThemeToggle variant="cell" />
-            </div>
-
-            <Link
-              ref={consultRef}
-              to="/contacto"
-              className={clsx(
-                buttonClass('primary'),
-                'h-full !rounded-none border-l px-5 text-sm md:px-8',
-                cellBorder,
-              )}
+          <div className="flex h-full items-stretch md:hidden">
+            {juliaInHeader ? (
+              <div className="flex h-full w-[7.5rem] shrink-0 items-center px-1">
+                <HeaderJuliaControl className="w-full" />
+              </div>
+            ) : null}
+            <button
+              ref={menuBtnRef}
+              type="button"
+              className="inline-flex h-full items-center justify-center px-4 text-carbon dark:text-carbon"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen((v) => !v)}
             >
-              {t('nav.consult')}
-            </Link>
+              <span className="sr-only">{open ? t('nav.closeMenu') : t('nav.openMenu')}</span>
+              <svg
+                ref={menuIconRef}
+                viewBox="0 0 24 24"
+                className="h-5 w-5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                aria-hidden
+              >
+                {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+              </svg>
+            </button>
           </div>
-
-          <button
-            ref={menuBtnRef}
-            type="button"
-            className="inline-flex h-full items-center justify-center px-4 text-carbon md:hidden dark:text-carbon"
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            onClick={() => setOpen((v) => !v)}
-          >
-            <span className="sr-only">{open ? t('nav.closeMenu') : t('nav.openMenu')}</span>
-            <svg
-              ref={menuIconRef}
-              viewBox="0 0 24 24"
-              className="h-5 w-5"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              aria-hidden
-            >
-              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-            </svg>
-          </button>
         </nav>
       </header>
 
@@ -354,14 +352,6 @@ export function Header() {
             </NavLink>
           ))}
         </nav>
-
-        <Link
-          to="/contacto"
-          onClick={() => setOpen(false)}
-          className={buttonClass('primary', 'w-full justify-center py-3.5 text-base', { square: true })}
-        >
-          {t('nav.consultNow')}
-        </Link>
       </div>
     </>
   )

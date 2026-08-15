@@ -3,6 +3,7 @@ import '@photo-sphere-viewer/core/index.css'
 import clsx from 'clsx'
 import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { registerPanoramaTourControl } from '../../lib/panoramaTourControl'
 
 type Panorama360ViewerProps = {
   src: string
@@ -60,11 +61,35 @@ export function Panorama360Viewer({
 
       viewer.addEventListener('ready', onReady)
       viewer.addEventListener('panorama-error', onError)
+
+      registerPanoramaTourControl({
+        nudge: async () => {
+          try {
+            const current = viewer.getPosition()
+            await viewer.animate({
+              yaw: current.yaw + 0.7,
+              pitch: Math.min(0.25, current.pitch + 0.08),
+              speed: '12rpm',
+            })
+          } catch {
+            try {
+              const current = viewer.getPosition()
+              viewer.rotate({
+                yaw: current.yaw + 0.55,
+                pitch: current.pitch,
+              })
+            } catch {
+              /* ignore */
+            }
+          }
+        },
+      })
     })
 
     return () => {
       cancelled = true
       cancelAnimationFrame(frame)
+      registerPanoramaTourControl(null)
       if (viewerRef.current) {
         viewerRef.current.destroy()
         viewerRef.current = null

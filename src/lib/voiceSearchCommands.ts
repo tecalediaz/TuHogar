@@ -16,14 +16,6 @@ export function parseVoiceTranscript(transcript: string): Partial<PropertyFilter
     return { tipo: 'casa' }
   }
 
-  if (/\b(caba[nñ]a|caba[nñ]as|cabin|cabins)\b/.test(text)) {
-    return { tipo: 'cabana' }
-  }
-
-  if (/\b(hotel|hoteles|hotels)\b/.test(text)) {
-    return { tipo: 'hotel' }
-  }
-
   if (
     /\b(departamento|departamentos|depto|deptos|apartamento|apartment|apartments)\b/.test(text)
   ) {

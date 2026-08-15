@@ -55,9 +55,10 @@ export function HeroTrustSection() {
 
   return (
     <section
+      id="tour-360"
       ref={sectionRef}
       aria-labelledby="hero-trust-heading"
-      className="border-b border-edge bg-ink"
+      className="scroll-mt-20 border-b border-edge bg-ink"
     >
       <div ref={containerRef} className="relative h-[min(74vh,720px)] w-full">
         <Panorama360Viewer

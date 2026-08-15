@@ -18,8 +18,6 @@ const TYPE_FILTERS: { value: PropertyType | ''; labelKey: string }[] = [
   { value: '', labelKey: 'properties.typeAll' },
   { value: 'casa', labelKey: 'property.typeHouse' },
   { value: 'departamento', labelKey: 'property.typeApartment' },
-  { value: 'hotel', labelKey: 'property.typeHotel' },
-  { value: 'cabana', labelKey: 'property.typeCabin' },
 ]
 
 function pillButtonClass(active: boolean) {
@@ -39,6 +37,18 @@ export default function Properties() {
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [viewTab, setViewTab] = useState<ViewTab>('lista')
   const emptyRef = useRef<HTMLDivElement | null>(null)
+  const [lastHighlightSlug, setLastHighlightSlug] = useState<string | null>(null)
+
+  // Julia puede pedir resaltar una propiedad puntual del listado vía ?destacar=<slug>
+  const destacarSlug = searchParams.get('destacar')
+  if (destacarSlug && destacarSlug !== lastHighlightSlug) {
+    setLastHighlightSlug(destacarSlug)
+    const match = properties.find((p) => p.slug === destacarSlug)
+    if (match) {
+      setSelectedId(match.id)
+      if (viewTab !== 'lista') setViewTab('lista')
+    }
+  }
 
   useEffect(() => {
     if ([...searchParams.keys()].length === 0) {

@@ -16,6 +16,7 @@ export const brand = {
   credits: {
     url: 'https://tecalediaz.com',
     label: 'tecalediaz.com',
+    experienceYears: 5,
   },
   /** Rango demo para filtros (ARS/mes) */
   priceRange: { min: 300_000, max: 2_500_000 },

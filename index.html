@@ -19,12 +19,13 @@
     <script>
       ;(function () {
         try {
-          var key = 'hougar-theme'
+          var key = 'hougar-theme-pref'
           var stored = localStorage.getItem(key)
           var dark =
             stored === 'dark' ||
             (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
           if (dark) document.documentElement.classList.add('dark')
+          else document.documentElement.classList.remove('dark')
         } catch (e) {}
       })()
     </script>

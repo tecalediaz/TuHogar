@@ -31,7 +31,11 @@ export function CtaSection() {
   }, [reduced])
 
   return (
-    <section ref={root} className="border-b border-edge bg-gold py-16 text-ivory md:py-24">
+    <section
+      id="tour-cta"
+      ref={root}
+      className="scroll-mt-24 border-b border-edge bg-gold py-16 text-ivory md:py-24"
+    >
       <div className="mx-auto max-w-7xl px-4 md:px-8">
         <div className="relative grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div className="space-y-4">

@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import clsx from 'clsx'
-import { type ReactNode, useEffect, useMemo, useState } from 'react'
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
@@ -17,6 +17,13 @@ import { Textarea } from '../components/ui/Textarea'
 import { Toast } from '../components/ui/Toast'
 import { brand } from '../config/brand'
 import { properties } from '../data/properties'
+import type { JuliaContactFields } from '../lib/juliaActions'
+import {
+  acknowledgeContactFill,
+  acknowledgeContactSubmit,
+  subscribeContactForm,
+} from '../lib/juliaContactBridge'
+import { CARD_RADIUS } from '../lib/cardClass'
 import { getPropertyTitle } from '../lib/propertyLocale'
 
 function delay(ms: number) {
@@ -25,12 +32,15 @@ function delay(ms: number) {
   })
 }
 
+/** Se usa tanto para Input/Textarea (que fusionan esto con sus clases por defecto
+ *  vía `cn()`, así que `bg-cream` gana sobre su `bg-surface` interno) como para el
+ *  <select> nativo de más abajo, que no tiene estilos propios y necesita el set completo. */
 const fieldClass =
   'min-h-11 w-full min-w-0 rounded-xl border border-sand bg-cream px-3 py-2 text-base text-carbon shadow-sm transition placeholder:text-muted/70 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/25 sm:px-4'
 
 const labelClass = 'flex min-w-0 flex-col gap-1.5 text-sm font-medium text-carbon sm:gap-2'
 
-const cardClass = 'rounded-3xl border border-edge bg-surface'
+const cardClass = `${CARD_RADIUS} border border-edge bg-surface`
 
 type FormValues = {
   name: string
@@ -50,7 +60,7 @@ const phoneTel = `tel:${brand.phoneDisplay.replace(/\D/g, '')}`
 
 function FormFieldShell({ complete, children }: { complete: boolean; children: ReactNode }) {
   return (
-    <div className="relative min-w-0">
+    <div className="relative min-w-0 [&_input]:pr-10 [&_select]:pr-10 [&_textarea]:pr-10">
       {children}
       <FieldCompleteBadge visible={complete} />
     </div>
@@ -60,6 +70,8 @@ function FormFieldShell({ complete, children }: { complete: boolean; children: R
 export default function Contact() {
   const { t, i18n } = useTranslation()
   const [searchParams] = useSearchParams()
+  const formRef = useRef<HTMLFormElement>(null)
+  const phaseRef = useRef<SubmitPhase>('idle')
   const [toast, setToast] = useState<{ message: string; variant: 'success' | 'error' } | null>(null)
   const [phase, setPhase] = useState<SubmitPhase>('idle')
   const [activeStep, setActiveStep] = useState<SubmitStep | null>(null)
@@ -70,10 +82,7 @@ export default function Contact() {
       z.object({
         name: z.string().min(2, t('contact.validation.nameMin')),
         email: z.string().email(t('contact.validation.email')),
-        phone: z
-          .string()
-          .min(1, t('contact.validation.phoneRequired'))
-          .refine((v) => v.replace(/\D/g, '').length >= 10, t('contact.validation.phoneMin')),
+        phone: z.string().min(1, t('contact.validation.phoneRequired')),
         message: z.string().min(10, t('contact.validation.messageMin')),
         propertySlug: z.string().optional(),
       }),
@@ -85,13 +94,23 @@ export default function Contact() {
     handleSubmit,
     reset,
     setValue,
+    getValues,
+    trigger,
     formState: { errors },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
     defaultValues: {
+      name: '',
+      email: '',
+      phone: '',
+      message: '',
       propertySlug: searchParams.get('propiedad') ?? '',
     },
   })
+
+  useEffect(() => {
+    phaseRef.current = phase
+  }, [phase])
 
   useEffect(() => {
     const slug = searchParams.get('propiedad')
@@ -136,6 +155,121 @@ export default function Contact() {
   }
 
   const onSubmit = handleSubmit(runSubmitFlow)
+
+  const applyJuliaFill = useCallback(
+    (fields: JuliaContactFields, demo = false) => {
+      const current = getValues()
+      const next: FormValues = {
+        name: fields.name?.trim() || current.name || '',
+        email: fields.email?.trim() || current.email || '',
+        phone: fields.phone?.trim() || current.phone || '',
+        message: fields.message?.trim() || current.message || '',
+        propertySlug: fields.propertySlug?.trim() || current.propertySlug || '',
+      }
+
+      // reset escribe todos los inputs de una; setValue a veces no refresca el DOM a tiempo.
+      reset(next, { keepDefaultValues: true })
+      void trigger(['name', 'email', 'phone', 'message', 'propertySlug'])
+
+      const filled = (['name', 'email', 'phone', 'message', 'propertySlug'] as const).filter(
+        (key) => Boolean(fields[key]?.trim()),
+      )
+
+      if (filled.length > 0) {
+        setCompletedFields((prev) => new Set([...prev, ...filled]))
+        setToast({
+          message: demo
+            ? t('hero.voice.realtime.tourDemoFill')
+            : Boolean(fields.name || fields.email || fields.phone)
+              ? t('hero.voice.realtime.contactFilledReview')
+              : t('hero.voice.realtime.contactOpening'),
+          variant: 'success',
+        })
+      }
+
+      acknowledgeContactFill()
+    },
+    [getValues, reset, t, trigger],
+  )
+
+  const applyJuliaSubmit = useCallback(
+    async (demo = false) => {
+      if (phaseRef.current !== 'idle') {
+        acknowledgeContactSubmit({
+          ok: false,
+          submitted: false,
+          error: 'busy',
+          missing: ['name', 'email', 'phone', 'message'],
+        })
+        return
+      }
+
+      const values = getValues()
+      const valid = await trigger()
+
+      const missing = (['name', 'email', 'phone', 'message'] as const).filter((key) => {
+        const raw = (values[key] ?? '').trim()
+        if (!raw) return true
+        if (key === 'name' && raw.length < 2) return true
+        if (key === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw)) return true
+        if (key === 'message' && raw.length < 10) return true
+        return false
+      })
+
+      if (!valid || missing.length > 0) {
+        setToast({
+          message: demo
+            ? t('hero.voice.realtime.tourDemoIncomplete')
+            : t('hero.voice.realtime.contactIncomplete'),
+          variant: 'error',
+        })
+        acknowledgeContactSubmit({
+          ok: false,
+          submitted: false,
+          missing,
+          values: {
+            name: values.name,
+            email: values.email,
+            phone: values.phone,
+            message: values.message,
+            propertySlug: values.propertySlug,
+          },
+        })
+        return
+      }
+
+      if (demo) {
+        setToast({ message: t('hero.voice.realtime.tourDemoSubmit'), variant: 'success' })
+      }
+      formRef.current?.requestSubmit()
+      acknowledgeContactSubmit({
+        ok: true,
+        submitted: true,
+        values: {
+          name: values.name,
+          email: values.email,
+          phone: values.phone,
+          message: values.message,
+          propertySlug: values.propertySlug,
+        },
+      })
+    },
+    [getValues, t, trigger],
+  )
+
+  const applyJuliaFillRef = useRef(applyJuliaFill)
+  const applyJuliaSubmitRef = useRef(applyJuliaSubmit)
+  applyJuliaFillRef.current = applyJuliaFill
+  applyJuliaSubmitRef.current = applyJuliaSubmit
+
+  useEffect(() => {
+    return subscribeContactForm({
+      onFill: (event) => applyJuliaFillRef.current(event.fields, Boolean(event.demo)),
+      onSubmit: (event) => {
+        void applyJuliaSubmitRef.current(Boolean(event.demo))
+      },
+    })
+  }, [])
 
   const handleSuccessClose = () => {
     setPhase('idle')
@@ -198,6 +332,7 @@ export default function Contact() {
           </header>
 
           <form
+            ref={formRef}
             onSubmit={onSubmit}
             className={clsx(
               cardClass,

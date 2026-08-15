@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Link, NavLink } from 'react-router-dom'
+import { NavLink } from 'react-router-dom'
 import { brand } from '../../config/brand'
 
 const link = ({ isActive }: { isActive: boolean }) =>
@@ -46,27 +46,16 @@ export function Footer() {
           <p className="font-display text-lg text-ivory/90">
             {t('footer.copyright', { year: FOOTER_YEAR, name: brand.name })}
           </p>
-          <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-ivory/55">
-            <Link
-              to="/propiedades"
-              className="font-semibold text-gold underline-offset-4 transition hover:text-ivory hover:underline"
+          <p className="text-sm text-ivory/55">
+            {t('footer.designedBy')}{' '}
+            <a
+              href={brand.credits.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-ivory/75 underline-offset-4 transition hover:text-gold hover:underline"
             >
-              {t('footer.viewProperties')}
-            </Link>
-            <span className="text-ivory/35" aria-hidden>
-              ·
-            </span>
-            <span>
-              {t('footer.designedBy')}{' '}
-              <a
-                href={brand.credits.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-ivory/75 underline-offset-4 transition hover:text-gold hover:underline"
-              >
-                {brand.credits.label}
-              </a>
-            </span>
+              {brand.credits.label}
+            </a>
           </p>
         </div>
       </div>

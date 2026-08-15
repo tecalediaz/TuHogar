@@ -1,5 +1,5 @@
-import clsx from 'clsx'
 import { type TextareaHTMLAttributes, forwardRef } from 'react'
+import { cn } from '../../lib/cn'
 
 export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
   label: string
@@ -19,7 +19,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
       <textarea
         ref={ref}
         id={inputId}
-        className={clsx(
+        className={cn(
           'min-h-32 rounded-xl border border-sand bg-surface px-4 py-3 text-carbon shadow-sm transition placeholder:text-muted/70 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/25',
           error && 'border-red-500/80 focus:border-red-500 focus:ring-red-200',
           className,

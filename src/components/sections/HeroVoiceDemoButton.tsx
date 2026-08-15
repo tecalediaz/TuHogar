@@ -18,9 +18,11 @@ export type HeroVoiceConversation = {
   listening: boolean
   heard: string
   errorKey: string
+  mode?: 'demo' | 'realtime'
+  assistantLine?: string
 }
 
-type HeroVoiceButtonProps = {
+type HeroVoiceDemoButtonProps = {
   open: boolean
   onOpenChange: (open: boolean) => void
   onConversationChange?: (state: HeroVoiceConversation) => void
@@ -28,16 +30,16 @@ type HeroVoiceButtonProps = {
   retryRef?: MutableRefObject<(() => void) | null>
 }
 
-export function HeroVoiceButton({
+/** Julia robot: Web Speech API del navegador (demo gratis, sin OpenAI). */
+export function HeroVoiceDemoButton({
   open,
   onOpenChange,
   onConversationChange,
   cancelRef,
   retryRef,
-}: HeroVoiceButtonProps) {
+}: HeroVoiceDemoButtonProps) {
   const { t, i18n } = useTranslation()
   const navigate = useNavigate()
-  const rootRef = useRef<HTMLDivElement>(null)
   const flowIdRef = useRef(0)
   const openRef = useRef(false)
   const beginListeningRef = useRef<() => void>(() => {})
@@ -222,6 +224,7 @@ export function HeroVoiceButton({
       listening: open && isListening,
       heard,
       errorKey,
+      mode: 'demo',
     })
   }, [open, phase, isListening, heard, errorKey, onConversationChange])
 
@@ -247,6 +250,7 @@ export function HeroVoiceButton({
         listening: false,
         heard: '',
         errorKey: '',
+        mode: 'demo',
       })
     }
   }, [onConversationChange])
@@ -260,23 +264,16 @@ export function HeroVoiceButton({
   }, [open, runIntroFlow, cancelSession])
 
   return (
-    <div ref={rootRef} className="relative shrink-0">
-      <button
-        type="button"
-        onClick={() => (open ? close() : onOpenChange(true))}
-        aria-expanded={open}
-        aria-controls="hero-voice-search-panel"
-        aria-label={t('hero.voice.button')}
-        className={clsx(
-          'inline-flex h-[3.25rem] w-[3.25rem] cursor-pointer items-center justify-center rounded-2xl border transition sm:h-[3.375rem] sm:w-[3.375rem]',
-          'border-white/20 bg-surface/95 text-gold backdrop-blur-md',
-          'hover:border-gold/50 hover:bg-surface',
-          open && 'border-gold/60 ring-2 ring-gold/30',
-        )}
-      >
-        <MicIcon active={open} />
-      </button>
-    </div>
+    <button
+      type="button"
+      onClick={() => (open ? close() : onOpenChange(true))}
+      aria-expanded={open}
+      aria-controls="hero-voice-search-panel"
+      aria-label={t('hero.voice.button')}
+      className="julia-ai-shell__mic"
+    >
+      <MicIcon active={open} />
+    </button>
   )
 }
 

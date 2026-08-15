@@ -1,7 +1,7 @@
-import clsx from 'clsx'
 import { forwardRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useTheme } from '../../context/ThemeProvider'
+import { iconButtonClass } from '../../lib/buttonClass'
 
 type Variant = 'header' | 'cell' | 'mobile'
 
@@ -24,15 +24,7 @@ export const ThemeToggle = forwardRef<HTMLButtonElement, ThemeToggleProps>(funct
       onClick={toggleTheme}
       aria-label={t('theme.toggle')}
       title={isDark ? t('theme.light') : t('theme.dark')}
-      className={clsx(
-        'inline-flex shrink-0 items-center justify-center transition',
-        variant === 'cell' &&
-          'h-full w-full text-carbon hover:bg-sand dark:text-carbon dark:hover:bg-white/5',
-        variant === 'header' &&
-          'h-10 w-10 rounded-full border border-edge-strong bg-cream/90 text-carbon hover:bg-sand dark:bg-white/10 dark:text-ivory dark:hover:bg-white/15',
-        variant === 'mobile' &&
-          'h-full w-full text-ivory hover:bg-white/10',
-      )}
+      className={iconButtonClass(variant)}
     >
       <span className="sr-only">{isDark ? t('theme.light') : t('theme.dark')}</span>
       {isDark ? (

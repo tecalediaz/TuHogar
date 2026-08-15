@@ -9,10 +9,11 @@ import {
 } from 'react'
 import {
   applyThemeClass,
+  clearLegacyTheme,
   getStoredTheme,
+  persistTheme,
   resolveTheme,
   type Theme,
-  THEME_STORAGE_KEY,
 } from '../lib/themeStorage'
 
 type ThemeContextValue = {
@@ -29,29 +30,37 @@ function readInitialTheme(): Theme {
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(readInitialTheme)
+  const [followsSystem, setFollowsSystem] = useState(() => getStoredTheme() === null)
 
   useEffect(() => {
+    clearLegacyTheme()
     applyThemeClass(theme)
-    localStorage.setItem(THEME_STORAGE_KEY, theme)
   }, [theme])
 
   useEffect(() => {
+    if (!followsSystem) return
+
     const media = window.matchMedia('(prefers-color-scheme: dark)')
     const onChange = () => {
-      if (getStoredTheme() !== null) return
-      const next = media.matches ? 'dark' : 'light'
-      setThemeState(next)
+      setThemeState(media.matches ? 'dark' : 'light')
     }
     media.addEventListener('change', onChange)
     return () => media.removeEventListener('change', onChange)
-  }, [])
+  }, [followsSystem])
 
   const setTheme = useCallback((next: Theme) => {
+    setFollowsSystem(false)
+    persistTheme(next)
     setThemeState(next)
   }, [])
 
   const toggleTheme = useCallback(() => {
-    setThemeState((current) => (current === 'dark' ? 'light' : 'dark'))
+    setThemeState((current) => {
+      const next = current === 'dark' ? 'light' : 'dark'
+      setFollowsSystem(false)
+      persistTheme(next)
+      return next
+    })
   }, [])
 
   const value = useMemo(

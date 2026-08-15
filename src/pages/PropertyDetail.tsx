@@ -88,7 +88,7 @@ export default function PropertyDetail() {
                 </Link>
               </div>
             </div>
-            <PropertyGallery />
+            <PropertyGallery property={property} title={localized.title} />
           </header>
 
           <PropertySpecs property={property} />

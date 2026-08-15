@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom'
 import { getFeaturedProperties } from '../../data/properties'
 import { useLocalizedProperty } from '../../hooks/useLocalizedProperty'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { CARD_RADIUS } from '../../lib/cardClass'
 import { formatPriceArs } from '../../lib/format'
 import { PropertyTiltImage } from '../property/PropertyTiltImage'
 import type { Property } from '../../types/property'
@@ -27,7 +28,12 @@ function SpotlightSlide({ property, visible }: { property: Property; visible: bo
       aria-hidden={!visible}
     >
       <div className="relative aspect-[16/10] w-full shrink-0 md:aspect-auto md:min-h-[300px] md:w-[55%] lg:min-h-[320px]">
-        <PropertyTiltImage src={property.images[0]} className="absolute inset-0" maxTilt={7} />
+        <PropertyTiltImage
+          src={property.images[0]}
+          alt={`${property.zone} · ${localized?.title ?? ''}`}
+          className="h-full w-full"
+          maxTilt={7}
+        />
       </div>
 
       <div className="flex flex-1 flex-col justify-between gap-5 px-5 py-5 pb-10 md:w-[45%] md:px-8 md:py-8 md:pb-8">
@@ -103,7 +109,7 @@ export function HeroFeaturedSpotlight() {
         </Link>
       </div>
 
-      <div className="relative overflow-hidden border border-white/15 bg-surface/95 backdrop-blur-md">
+      <div className={clsx('relative overflow-hidden border border-white/15 bg-surface/95 backdrop-blur-md', CARD_RADIUS)}>
         <div className="grid">
           {featured.map((property, index) => (
             <SpotlightSlide

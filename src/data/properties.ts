@@ -1,8 +1,5 @@
 import type { Property, PropertyType } from '../types/property'
 
-const u = (id: string, w = 1200) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`
-
 export const properties: Property[] = [
   {
     id: 'p01',
@@ -20,10 +17,11 @@ export const properties: Property[] = [
     pets: true,
     expenses: 95_000,
     images: [
-      u('photo-1600607687939-ce8a6c25118c'),
-      u('photo-1600215884584-fe18fd59c1d5'),
-      u('photo-1600566752355-35792a5efd85'),
-      u('photo-1522708323590-d24dbb6b0267'),
+      '/1c/foto-1.webp',
+      '/1c/foto-2.webp',
+      '/1c/foto-3.webp',
+      '/1c/foto-4.webp',
+      '/1c/foto-5.webp',
     ],
     description:
       'Departamento tipo loft con planta integrada, cocina con isla y amplia vidriera hacia el balcón corrido. Muy luminoso, orientación norte, pisos de roble y detalles en hierro pintado. Edificio con sum, laundry y seguridad 24 hs. Ideal pareja o profesional que trabaja desde casa.',
@@ -48,10 +46,12 @@ export const properties: Property[] = [
     pets: false,
     expenses: 140_000,
     images: [
-      u('photo-1600585154340-be6160bdb1f3'),
-      u('photo-1600047509807-ba8f99d2cdde'),
-      u('photo-1570129477492-45c003edd2cb'),
-      u('photo-1600566753089-00f7107bdd90'),
+      '/2c/foto-1.webp',
+      '/2c/foto-2.webp',
+      '/2c/foto-3.webp',
+      '/2c/foto-4.webp',
+      '/2c/foto-5.webp',
+      '/2c/foto-6.webp',
     ],
     description:
       'Semipiso con categoría en edificio patrimonial. Pisos de parquet originales restaurados, techos altos con molduras y living comedor amplio. Cocina independiente con comedor diario. Vista despejada a plaza arbolada. Acceso por ascensor principal y de servicio.',
@@ -76,13 +76,11 @@ export const properties: Property[] = [
     pets: false,
     expenses: null,
     images: [
-      '/properties/p15-casa-moderna-amoblada/01-living.png',
-      '/properties/p15-casa-moderna-amoblada/02-dormitorio.png',
-      '/properties/p15-casa-moderna-amoblada/03-dormitorio-detalle.png',
-      '/properties/p15-casa-moderna-amoblada/04-dormitorio-placard.png',
-      '/properties/p15-casa-moderna-amoblada/05-cocina-comedor.png',
-      '/properties/p15-casa-moderna-amoblada/06-cocina.png',
-      '/properties/p15-casa-moderna-amoblada/07-bano.png',
+      '/3c/foto-1.jpg',
+      '/3c/foto-2.jpg',
+      '/3c/foto-3.jpg',
+      '/3c/foto-4.jpg',
+      '/3c/foto-5.jpg',
     ],
     description:
       'Casa reciclada a nuevo con terminaciones actuales y mobiliario incluido. Living comedor integrado con divisor de madera y mesa de trabajo, cocina equipada con anafe, horno eléctrico y heladera bajo mesada. Dormitorio con placard a medida, espejo de piso y luz indirecta. Baño completo con vanitory, bidet y espejo retroiluminado. Pisos de madera, cortinas a medida y listo para mudarse.',
@@ -114,10 +112,11 @@ export const properties: Property[] = [
     pets: true,
     expenses: null,
     images: [
-      u('photo-1600596542815-ffad4c1539a9'),
-      u('photo-1600585154528-990dced4a0c2'),
-      u('photo-1600566753089-00f7107bdd90'),
-      u('photo-1570129477492-45c003edd2cb'),
+      '/4c/foto-1.jpg',
+      '/4c/foto-2.jpg',
+      '/4c/foto-3.jpg',
+      '/4c/foto-4.jpg',
+      '/4c/foto-5.jpg',
     ],
     description:
       'Casa en dos plantas con living comedor al jardín, cocina con isla y despensa. Suite principal con vestidor y baño en suite. Segundo piso con dos dormitorios y baño compartido. Jardín con parrilla, galería semicubierta y espacio para mascotas. Barrio con seguridad y acceso rápido a ramal.',
@@ -130,7 +129,7 @@ export const properties: Property[] = [
     id: 'p17',
     slug: 'recoleta-hotel-boutique-suite',
     title: 'Suite boutique con servicio de hotel',
-    type: 'hotel',
+    type: 'casa',
     zone: 'Recoleta',
     price: 1_680_000,
     currency: 'ARS',
@@ -142,10 +141,12 @@ export const properties: Property[] = [
     pets: false,
     expenses: null,
     images: [
-      u('photo-1566073770569-50927d59f879'),
-      u('photo-1582719478250-c89cae4dc85b'),
-      u('photo-1611892440507-42a806e854f9'),
-      u('photo-1590490360182-c33d57733427'),
+      '/5c/foto-1.jpg',
+      '/5c/foto-2.jpg',
+      '/5c/foto-3.jpg',
+      '/5c/foto-4.jpg',
+      '/5c/foto-5.jpg',
+      '/5c/foto-6.jpg',
     ],
     description:
       'Suite amoblada en hotel boutique de categoría. Incluye limpieza diaria, ropa de cama premium, minibar y room service. Lobby con conserjería, desayuno opcional y acceso a gimnasio. Ideal estadías ejecutivas o turismo de lujo en zona cultural.',
@@ -158,7 +159,7 @@ export const properties: Property[] = [
     id: 'p18',
     slug: 'palermo-hotel-ejecutivo',
     title: 'Habitación ejecutiva con amenities premium',
-    type: 'hotel',
+    type: 'departamento',
     zone: 'Palermo',
     price: 1_150_000,
     currency: 'ARS',
@@ -170,10 +171,12 @@ export const properties: Property[] = [
     pets: false,
     expenses: null,
     images: [
-      u('photo-1582719478250-c89cae4dc85b'),
-      u('photo-1566073770569-50927d59f879'),
-      u('photo-1590490360182-c33d57733427'),
-      u('photo-1611892440507-42a806e854f9'),
+      '/6c/foto-1.jpg',
+      '/6c/foto-2.jpg',
+      '/6c/foto-3.jpg',
+      '/6c/foto-4.jpg',
+      '/6c/foto-5.jpg',
+      '/6c/foto-6.jpg',
     ],
     description:
       'Habitación tipo ejecutiva en hotel de diseño con cama king, escritorio amplio y smart TV. Baño con ducha de lluvia y amenities de autor. Recepción 24 hs, coworking en planta baja y café de especialidad incluido. A pasos de oficinas y gastronomía de Palermo.',
@@ -186,7 +189,7 @@ export const properties: Property[] = [
     id: 'p19',
     slug: 'pilar-cabana-bosque',
     title: 'Cabaña de madera entre pinos con deck',
-    type: 'cabana',
+    type: 'casa',
     zone: 'Pilar',
     price: 720_000,
     currency: 'ARS',
@@ -198,10 +201,13 @@ export const properties: Property[] = [
     pets: true,
     expenses: null,
     images: [
-      u('photo-1449158743715-0a90bed13894'),
-      u('photo-1518780669619-635660ad6291'),
-      u('photo-1502672260266-1c1ef2d93688'),
-      u('photo-1600585154340-be6160bdb1f3'),
+      '/7c/foto-1.jpg',
+      '/7c/foto-2.jpg',
+      '/7c/foto-3.jpg',
+      '/7c/foto-4.jpg',
+      '/7c/foto-5.jpg',
+      '/7c/foto-6.jpg',
+      '/7c/foto-7.jpg',
     ],
     description:
       'Cabaña de madera con living comedor, hogar a leña y cocina equipada. Dos dormitorios con placard y baño completo. Deck exterior con parrilla y vista al bosque. Entorno tranquilo, ideal fines de semana o home office con aire puro. Acceso por ruta y cochera cubierta.',
@@ -214,7 +220,7 @@ export const properties: Property[] = [
     id: 'p20',
     slug: 'la-plata-cabana-lago',
     title: 'Cabaña frente al lago con muelle privado',
-    type: 'cabana',
+    type: 'departamento',
     zone: 'La Plata',
     price: 850_000,
     currency: 'ARS',
@@ -226,10 +232,12 @@ export const properties: Property[] = [
     pets: true,
     expenses: null,
     images: [
-      u('photo-1518780669619-635660ad6291'),
-      u('photo-1449158743715-0a90bed13894'),
-      u('photo-1502672260266-1c1ef2d93688'),
-      u('photo-1600596542815-ffad4c1539a9'),
+      '/8c/foto-1.jpg',
+      '/8c/foto-2.jpg',
+      '/8c/foto-3.jpg',
+      '/8c/foto-4.jpg',
+      '/8c/foto-5.jpg',
+      '/8c/foto-6.jpg',
     ],
     description:
       'Cabaña de dos plantas con ventanales al lago y galería con hamacas. Planta baja con living, comedor y cocina abierta; arriba, dos suites con vista al agua. Muelle privado para kayak, parrilla techada y espacio guarda-bicicletas. Refugio perfecto para desconectar sin renunciar al confort.',

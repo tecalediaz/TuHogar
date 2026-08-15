@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import type { Property } from '../../types/property'
 import { useLocalizedProperty } from '../../hooks/useLocalizedProperty'
+import { CARD_RADIUS } from '../../lib/cardClass'
 import { formatPriceArs } from '../../lib/format'
 import { propertyTypeLabelKey } from '../../lib/propertyType'
 import { PropertyTiltImage } from './PropertyTiltImage'
@@ -22,7 +23,7 @@ export function PropertyGridItem({ property, highlight, linkTitleOnly }: Propert
   const image = (
     <PropertyTiltImage
       src={property.images[0]}
-      className="aspect-[4/5] bg-sand/40 sm:aspect-[3/4]"
+      className={clsx('aspect-[4/5] overflow-hidden bg-sand/40 sm:aspect-[3/4]', CARD_RADIUS)}
       maxTilt={linkTitleOnly ? 0 : 10}
       interactive={!linkTitleOnly}
     >
@@ -73,6 +74,7 @@ export function PropertyGridItem({ property, highlight, linkTitleOnly }: Propert
       data-grid-item
       className={clsx(
         'transition',
+        CARD_RADIUS,
         highlight && 'ring-2 ring-gold/50 ring-offset-2 ring-offset-cream',
       )}
     >

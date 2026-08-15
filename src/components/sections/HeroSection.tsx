@@ -26,7 +26,7 @@ export function HeroSection() {
           <HeroTypewriterTitle />
         </div>
 
-        <div className="mt-8 md:mt-10">
+        <div id="tour-assistant" className="mt-8 scroll-mt-28 md:mt-10 md:scroll-mt-32">
           <HeroAiSearch />
         </div>
 

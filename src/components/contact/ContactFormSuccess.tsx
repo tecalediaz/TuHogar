@@ -8,11 +8,12 @@ export function FieldCompleteBadge({ visible }: { visible: boolean }) {
   return (
     <span
       aria-hidden
-      className={`pointer-events-none absolute right-2 top-[2.35rem] flex h-6 w-6 items-center justify-center rounded-full bg-gold/15 text-gold transition-all duration-500 sm:right-3 sm:top-[2.65rem] sm:h-7 sm:w-7 ${
-        visible ? 'scale-100 opacity-100' : 'scale-75 opacity-0'
-      }`}
+      className={`pointer-events-none absolute right-2 z-[1] flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-gold/15 text-gold transition-all duration-500 sm:right-3 sm:h-7 sm:w-7 ${
+        // Centro del control: label text-sm (lh 1.25rem) + gap-1.5 + mitad de min-h-11
+        'top-[calc(1.25rem+0.375rem+1.375rem)]'
+      } ${visible ? 'scale-100 opacity-100' : 'scale-75 opacity-0'}`}
     >
-      <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none">
+      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 sm:h-4 sm:w-4" fill="none">
         <path
           d="M4 8.5L6.5 11L12 5"
           stroke="currentColor"
