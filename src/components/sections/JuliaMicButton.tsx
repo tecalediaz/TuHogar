@@ -24,7 +24,7 @@ export function JuliaMicButton({ onUnavailable }: { onUnavailable?: () => void }
       aria-expanded={JULIA_VOICE_AVAILABLE ? active : false}
       aria-controls={JULIA_VOICE_AVAILABLE ? 'hero-voice-search-panel' : undefined}
       aria-label={active ? t('hero.voice.cancel') : t('hero.voice.button')}
-      className="julia-ai-shell__mic"
+      className="inline-flex h-10 w-10 shrink-0 items-center justify-center bg-on-dark text-grafito transition-colors hover:bg-marca aria-expanded:bg-marca aria-expanded:text-on-marca"
     >
       <MicToCloseIcon active={active} />
     </button>

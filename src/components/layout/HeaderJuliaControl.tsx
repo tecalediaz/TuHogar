@@ -6,7 +6,7 @@ import { useAudioWaveform } from '../../hooks/useAudioWaveform'
 
 const HEADER_WAVE_BARS = 18
 
-const HEADER_BAND_COLORS = ['#d4a017', '#f5e6b8', '#9b8cff', '#5ec4d4'] as const
+const HEADER_BAND_COLORS = ['#c8902e', '#e2b96a', '#f1ece3', '#86a283'] as const
 
 /**
  * Slot del header que reemplaza idioma/tema mientras Julia está activa:
@@ -22,21 +22,24 @@ export function HeaderJuliaControl({ className }: { className?: string }) {
   const levels = useAudioWaveform(analyserGetter, isLive || conversation.active, HEADER_WAVE_BARS)
 
   return (
-    <div className={clsx('header-julia', className)}>
-      <span className="header-julia__ring" aria-hidden />
-      <div className="header-julia__face">
-        <div className="header-julia__wave" aria-hidden>
-          <HeaderWaveCanvas levels={levels} />
-        </div>
-        <button
-          type="button"
-          onClick={close}
-          aria-label={t('hero.voice.cancel')}
-          className="header-julia__close"
-        >
-          <CloseIcon />
-        </button>
+    <div
+      className={clsx(
+        'flex h-10 items-center gap-2 bg-grafito pl-3 pr-1 text-on-dark',
+        className,
+      )}
+    >
+      <span className="plate text-[0.7rem] text-marca">Julia</span>
+      <div className="header-julia__wave" aria-hidden>
+        <HeaderWaveCanvas levels={levels} />
       </div>
+      <button
+        type="button"
+        onClick={close}
+        aria-label={t('hero.voice.cancel')}
+        className="inline-flex h-8 w-8 items-center justify-center text-on-dark-2 transition hover:bg-white/10 hover:text-on-dark"
+      >
+        <CloseIcon />
+      </button>
     </div>
   )
 }
@@ -101,7 +104,7 @@ function HeaderWaveCanvas({ levels }: { levels: number[] }) {
       )
       const band = HEADER_BAND_COLORS[colorIndex]!
       const grad = ctx.createLinearGradient(0, y, 0, baseline)
-      grad.addColorStop(0, '#fff8e7')
+      grad.addColorStop(0, '#f1ece3')
       grad.addColorStop(0.4, band)
       grad.addColorStop(1, `${band}66`)
       ctx.fillStyle = grad

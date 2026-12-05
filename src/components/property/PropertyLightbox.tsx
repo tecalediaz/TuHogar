@@ -69,7 +69,7 @@ export function PropertyLightbox({ images, index, title, onClose, onNavigate }: 
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex flex-col bg-ink/95 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex flex-col bg-grafito/95 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label={t('property.gallery.dialogLabel', { title })}
@@ -79,14 +79,14 @@ export function PropertyLightbox({ images, index, title, onClose, onNavigate }: 
     >
       <div ref={dialogRef} className="flex h-full flex-col">
         <div className="flex items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <p className="text-sm font-semibold tabular-nums text-ivory/80">
+          <p className="text-sm font-semibold tabular-nums text-on-dark-2">
             {t('property.gallery.counter', { n: index + 1, count })}
           </p>
           <button
             ref={closeBtnRef}
             type="button"
             onClick={onClose}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-ivory transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            className="inline-flex h-10 w-10 items-center justify-center text-on-dark transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca"
             aria-label={t('property.gallery.close')}
           >
             <CloseIcon />
@@ -98,7 +98,7 @@ export function PropertyLightbox({ images, index, title, onClose, onNavigate }: 
             <button
               type="button"
               onClick={() => goTo(index - 1)}
-              className="absolute left-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-ink/50 text-ivory transition hover:bg-ink/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:left-4"
+              className="absolute left-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center bg-grafito-2/80 text-on-dark transition hover:bg-grafito-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca sm:left-4"
               aria-label={t('property.gallery.prev')}
             >
               <ArrowIcon direction="left" />
@@ -117,7 +117,7 @@ export function PropertyLightbox({ images, index, title, onClose, onNavigate }: 
             <button
               type="button"
               onClick={() => goTo(index + 1)}
-              className="absolute right-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-ink/50 text-ivory transition hover:bg-ink/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:right-4"
+              className="absolute right-2 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center bg-grafito-2/80 text-on-dark transition hover:bg-grafito-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca sm:right-4"
               aria-label={t('property.gallery.next')}
             >
               <ArrowIcon direction="right" />
@@ -133,8 +133,8 @@ export function PropertyLightbox({ images, index, title, onClose, onNavigate }: 
                 type="button"
                 onClick={() => onNavigate(i)}
                 className={clsx(
-                  'relative h-14 w-20 shrink-0 overflow-hidden rounded-lg ring-2 transition',
-                  i === index ? 'ring-gold' : 'ring-transparent opacity-60 hover:opacity-100',
+                  'relative h-14 w-20 shrink-0 overflow-hidden ring-2 transition',
+                  i === index ? 'ring-marca' : 'ring-transparent opacity-60 hover:opacity-100',
                 )}
                 aria-label={t('property.gallery.thumbnailLabel', { n: i + 1 })}
                 aria-current={i === index}

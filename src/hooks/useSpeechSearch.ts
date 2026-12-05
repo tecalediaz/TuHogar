@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, useLayoutEffect } from 'react'
 
 type SpeechStatus = 'idle' | 'listening' | 'processing' | 'error'
 
@@ -18,18 +18,18 @@ function getRecognitionCtor(): (new () => SpeechRecognition) | null {
 }
 
 export function useSpeechSearch({ lang, onResult, onError }: UseSpeechSearchOptions) {
-  const [supported, setSupported] = useState(false)
+  const [supported] = useState(() => getRecognitionCtor() != null)
   const [status, setStatus] = useState<SpeechStatus>('idle')
   const recognitionRef = useRef<SpeechRecognition | null>(null)
   const onResultRef = useRef(onResult)
   const onErrorRef = useRef(onError)
 
-  onResultRef.current = onResult
-  onErrorRef.current = onError
-
-  useEffect(() => {
-    setSupported(getRecognitionCtor() != null)
-  }, [])
+  useLayoutEffect(() => {
+    onResultRef.current = onResult
+  })
+  useLayoutEffect(() => {
+    onErrorRef.current = onError
+  })
 
   const stop = useCallback(() => {
     recognitionRef.current?.stop()

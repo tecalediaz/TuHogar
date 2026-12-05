@@ -89,16 +89,16 @@ export function spokenLineForStep(stepId: JuliaTourStepId, language: string): st
       en: 'Here I am, Julia — your showroom advisor. I help by voice, like on the floor.',
     },
     types: {
-      es: 'El cliente elige casa o departamento al instante, sin vueltas.',
-      en: 'The client picks a house or apartment instantly — no friction.',
+      es: 'Departamento, PH o casa: el cliente elige el tipo en un toque.',
+      en: 'Apartment, PH or house: the client picks the type in one tap.',
     },
     pano: {
       es: 'Y si quiere “entrar”, tenemos 360 interactivo; mirá cómo se mueve el recorrido.',
       en: 'And to “walk in”, we have interactive 360 — watch the tour move.',
     },
     listings: {
-      es: 'Un carrusel premium para recorrer opciones como en una vidriera.',
-      en: 'A premium carousel to browse options like a storefront window.',
+      es: 'Las últimas publicadas, con alquiler, expensas y total del mes a la vista.',
+      en: 'The latest listings, with rent, fees and the monthly total up front.',
     },
     catalog: {
       es: 'El catálogo completo: filtros, fichas y todo listo para cerrar la consulta.',

@@ -19,8 +19,9 @@ export function getSystemTheme(): Theme {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 
+/** El sitio se diseña en claro: el oscuro es opt-in desde el toggle. */
 export function resolveTheme(stored: Theme | null): Theme {
-  return stored ?? getSystemTheme()
+  return stored ?? 'light'
 }
 
 export function applyThemeClass(theme: Theme) {

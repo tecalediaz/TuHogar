@@ -1,10 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import clsx from 'clsx'
-import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { type ReactNode, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { z } from 'zod'
 import {
   ContactSubmitProgress,
@@ -16,14 +16,16 @@ import { Input } from '../components/ui/Input'
 import { Textarea } from '../components/ui/Textarea'
 import { Toast } from '../components/ui/Toast'
 import { brand } from '../config/brand'
-import { properties } from '../data/properties'
+import { monthlyTotal, properties } from '../data/properties'
+import { ClockIcon, MailIcon, PhoneIcon, PinIcon } from '../components/ui/icons'
+import { formatPriceArs } from '../lib/format'
+import { catalogNumber } from '../lib/zoneTiles'
 import type { JuliaContactFields } from '../lib/juliaActions'
 import {
   acknowledgeContactFill,
   acknowledgeContactSubmit,
   subscribeContactForm,
 } from '../lib/juliaContactBridge'
-import { CARD_RADIUS } from '../lib/cardClass'
 import { getPropertyTitle } from '../lib/propertyLocale'
 
 function delay(ms: number) {
@@ -32,15 +34,10 @@ function delay(ms: number) {
   })
 }
 
-/** Se usa tanto para Input/Textarea (que fusionan esto con sus clases por defecto
- *  vía `cn()`, así que `bg-cream` gana sobre su `bg-surface` interno) como para el
- *  <select> nativo de más abajo, que no tiene estilos propios y necesita el set completo. */
 const fieldClass =
-  'min-h-11 w-full min-w-0 rounded-xl border border-sand bg-cream px-3 py-2 text-base text-carbon shadow-sm transition placeholder:text-muted/70 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/25 sm:px-4'
+  'min-h-12 w-full min-w-0 border-2 border-ink-3 bg-ground px-4 py-2 text-base text-ink transition-colors placeholder:text-ink-3 hover:border-ink focus:border-ink focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca-ink'
 
-const labelClass = 'flex min-w-0 flex-col gap-1.5 text-sm font-medium text-carbon sm:gap-2'
-
-const cardClass = `${CARD_RADIUS} border border-edge bg-surface`
+const labelClass = 'flex min-w-0 flex-col gap-1.5 text-sm font-semibold text-ink'
 
 type FormValues = {
   name: string
@@ -96,6 +93,7 @@ export default function Contact() {
     setValue,
     getValues,
     trigger,
+    control,
     formState: { errors },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
@@ -180,7 +178,7 @@ export default function Contact() {
         setToast({
           message: demo
             ? t('hero.voice.realtime.tourDemoFill')
-            : Boolean(fields.name || fields.email || fields.phone)
+            : fields.name || fields.email || fields.phone
               ? t('hero.voice.realtime.contactFilledReview')
               : t('hero.voice.realtime.contactOpening'),
           variant: 'success',
@@ -259,8 +257,10 @@ export default function Contact() {
 
   const applyJuliaFillRef = useRef(applyJuliaFill)
   const applyJuliaSubmitRef = useRef(applyJuliaSubmit)
-  applyJuliaFillRef.current = applyJuliaFill
-  applyJuliaSubmitRef.current = applyJuliaSubmit
+  useLayoutEffect(() => {
+    applyJuliaFillRef.current = applyJuliaFill
+    applyJuliaSubmitRef.current = applyJuliaSubmit
+  })
 
   useEffect(() => {
     return subscribeContactForm({
@@ -279,87 +279,99 @@ export default function Contact() {
 
   const fieldComplete = (key: FieldKey) => completedFields.has(key)
 
+  const selectedSlug = useWatch({ control, name: 'propertySlug' })
+  const selected = selectedSlug ? properties.find((p) => p.slug === selectedSlug) : undefined
+
   return (
     <>
       <Helmet>
         <title>{t('contact.metaTitle', { brand: brand.name })}</title>
         <meta name="description" content={t('contact.metaDescription')} />
       </Helmet>
-      <div className="bg-cream pb-20 pt-4 md:pt-8">
-        <div className="mx-auto max-w-7xl space-y-6 px-4 sm:space-y-8 md:space-y-10 md:px-8 lg:grid lg:grid-cols-[0.92fr_1.08fr] lg:items-start lg:gap-10 lg:space-y-0">
-          <header className={clsx(cardClass, 'space-y-4 p-4 sm:space-y-5 sm:p-6 lg:sticky lg:top-16')}>
+      <div className="px-2 pb-20 pt-8 sm:px-3 md:pt-12">
+        <div className="mx-auto grid max-w-[1680px] gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
+          <header className="space-y-8 px-2 sm:px-5 lg:sticky lg:top-24">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">{t('contact.badge')}</p>
-              <h1 className="mt-2 font-display text-2xl leading-tight text-carbon sm:text-3xl md:text-4xl lg:text-[2.35rem]">
-                {t('contact.title')}
-              </h1>
-            </div>
-            <p className="text-sm leading-relaxed text-muted sm:text-base">{t('contact.intro')}</p>
-
-            <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:hidden">
-              <a
-                href={phoneTel}
-                className="flex min-h-11 items-center justify-center rounded-xl border border-gold/25 bg-gold/10 px-3 text-center text-sm font-semibold text-carbon transition hover:bg-gold/20"
-              >
-                {t('contact.quickCall')}
-              </a>
-              <a
-                href={`mailto:${brand.email}`}
-                className="flex min-h-11 items-center justify-center rounded-xl border border-edge-strong bg-cream px-3 text-center text-sm font-semibold text-carbon transition hover:border-gold/40"
-              >
-                {t('contact.quickEmail')}
-              </a>
+              <h1 className="display text-[clamp(2.4rem,4.8vw,4.4rem)]">{t('contact.title')}</h1>
+              <p className="mt-5 max-w-[48ch] text-[1.05rem] leading-relaxed text-ink-2">{t('contact.intro')}</p>
             </div>
 
-            <div className="rounded-2xl border border-edge bg-cream/80 p-4 sm:p-5">
-              <p className="text-sm font-semibold text-carbon">{t('contact.office')}</p>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{brand.address}</p>
-              <p className="mt-1.5 text-sm text-muted">{t('brand.hours')}</p>
-              <p className="mt-3 text-sm">
-                <a
-                  className="font-semibold text-gold underline-offset-4 hover:underline"
-                  href={`mailto:${brand.email}`}
-                >
-                  {brand.email}
-                </a>
-              </p>
-              <p className="mt-1 hidden text-sm text-muted lg:block">
-                <a className="hover:text-carbon" href={phoneTel}>
-                  {brand.phoneDisplay}
-                </a>
-              </p>
-            </div>
+            {selected ? (
+              <Link
+                to={`/propiedades/${selected.slug}`}
+                className="grid grid-cols-[6rem_1fr] items-center gap-4 border-[3px] border-joint bg-tile p-[3px] pr-4 hover:bg-ground"
+              >
+                <img src={selected.images[0]} alt="" className="aspect-[4/3] w-full object-cover" />
+                <span className="min-w-0">
+                  <span className="plate block text-[0.7rem] text-ink-3">
+                    {t('contact.aboutProperty')} · N.º {catalogNumber(selected.ref)}
+                  </span>
+                  <span className="block truncate font-semibold">{getPropertyTitle(selected, i18n.language)}</span>
+                  <span className="nums block text-sm text-ink-2">
+                    {selected.zone} · {formatPriceArs(monthlyTotal(selected), i18n.language)} {t('contact.perMonthTotal')}
+                  </span>
+                </span>
+              </Link>
+            ) : null}
+
+            <dl className="pano sm:grid-cols-2">
+              <div className="bg-tile p-5">
+                <dt className="plate flex items-center gap-2 text-[0.7rem] text-ink-3">
+                  <PhoneIcon className="h-4 w-4" /> {t('contact.phoneLabel')}
+                </dt>
+                <dd className="nums mt-2 font-semibold">
+                  <a href={phoneTel} className="hover:text-marca-ink">{brand.phoneDisplay}</a>
+                </dd>
+              </div>
+              <div className="bg-tile p-5">
+                <dt className="plate flex items-center gap-2 text-[0.7rem] text-ink-3">
+                  <MailIcon className="h-4 w-4" /> {t('contact.emailLabel')}
+                </dt>
+                <dd className="mt-2 font-semibold">
+                  <a href={`mailto:${brand.email}`} className="hover:text-marca-ink">{brand.email}</a>
+                </dd>
+              </div>
+              <div className="bg-tile p-5">
+                <dt className="plate flex items-center gap-2 text-[0.7rem] text-ink-3">
+                  <PinIcon className="h-4 w-4" /> {t('contact.office')}
+                </dt>
+                <dd className="mt-2 font-semibold">{brand.address}</dd>
+              </div>
+              <div className="bg-tile p-5">
+                <dt className="plate flex items-center gap-2 text-[0.7rem] text-ink-3">
+                  <ClockIcon className="h-4 w-4" /> {t('contact.hoursLabel')}
+                </dt>
+                <dd className="mt-2 font-semibold">{t('brand.hours')}</dd>
+              </div>
+            </dl>
+            <p className="flex items-start gap-3 text-sm leading-relaxed text-ink-3">
+              <span className="mt-1 block h-2 w-2 shrink-0 bg-salvia" aria-hidden />
+              {t('contact.responseTime')}
+            </p>
           </header>
 
           <form
             ref={formRef}
             onSubmit={onSubmit}
-            className={clsx(
-              cardClass,
-              'relative min-h-[min(72vh,560px)] p-4 sm:min-h-[480px] sm:p-6 md:p-8',
-              isBusy && 'overflow-hidden',
-            )}
+            className={clsx('relative border-[3px] border-joint bg-tile p-5 sm:p-8 md:p-10', isBusy && 'overflow-hidden')}
             noValidate
             aria-busy={isBusy}
+            aria-labelledby="contact-form-title"
           >
+            <h2 id="contact-form-title" className="text-2xl font-bold [font-stretch:110%]">
+              {t('contact.formTitle')}
+            </h2>
             <div
               className={clsx(
-                'space-y-4 transition-opacity duration-500 sm:space-y-5',
+                'mt-6 space-y-5 transition-opacity duration-500',
                 isBusy && phase === 'progress' && 'pointer-events-none opacity-40',
                 phase === 'success' && 'pointer-events-none opacity-0',
               )}
             >
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-4 md:gap-5">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <FormFieldShell complete={fieldComplete('name')}>
-                  <Input
-                    label={t('contact.name')}
-                    autoComplete="name"
-                    error={errors.name?.message}
-                    className={fieldClass}
-                    {...register('name')}
-                  />
+                  <Input label={t('contact.name')} autoComplete="name" error={errors.name?.message} className={fieldClass} {...register('name')} />
                 </FormFieldShell>
-
                 <FormFieldShell complete={fieldComplete('email')}>
                   <Input
                     label={t('contact.email')}
@@ -373,45 +385,48 @@ export default function Contact() {
                 </FormFieldShell>
               </div>
 
-              <FormFieldShell complete={fieldComplete('phone')}>
-                <Input
-                  label={t('contact.phone')}
-                  type="tel"
-                  autoComplete="tel"
-                  inputMode="tel"
-                  placeholder={t('contact.phonePlaceholder')}
-                  error={errors.phone?.message}
-                  className={fieldClass}
-                  {...register('phone')}
-                />
-              </FormFieldShell>
-
-              <FormFieldShell complete={fieldComplete('propertySlug')}>
-                <label className={labelClass}>
-                  {t('contact.property')}
-                  <select className={fieldClass} {...register('propertySlug')}>
-                    <option value="">{t('contact.generalInquiry')}</option>
-                    {properties.map((p) => (
-                      <option key={p.id} value={p.slug}>
-                        {getPropertyTitle(p, i18n.language)} — {p.zone}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </FormFieldShell>
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <FormFieldShell complete={fieldComplete('phone')}>
+                  <Input
+                    label={t('contact.phone')}
+                    type="tel"
+                    autoComplete="tel"
+                    inputMode="tel"
+                    placeholder={t('contact.phonePlaceholder')}
+                    error={errors.phone?.message}
+                    className={fieldClass}
+                    {...register('phone')}
+                  />
+                </FormFieldShell>
+                <FormFieldShell complete={fieldComplete('propertySlug')}>
+                  <label className={labelClass}>
+                    {t('contact.property')}
+                    <select className={fieldClass} {...register('propertySlug')}>
+                      <option value="">{t('contact.generalInquiry')}</option>
+                      {properties.map((p) => (
+                        <option key={p.id} value={p.slug}>
+                          N.º {catalogNumber(p.ref)} · {getPropertyTitle(p, i18n.language)} — {p.zone}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </FormFieldShell>
+              </div>
 
               <FormFieldShell complete={fieldComplete('message')}>
                 <Textarea
                   label={t('contact.message')}
                   rows={5}
+                  placeholder={t('contact.messagePlaceholder')}
                   error={errors.message?.message}
-                  className={clsx(fieldClass, 'min-h-28 resize-y py-3 sm:min-h-32')}
+                  className={clsx(fieldClass, 'min-h-32 resize-y py-3')}
                   {...register('message')}
                 />
               </FormFieldShell>
 
-              <div className="sticky bottom-0 z-[1] -mx-4 border-t border-edge bg-surface/95 px-4 py-3 backdrop-blur-md supports-[padding:max(0px)]:pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:backdrop-blur-none">
-                <Button type="submit" className="w-full justify-center py-3 text-base" disabled={isBusy}>
+              <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
+                <p className="max-w-[44ch] text-sm text-ink-3">{t('contact.privacy')}</p>
+                <Button type="submit" className="min-h-13 w-full px-8 text-base sm:w-auto" disabled={isBusy}>
                   {isBusy ? t('contact.submitting') : t('contact.submit')}
                 </Button>
               </div>
@@ -423,9 +438,7 @@ export default function Contact() {
         </div>
       </div>
 
-      {toast ? (
-        <Toast message={toast.message} variant={toast.variant} onClose={() => setToast(null)} />
-      ) : null}
+      {toast ? <Toast message={toast.message} variant={toast.variant} onClose={() => setToast(null)} /> : null}
     </>
   )
 }

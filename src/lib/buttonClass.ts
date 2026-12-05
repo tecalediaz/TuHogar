@@ -1,41 +1,31 @@
 import { cn } from './cn'
 
-type Variant = 'primary' | 'secondary' | 'ghost' | 'outline'
+type Variant = 'primary' | 'secondary' | 'ghost' | 'outline' | 'light'
 
 type ButtonClassOptions = {
-  square?: boolean
+  size?: 'md' | 'lg'
 }
 
-export function buttonClass(
-  variant: Variant = 'primary',
-  extra?: string,
-  options?: ButtonClassOptions,
-) {
+/** Botones rectos, como placas: sin píldoras. */
+export function buttonClass(variant: Variant = 'primary', extra?: string, options?: ButtonClassOptions) {
   return cn(
-    'inline-flex min-h-11 min-w-11 items-center justify-center gap-2 px-6 py-2.5 text-sm font-semibold tracking-wide transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:pointer-events-none disabled:opacity-50',
-    options?.square ? 'rounded-none' : 'rounded-full',
-    variant === 'primary' && 'bg-gold text-carbon hover:bg-gold-dark',
-    variant === 'secondary' &&
-      'bg-ink text-ivory hover:brightness-110 focus-visible:outline-ink',
-    variant === 'ghost' && 'bg-transparent text-carbon hover:bg-sand/80',
-    variant === 'outline' &&
-      'border border-gold/40 bg-surface text-carbon hover:border-gold hover:bg-sand/50 dark:hover:bg-chocolate/40',
+    'inline-flex min-h-11 items-center justify-center gap-2 px-5 text-[0.95rem] font-semibold [font-stretch:104%] transition-[background-color,color,border-color,transform] duration-200 active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca-ink disabled:pointer-events-none disabled:opacity-50',
+    options?.size === 'lg' && 'min-h-13 px-7 text-base',
+    variant === 'primary' && 'bg-marca text-on-marca hover:bg-marca-deep',
+    variant === 'secondary' && 'bg-ink text-ground hover:bg-ink-2',
+    variant === 'outline' && 'border-2 border-ink text-ink hover:bg-ink hover:text-ground',
+    variant === 'ghost' && 'text-ink underline-offset-4 hover:underline',
+    variant === 'light' && 'bg-on-dark text-grafito hover:bg-white',
     extra,
   )
 }
 
-type IconButtonVariant = 'header' | 'cell' | 'mobile'
+type IconButtonVariant = 'header' | 'mobile'
 
-/**
- * Botones de icono circular del header (idioma, tema). Se comparte para que
- * ambos controles se mantengan visualmente idénticos entre sí.
- */
 export function iconButtonClass(variant: IconButtonVariant = 'header') {
   return cn(
-    'inline-flex shrink-0 items-center justify-center transition',
-    variant === 'cell' && 'h-full w-full text-carbon hover:bg-sand dark:text-carbon dark:hover:bg-white/5',
-    variant === 'header' &&
-      'h-10 w-10 rounded-full border border-edge-strong bg-cream/90 text-carbon hover:bg-sand dark:bg-white/10 dark:text-ivory dark:hover:bg-white/15',
-    variant === 'mobile' && 'h-full w-full text-ivory hover:bg-white/10',
+    'inline-flex h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 px-2 transition-colors',
+    variant === 'header' && 'text-ink-2 hover:bg-sunk hover:text-ink',
+    variant === 'mobile' && 'text-on-dark hover:bg-white/10',
   )
 }

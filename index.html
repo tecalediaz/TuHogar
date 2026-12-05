@@ -2,28 +2,32 @@
 <html lang="es-AR">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="icon" type="image/png" href="/favicon-hougar.png" />
     <link rel="apple-touch-icon" href="/favicon-hougar.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#e7e3db" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121817" media="(prefers-color-scheme: dark)" />
     <meta
       name="description"
-      content="Hougar — alquileres de departamentos y casas en CABA y GBA. Visitas, contratos y acompañamiento profesional."
+      content="Hougar — alquileres curados de departamentos, PH y casas en CABA y zona norte. Costo mensual claro, visitas coordinadas y acompañamiento hasta la firma."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&family=Sansation:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap"
-      rel="stylesheet"
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hougar" />
+    <meta property="og:title" content="Hougar · Alquileres curados en Buenos Aires" />
+    <meta
+      property="og:description"
+      content="Departamentos, PH y casas en alquiler en CABA y zona norte, con costo mensual claro y visitas coordinadas."
     />
-    <title>Hougar · Alquileres</title>
+    <meta property="og:image" content="/properties/palermo-loft-balcon/01.webp" />
+    <meta property="og:locale" content="es_AR" />
+    <title>Hougar · Alquileres curados en Buenos Aires</title>
     <script>
       ;(function () {
         try {
           var key = 'hougar-theme-pref'
           var stored = localStorage.getItem(key)
-          var dark =
-            stored === 'dark' ||
-            (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          var dark = stored === 'dark'
           if (dark) document.documentElement.classList.add('dark')
           else document.documentElement.classList.remove('dark')
         } catch (e) {}

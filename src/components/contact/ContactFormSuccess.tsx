@@ -8,7 +8,7 @@ export function FieldCompleteBadge({ visible }: { visible: boolean }) {
   return (
     <span
       aria-hidden
-      className={`pointer-events-none absolute right-2 z-[1] flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-gold/15 text-gold transition-all duration-500 sm:right-3 sm:h-7 sm:w-7 ${
+      className={`pointer-events-none absolute right-2 z-[1] flex h-6 w-6 -translate-y-1/2 items-center justify-center bg-marca-soft text-marca-ink transition-all duration-500 sm:right-3 sm:h-7 sm:w-7 ${
         // Centro del control: label text-sm (lh 1.25rem) + gap-1.5 + mitad de min-h-11
         'top-[calc(1.25rem+0.375rem+1.375rem)]'
       } ${visible ? 'scale-100 opacity-100' : 'scale-75 opacity-0'}`}
@@ -42,11 +42,11 @@ export function ContactSubmitProgress({ activeStep }: { activeStep: SubmitStep |
 
   return (
     <div
-      className="absolute inset-0 z-10 flex flex-col items-center justify-center rounded-3xl bg-surface/92 px-4 py-6 backdrop-blur-sm sm:px-8 sm:py-10"
+      className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-tile/95 px-4 py-6 backdrop-blur-sm sm:px-8 sm:py-10"
       role="status"
       aria-live="polite"
     >
-      <p className="mb-5 text-center font-display text-xl leading-snug text-carbon sm:mb-8 sm:text-2xl md:text-3xl">
+      <p className="mb-5 text-center text-xl font-bold leading-snug [font-stretch:108%] text-ink sm:mb-8 sm:text-2xl md:text-3xl">
         {t('contact.progress.title')}
       </p>
       <ol className="w-full max-w-xs space-y-2.5 sm:space-y-4">
@@ -56,17 +56,17 @@ export function ContactSubmitProgress({ activeStep }: { activeStep: SubmitStep |
           return (
             <li
               key={step}
-              className={`flex items-center gap-2.5 rounded-2xl border px-3 py-2.5 transition-all duration-500 sm:gap-4 sm:px-4 sm:py-3 ${
+              className={`flex items-center gap-2.5 border px-3 py-2.5 transition-all duration-500 sm:gap-4 sm:px-4 sm:py-3 ${
                 done
-                  ? 'border-gold/30 bg-gold/5'
+                  ? 'border-marca bg-marca-soft'
                   : current
-                    ? 'border-gold/50 bg-gold/10 shadow-sm'
-                    : 'border-edge bg-cream/50 opacity-60'
+                    ? 'border-marca bg-marca-soft shadow-sm'
+                    : 'border-joint bg-ground opacity-60'
               }`}
             >
               <span
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold transition-colors duration-500 sm:h-9 sm:w-9 sm:text-sm ${
-                  done ? 'bg-gold text-carbon' : current ? 'bg-gold/20 text-gold' : 'bg-sand text-muted'
+                className={`flex h-8 w-8 shrink-0 items-center justify-center text-xs font-semibold transition-colors duration-500 sm:h-9 sm:w-9 sm:text-sm ${
+                  done ? 'bg-marca text-on-marca' : current ? 'bg-marca-soft text-marca-ink' : 'bg-sunk text-ink-3'
                 }`}
               >
                 {done ? (
@@ -84,7 +84,7 @@ export function ContactSubmitProgress({ activeStep }: { activeStep: SubmitStep |
                 )}
               </span>
               <span
-                className={`min-w-0 flex-1 text-left text-xs font-medium leading-snug sm:text-sm ${current || done ? 'text-carbon' : 'text-muted'}`}
+                className={`min-w-0 flex-1 text-left text-xs font-medium leading-snug sm:text-sm ${current || done ? 'text-ink' : 'text-ink-3'}`}
               >
                 {labels[step]}
               </span>
@@ -93,7 +93,7 @@ export function ContactSubmitProgress({ activeStep }: { activeStep: SubmitStep |
                   {[0, 1, 2].map((dot) => (
                     <span
                       key={dot}
-                      className="h-1.5 w-1.5 animate-pulse rounded-full bg-gold"
+                      className="h-1.5 w-1.5 animate-pulse bg-marca"
                       style={{ animationDelay: `${dot * 150}ms` }}
                     />
                   ))}
@@ -147,11 +147,11 @@ export function ContactSuccessOverlay({ onClose }: { onClose: () => void }) {
   return (
     <div
       ref={rootRef}
-      className="absolute inset-0 z-20 flex flex-col items-center justify-center rounded-3xl bg-surface/95 px-4 py-8 text-center backdrop-blur-md sm:px-8 sm:py-12"
+      className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-tile/95 px-4 py-8 text-center backdrop-blur-md sm:px-8 sm:py-12"
       role="status"
       aria-live="polite"
     >
-      <div className="relative mb-4 h-20 w-20 text-gold sm:mb-6 sm:h-28 sm:w-28" aria-hidden>
+      <div className="relative mb-4 h-20 w-20 text-marca-ink sm:mb-6 sm:h-28 sm:w-28" aria-hidden>
         <svg viewBox="0 0 96 96" className="h-full w-full">
           <circle
             ref={circleRef}
@@ -161,7 +161,7 @@ export function ContactSuccessOverlay({ onClose }: { onClose: () => void }) {
             fill="none"
             stroke="currentColor"
             strokeWidth="3"
-            className="text-gold"
+            className="text-marca-ink"
             transform="rotate(-90 48 48)"
           />
           <path
@@ -176,16 +176,16 @@ export function ContactSuccessOverlay({ onClose }: { onClose: () => void }) {
         </svg>
         {!reduced ? (
           <span
-            className="pointer-events-none absolute inset-0 rounded-full bg-gold/10 motion-safe:animate-ping"
+            className="pointer-events-none absolute inset-0 bg-marca-soft motion-safe:animate-ping"
             style={{ animationDuration: '2s' }}
           />
         ) : null}
       </div>
 
       <div ref={contentRef} className="w-full max-w-sm space-y-2.5 sm:space-y-3">
-        <h2 className="font-display text-2xl text-carbon sm:text-3xl md:text-4xl">{t('contact.successTitle')}</h2>
-        <p className="text-sm text-muted sm:text-base">{t('contact.successSubtitle')}</p>
-        <p className="text-sm text-muted/90">{t('contact.successNote')}</p>
+        <h2 className="display text-2xl text-ink sm:text-3xl md:text-4xl">{t('contact.successTitle')}</h2>
+        <p className="text-sm text-ink-3 sm:text-base">{t('contact.successSubtitle')}</p>
+        <p className="text-sm text-ink-3">{t('contact.successNote')}</p>
         <Button type="button" className="mt-4 w-full justify-center py-3" onClick={onClose}>
           {t('contact.successClose')}
         </Button>

@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T00:00:00Z",
+  "title": "Design System: Hougar",
+  "extensions": {
+    "colorMeta": {
+      "marca": { "role": "primary", "displayName": "Dorado Hougar", "canonical": "#d4a017", "dark": "#dcaa26", "tonalRamp": ["#3a2c06", "#5c4509", "#7a5a0c", "#b8860b", "#d4a017", "#e6c05a", "#f1dc9c", "#f9f0d6"] },
+      "marca-ink": { "role": "primary", "displayName": "Dorado Tinta", "canonical": "#7a5a0c", "dark": "#e3b53f" },
+      "marca-deep": { "role": "primary", "displayName": "Dorado Viejo", "canonical": "#b8860b", "dark": "#c4921a" },
+      "marca-soft": { "role": "primary", "displayName": "Dorado Lavado", "canonical": "#f5ebcc", "dark": "#2e2713" },
+      "on-marca": { "role": "primary", "displayName": "Tinta sobre Dorado", "canonical": "#1f2a2a", "dark": "#161c1b" },
+      "terracota": { "role": "secondary", "displayName": "Terracota", "canonical": "#a9502f", "dark": "#c4694a", "tonalRamp": ["#3b1a0e", "#5e2a17", "#853c21", "#a9502f", "#c4694a", "#d9947a", "#ebc2b2", "#f7e6df"] },
+      "salvia": { "role": "secondary", "displayName": "Salvia", "canonical": "#5e7a5c", "dark": "#86a283", "tonalRamp": ["#1d271d", "#2f3f2e", "#455b43", "#5e7a5c", "#86a283", "#a9bfa7", "#dfe6dc", "#f1f5ef"] },
+      "ground": { "role": "neutral", "displayName": "Gris Cal", "canonical": "#e7e3db", "dark": "#121817" },
+      "tile": { "role": "neutral", "displayName": "Cara de Baldosa", "canonical": "#f4f1eb", "dark": "#1a2221" },
+      "sunk": { "role": "neutral", "displayName": "Hundido", "canonical": "#dcd7cd", "dark": "#0d1211" },
+      "joint": { "role": "neutral", "displayName": "Junta de Cemento", "canonical": "#c9c2b5", "dark": "#2c3735" },
+      "ink": { "role": "neutral", "displayName": "Tinta", "canonical": "#1f2a2a", "dark": "#efe9df", "tonalRamp": ["#1f2a2a", "#2b3837", "#46504e", "#58615e", "#939c97", "#b9c0bb", "#dcd7cd", "#f4f1eb"] },
+      "ink-2": { "role": "neutral", "displayName": "Tinta 2", "canonical": "#46504e", "dark": "#c3c8c3" },
+      "ink-3": { "role": "neutral", "displayName": "Tinta 3", "canonical": "#58615e", "dark": "#939c97" },
+      "grafito": { "role": "neutral", "displayName": "Grafito", "canonical": "#1f2a2a", "dark": "#0b1010" },
+      "grafito-2": { "role": "neutral", "displayName": "Grafito 2", "canonical": "#2b3837", "dark": "#18201f" },
+      "on-dark": { "role": "neutral", "displayName": "Sobre Oscuro", "canonical": "#f1ece3" },
+      "on-dark-2": { "role": "neutral", "displayName": "Sobre Oscuro 2", "canonical": "#b9c0bb" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Titulares de hero, secciones, cierre y h1 de páginas. Archivo ancho (wdth 118), 760." },
+      "title": { "displayName": "Title", "purpose": "Título de la ficha en tarjetas." },
+      "price": { "displayName": "Price", "purpose": "Total mensual (alquiler + expensas)." },
+      "body": { "displayName": "Body", "purpose": "Texto corrido." },
+      "lead": { "displayName": "Lead", "purpose": "Bajadas de sección, máximo 52-58ch." },
+      "plate": { "displayName": "Plate", "purpose": "Rótulos de catálogo: N.º, campos, disponibilidad, breadcrumbs. Mínimo 0.7rem." }
+    },
+    "shadows": [
+      { "name": "lift", "value": "0 18px 40px -24px rgb(31 42 42 / 0.45), 0 2px 6px -2px rgb(31 42 42 / 0.12)", "purpose": "Hover de tarjetas y capas superpuestas al paño (resultados de Julia, marcadores, botón de galería)." },
+      { "name": "header-scrolled", "value": "0 10px 30px -24px rgb(31 42 42 / 0.5)", "purpose": "Header fijo al scrollear." }
+    ],
+    "motion": [
+      { "name": "ease-settle", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Easing de todo movimiento con intención." },
+      { "name": "settle", "value": "0.9s ease-settle; from translateY(-10px) rotate(-3deg) scale(1.02), opacity 0", "purpose": "Asentar baldosa: entrada de celdas del hero (escalonadas 90ms) y preloader." },
+      { "name": "tile-turn-hover", "value": "rotate(90deg) 700ms ease-settle", "purpose": "Baldosa de tarjeta, zona o tipo gira en hover." },
+      { "name": "photo-hover", "value": "scale(1.03-1.05) 900ms ease-settle", "purpose": "Zoom suave de fotos en hover." },
+      { "name": "reduced-motion", "value": "0.01ms", "purpose": "prefers-reduced-motion anula animaciones y transiciones." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" },
+      { "name": "2xl", "value": "1536px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal (Agendar visita, Buscar): placa dorada recta.",
+      "html": "<button class=\"ds-btn-primary\">Agendar visita</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; background: var(--color-marca, #d4a017); color: var(--color-on-marca, #1f2a2a); font-family: Archivo, ui-sans-serif, system-ui, sans-serif; font-size: 0.95rem; font-weight: 600; font-stretch: 104%; border: 0; border-radius: 0; cursor: pointer; transition: background-color 0.2s, transform 0.2s; } .ds-btn-primary:hover { background: var(--color-marca-deep, #b8860b); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-marca-ink, #7a5a0c); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Acción sobre campos dorados: placa de tinta.",
+      "html": "<button class=\"ds-btn-secondary\">Escribinos</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; background: var(--color-ink, #1f2a2a); color: var(--color-ground, #e7e3db); font-family: Archivo, ui-sans-serif, system-ui, sans-serif; font-size: 0.95rem; font-weight: 600; font-stretch: 104%; border: 0; border-radius: 0; cursor: pointer; transition: background-color 0.2s, transform 0.2s; } .ds-btn-secondary:hover { background: var(--color-ink-2, #46504e); } .ds-btn-secondary:active { transform: translateY(1px); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-marca-ink, #7a5a0c); outline-offset: 2px; }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Acción alternativa: borde de tinta de 2px que se rellena en hover.",
+      "html": "<button class=\"ds-btn-outline\">Ver todas</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; background: transparent; color: var(--color-ink, #1f2a2a); font-family: Archivo, ui-sans-serif, system-ui, sans-serif; font-size: 0.95rem; font-weight: 600; font-stretch: 104%; border: 2px solid var(--color-ink, #1f2a2a); border-radius: 0; cursor: pointer; transition: background-color 0.2s, color 0.2s; } .ds-btn-outline:hover { background: var(--color-ink, #1f2a2a); color: var(--color-ground, #e7e3db); } .ds-btn-outline:focus-visible { outline: 2px solid var(--color-marca-ink, #7a5a0c); outline-offset: 2px; }"
+    },
+    {
+      "name": "Pano",
+      "kind": "custom",
+      "description": "Grilla de celdas unidas por juntas de cemento de 3px: la unidad de composición del sitio.",
+      "html": "<div class=\"ds-pano\"><div class=\"ds-pano-cell ds-gold\">Encontrá tu casa</div><div class=\"ds-pano-cell\">Celda tile</div><div class=\"ds-pano-cell\">Celda tile</div></div>",
+      "css": ".ds-pano { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; background: var(--color-joint, #c9c2b5); border: 3px solid var(--color-joint, #c9c2b5); } .ds-pano-cell { background: var(--color-tile, #f4f1eb); color: var(--color-ink, #1f2a2a); padding: 20px; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; } .ds-gold { background: var(--color-marca, #d4a017); color: var(--color-on-marca, #1f2a2a); font-weight: 760; font-stretch: 118%; letter-spacing: -0.03em; font-size: 1.6rem; line-height: 0.98; }"
+    },
+    {
+      "name": "Property Card",
+      "kind": "card",
+      "refersTo": "property-card",
+      "description": "Ficha de catálogo: foto 4:3, baldosa de zona, placa N.º, total mensual como cifra principal.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-photo\"><span class=\"ds-card-tile\"></span><span class=\"ds-tag\">Disponible ya</span></div><div class=\"ds-card-body\"><p class=\"ds-plate\">N.º 007 · Departamento · Palermo</p><h3 class=\"ds-card-title\">Luminoso 3 ambientes con balcón</h3><p class=\"ds-card-specs\">72 m² · 3 amb · 2 dorm · 1 baño</p><div class=\"ds-card-price\"><p class=\"ds-plate\">Total por mes</p><p class=\"ds-price\">$ 1.180.000</p><p class=\"ds-card-specs\">$ 1.000.000 + $ 180.000 expensas</p></div></div></article>",
+      "css": ".ds-card { position: relative; display: flex; flex-direction: column; width: 300px; background: var(--color-tile, #f4f1eb); color: var(--color-ink, #1f2a2a); font-family: Archivo, ui-sans-serif, system-ui, sans-serif; transition: box-shadow 0.3s; } .ds-card:hover { box-shadow: 0 18px 40px -24px rgb(31 42 42 / 0.45), 0 2px 6px -2px rgb(31 42 42 / 0.12); } .ds-card:focus-within { outline: 3px solid var(--color-marca-ink, #7a5a0c); outline-offset: -3px; } .ds-card-photo { position: relative; aspect-ratio: 4/3; background: var(--color-sunk, #dcd7cd); } .ds-card-tile { position: absolute; top: 0; left: 0; width: 44px; height: 44px; background: var(--color-marca, #d4a017); border-right: 3px solid var(--color-joint, #c9c2b5); border-bottom: 3px solid var(--color-joint, #c9c2b5); transition: transform 0.7s cubic-bezier(0.16,1,0.3,1); } .ds-card:hover .ds-card-tile { transform: rotate(90deg); } .ds-tag { position: absolute; left: 0; bottom: 0; padding: 6px 10px; background: var(--color-salvia, #5e7a5c); color: #fff; font-size: 0.7rem; font-weight: 600; font-stretch: 82%; letter-spacing: 0.04em; text-transform: uppercase; } .ds-card-body { display: flex; flex-direction: column; gap: 12px; padding: 20px; } .ds-plate { margin: 0; font-size: 0.7rem; font-weight: 600; font-stretch: 82%; letter-spacing: 0.04em; text-transform: uppercase; font-variant-numeric: tabular-nums; color: var(--color-ink-3, #58615e); } .ds-card-title { margin: 0; font-size: 1.12rem; font-weight: 600; font-stretch: 104%; line-height: 1.375; } .ds-card-specs { margin: 0; font-size: 0.875rem; color: var(--color-ink-2, #46504e); font-variant-numeric: tabular-nums; } .ds-card-price { border-top: 3px solid var(--color-ground, #e7e3db); padding-top: 12px; } .ds-price { margin: 4px 0; font-size: 1.35rem; font-weight: 700; font-stretch: 96%; line-height: 1; letter-spacing: -0.025em; font-variant-numeric: tabular-nums lining-nums; }"
+    },
+    {
+      "name": "Availability Tag",
+      "kind": "chip",
+      "refersTo": "availability-now",
+      "description": "Placa de disponibilidad sobre la foto: salvia si está libre, grafito con punto dorado si es a futuro.",
+      "html": "<span class=\"ds-avail ds-now\"><i></i>Disponible ya</span> <span class=\"ds-avail ds-later\"><i></i>Desde 1 mar</span>",
+      "css": ".ds-avail { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; font-family: Archivo, ui-sans-serif, system-ui, sans-serif; font-size: 0.7rem; font-weight: 600; font-stretch: 82%; letter-spacing: 0.04em; text-transform: uppercase; } .ds-avail i { width: 6px; height: 6px; } .ds-now { background: var(--color-salvia, #5e7a5c); color: #fff; } .ds-now i { background: currentColor; } .ds-later { background: var(--color-grafito, #1f2a2a); color: var(--color-on-dark, #f1ece3); } .ds-later i { background: var(--color-marca, #d4a017); }"
+    },
+    {
+      "name": "Hero Search Plate",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Placa grafito del buscador: celdas de filtro con rótulo plate, botón dorado y línea de Julia.",
+      "html": "<div class=\"ds-search\"><div class=\"ds-search-row\"><label class=\"ds-field\"><span>Zona</span><select><option>Cualquier zona</option></select></label><label class=\"ds-field\"><span>Tipo</span><select><option>Cualquier tipo</option></select></label><button class=\"ds-search-go\">Buscar →</button></div><div class=\"ds-julia\"><span class=\"ds-julia-chip\">Julia</span><input placeholder=\"Contale a Julia qué buscás\"></div></div>",
+      "css": ".ds-search { background: var(--color-grafito, #1f2a2a); color: var(--color-on-dark, #f1ece3); font-family: Archivo, ui-sans-serif, system-ui, sans-serif; width: 560px; } .ds-search-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 3px; } .ds-field { display: block; background: var(--color-grafito-2, #2b3837); padding: 12px 16px 10px; } .ds-field:focus-within { background: #33413f; } .ds-field span { display: block; font-size: 0.7rem; font-weight: 600; font-stretch: 82%; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-on-dark-2, #b9c0bb); } .ds-field select { width: 100%; background: transparent; border: 0; color: var(--color-on-dark, #f1ece3); font: 600 1rem Archivo, sans-serif; appearance: none; outline: none; } .ds-search-go { min-height: 56px; padding: 0 24px; background: var(--color-marca, #d4a017); color: var(--color-on-marca, #1f2a2a); border: 0; border-radius: 0; font-weight: 600; cursor: pointer; transition: background-color 0.2s; } .ds-search-go:hover { background: var(--color-marca-deep, #b8860b); } .ds-search-go:focus-visible { outline: 2px solid var(--color-marca-ink, #7a5a0c); outline-offset: 2px; } .ds-julia { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-top: 3px solid rgb(201 194 181 / 0.3); } .ds-julia-chip { background: var(--color-marca, #d4a017); color: var(--color-on-marca, #1f2a2a); padding: 4px 8px; font-size: 0.7rem; font-weight: 600; font-stretch: 82%; letter-spacing: 0.04em; text-transform: uppercase; } .ds-julia input { flex: 1; background: transparent; border: 0; outline: none; color: var(--color-on-dark, #f1ece3); font: 0.98rem Archivo, sans-serif; padding: 8px 0; } .ds-julia input::placeholder { color: var(--color-on-dark-2, #b9c0bb); }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "description": "Links de navegación con barra dorada de 3px que crece desde el centro en el activo.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Propiedades</a><a href=\"#\">Departamentos</a><a href=\"#\">PH</a><a href=\"#\">Contacto</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 4px; height: 64px; align-items: center; padding: 0 16px; background: var(--color-ground, #e7e3db); border-bottom: 3px solid var(--color-joint, #c9c2b5); font-family: Archivo, ui-sans-serif, system-ui, sans-serif; } .ds-nav a { position: relative; display: inline-flex; align-items: center; height: 40px; padding: 0 12px; font-size: 0.94rem; font-weight: 500; color: var(--color-ink-2, #46504e); text-decoration: none; transition: color 0.2s; } .ds-nav a::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: -3px; height: 3px; background: var(--color-marca, #d4a017); transform: scaleX(0); transition: transform 0.3s cubic-bezier(0.16,1,0.3,1); } .ds-nav a:hover, .ds-nav a[aria-current] { color: var(--color-ink, #1f2a2a); } .ds-nav a[aria-current]::after { transform: scaleX(1); } .ds-nav a:focus-visible { outline: 2px solid var(--color-marca-ink, #7a5a0c); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Mosaico calcáreo",
+    "overview": "Hougar se arma como el piso de un PH porteño: cada superficie es una baldosa colocada en un paño, separada de sus vecinas por juntas de cemento de 3px. Fotos, bloques de texto, buscador y CTAs son celdas del mismo paño; no hay tarjetas flotando sobre un fondo, hay baldosas asentadas en una grilla. Las baldosas decorativas son SVG propios (rosetón, estrella, damero, pétalo, ola, cruz) que forman dibujos mayores al repetirse rotados.\n\nEl dorado `marca` es el color principal de la marca (requisito del cliente) y ocupa campos enteros: la celda del titular del hero, el CTA de cierre, el botón primario. Grafito aporta los campos oscuros (buscador, zonas, footer); terracota y salvia sólo viven dentro de los patrones de baldosa y en estados. Todo es recto: no hay radios en ningún lugar.\n\nLa fotografía real manda y la interfaz acompaña. La tipografía es una sola familia variable (Archivo) que cambia de ancho según el rol: ancha y pesada en titulares, angosta y tabular en rótulos y cifras de catálogo.",
+    "keyCharacteristics": [
+      "Paños con juntas de 3px color `joint` entre todas las celdas.",
+      "Dorado `marca` como campo principal, siempre con texto `on-marca`.",
+      "Ángulos rectos en todo (0px).",
+      "Archivo variable: ancho 118% en display, 82% en placas.",
+      "Numeración de catálogo \"N.º 007\" y rótulos tipo placa.",
+      "Tema claro principal; oscuro opcional."
+    ],
+    "rules": [
+      { "name": "The Gold Field Rule", "body": "El dorado es campo, no acento tímido: ocupa celdas enteras. Todo texto o ícono sobre `marca` usa `on-marca`, sin excepción.", "section": "colors" },
+      { "name": "The Gold Ink Rule", "body": "Sobre fondos claros, el dorado como texto o ícono es siempre `marca-ink`, nunca `marca`. Sobre grafito, `marca` puro sí puede ser texto (rótulos del footer, \"Julia\" en el header).", "section": "colors" },
+      { "name": "The Pigment Rule", "body": "Terracota y salvia son pigmentos de baldosa y de estado; no se usan como fondo de secciones ni como color de botones.", "section": "colors" },
+      { "name": "The Plate Floor Rule", "body": "Ningún rótulo `plate` baja de 0.7rem.", "section": "typography" },
+      { "name": "The Tabular Figures Rule", "body": "Toda cifra (precio, m², ambientes, teléfono, conteos) usa `nums` o `plate` para dígitos tabulares.", "section": "typography" },
+      { "name": "The Joint Rule", "body": "Las celdas se separan con juntas de 3px color `joint`, nunca con espacio en blanco ni con sombras. Dentro de una tarjeta, la división interna es una junta de 3px color `ground`.", "section": "layout" },
+      { "name": "The Flat Floor Rule", "body": "En reposo, nada flota. Las baldosas están asentadas; sólo se levantan al interactuar o cuando son una capa encima del piso.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** componer en paños: celdas unidas por juntas de 3px `joint`.",
+      "**Do** usar `marca` como campo principal, con `on-marca` para cualquier texto encima.",
+      "**Do** usar `marca-ink` cuando el dorado es texto, ícono o foco sobre fondos claros.",
+      "**Do** mostrar como cifra principal el total mensual (alquiler + expensas), con el desglose como dato secundario.",
+      "**Do** usar fotografía real de las propiedades; la imagen manda.",
+      "**Do** usar el logo raster original (`/logo-hougar.png`) tal cual.",
+      "**Do** asignar baldosas desde `zoneTile` / `TYPE_TILES` para que cada zona y tipo conserve su dibujo.",
+      "**Do** mantener foco visible de 2px `marca-ink` y respetar `prefers-reduced-motion`.",
+      "**Do** diseñar primero en tema claro y verificar después el oscuro con los mismos tokens."
+    ],
+    "donts": [
+      "**Don't** usar radios: ni píldoras ni esquinas redondeadas en ningún componente.",
+      "**Don't** poner texto blanco o `ink-2` sobre `marca`.",
+      "**Don't** usar `marca` como color de texto sobre `ground`, `tile` o `sunk`.",
+      "**Don't** bajar rótulos `plate` de 0.7rem.",
+      "**Don't** redibujar, vectorizar ni recolorear el logo.",
+      "**Don't** usar renders, ilustraciones 3D ni fotos con aspecto de stock genérico.",
+      "**Don't** separar celdas con espacio vacío o sombras en lugar de juntas.",
+      "**Don't** escribir hex directos en componentes; usar los tokens para que el modo oscuro funcione.",
+      "**Don't** usar terracota o salvia como fondo de sección o color de botón."
+    ]
+  }
+}

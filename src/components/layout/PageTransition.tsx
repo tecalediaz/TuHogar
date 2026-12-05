@@ -1,25 +1,17 @@
-import gsap from 'gsap'
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
-import { useReducedMotion } from '../../hooks/useReducedMotion'
 
+/** Cambio de ruta: vuelve arriba (salvo anclas) y hace un fundido corto del contenido. */
 export function PageTransition() {
-  const ref = useRef<HTMLDivElement | null>(null)
-  const loc = useLocation()
-  const reduced = useReducedMotion()
+  const { pathname, hash } = useLocation()
 
   useLayoutEffect(() => {
-    const el = ref.current
-    if (!el) return
-    if (reduced) {
-      gsap.set(el, { autoAlpha: 1, y: 0 })
-      return
-    }
-    gsap.fromTo(el, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: 'power2.out' })
-  }, [loc.pathname, reduced])
+    if (hash) return
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+  }, [pathname, hash])
 
   return (
-    <div ref={ref} className="min-h-[50vh]">
+    <div key={pathname} className="min-h-[50vh] motion-safe:animate-[rotate-placeholder_0.45s_var(--ease-settle)_both]">
       <Outlet />
     </div>
   )

@@ -12,15 +12,12 @@ export function RootLayout() {
       <div className="flex min-h-screen flex-col">
         <a
           href="#contenido-principal"
-          className="sr-only left-4 top-4 z-[300] rounded-lg bg-gold px-4 py-3 text-sm font-semibold text-carbon focus:not-sr-only focus:absolute focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-chocolate"
+          className="sr-only left-4 top-4 z-[300] bg-marca px-4 py-3 text-sm font-semibold text-on-marca focus:not-sr-only focus:fixed"
         >
           {t('a11y.skipToContent')}
         </a>
         <Header />
-        <main
-          id="contenido-principal"
-          className="flex-1 scroll-mt-14 pt-14 md:scroll-mt-16 md:pt-16"
-        >
+        <main id="contenido-principal" className="flex-1 scroll-mt-16 pt-16">
           <Outlet />
         </main>
         <Footer />

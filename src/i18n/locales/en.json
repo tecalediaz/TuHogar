@@ -1,32 +1,40 @@
 {
-  "lang": { "es": "ES", "en": "EN", "switch": "Language" },
+  "lang": {
+    "switch": "Language"
+  },
   "theme": {
-    "toggle": "Switch light or dark theme",
     "light": "Light mode",
     "dark": "Dark mode"
   },
   "brand": {
-    "tagline": "Rentals with warmth and professional support",
-    "hours": "Mon–Fri 9:00 AM–7:00 PM · Sat 10:00 AM–2:00 PM"
+    "hours": "Mon–Fri 9am–7pm · Sat 10am–2pm"
   },
   "nav": {
     "home": "Home",
     "properties": "Properties",
     "contact": "Contact",
-    "consult": "Inquire",
-    "consultNow": "Inquire now",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "close": "Close",
     "main": "Main",
-    "mobile": "Mobile menu"
+    "mobile": "Mobile menu",
+    "apartments": "Apartments",
+    "ph": "PH",
+    "houses": "Houses",
+    "saved": "Saved ({{count}})",
+    "scheduleVisit": "Book a viewing"
   },
   "footer": {
-    "nav": "Navigation",
-    "office": "Office",
-    "viewProperties": "View properties",
-    "copyright": "© {{year}} {{name}}",
-    "designedBy": "Website created and designed by"
+    "designedBy": "Design & development:",
+    "pitch": "Residential rentals across Buenos Aires City and the northern suburbs. Every home visited and photographed before it’s listed.",
+    "address": "Address",
+    "phone": "Phone",
+    "hours": "Hours",
+    "navLabel": "Site map",
+    "explore": "Explore",
+    "allProperties": "All properties",
+    "saved": "My saved homes",
+    "north": "Northern suburbs",
+    "demoNote": "All rights reserved."
   },
   "a11y": {
     "skipToContent": "Skip to main content"
@@ -38,46 +46,6 @@
     "loading": "Loading experience"
   },
   "hero": {
-    "eyebrow": "Rentals in Buenos Aires & GBA",
-    "titleLead": "Find your next",
-    "titleAccent": "home",
-    "subtitle": "Filter by area, type and rooms. Scheduled viewings, clear leases and personal support from the first click.",
-    "searchAria": "Search rental properties",
-    "searchZone": "Where?",
-    "searchType": "Type",
-    "searchRooms": "Rooms",
-    "searchSubmit": "Search",
-    "searchFilterPlaceholder": "Type to filter…",
-    "searchNoResults": "No results",
-    "searchHint": "Demo prices from ${{min}} to ${{max}} ARS/month · Filters are saved in the URL",
-    "popularLabel": "Popular searches",
-    "chipApartments": "Apartments",
-    "chipHouses": "Houses",
-    "chipBudgetMid": "Up to $900k",
-    "chipBudgetHigh": "From $900k",
-    "quickPicksTitle": "Featured to get started",
-    "quickPicksSubtitle": "Hand-picked listings ready to schedule a viewing",
-    "quickPicksViewAll": "View all",
-    "quickPicksAria": "Featured properties on home",
-    "ctaProperties": "Browse properties",
-    "ctaContact": "Contact us",
-    "imageAlt": "Keys with house-shaped keychain on wood",
-    "julia": {
-      "name": "Julia",
-      "badge": "AI assistant",
-      "thinking": "Searching the catalog…",
-      "resultsLead": "I found {{count}} options for you:",
-      "noResults": "No matches. Try a neighborhood or property type.",
-      "close": "Close results",
-      "clear": "Clear search",
-      "placeholders": [
-        "Hi, I'm Julia, your assistant…",
-        "I use artificial intelligence to help you",
-        "Looking for an apartment or house?",
-        "Tell me an area: Palermo, Recoleta…",
-        "Ask me about rooms or budget"
-      ]
-    },
     "voice": {
       "button": "Voice search",
       "cancel": "Cancel voice search",
@@ -135,180 +103,180 @@
         "connection": "Couldn't connect voice to the server. Check your connection and try again.",
         "generic": "Couldn't open the microphone. Please try again."
       }
-    },
-    "spotlight": {
-      "eyebrow": "Featured now",
-      "title": "One listing at a time",
-      "goTo": "Go to highlight {{n}}"
-    },
-    "typePicks": {
-      "title": "What are you looking for?",
-      "aria": "Choose a property type"
-    },
-    "trust": {
-      "headline": "See every home in detail",
-      "subline": "Explore spaces in 360° before you schedule a viewing.",
-      "hint": "Drag or swipe to look around",
-      "aria": "360-degree virtual tour of a property interior"
     }
-  },
-  "stats": {
-    "aria": "Statistics",
-    "rentals": "Rentals",
-    "market": "Years in market",
-    "satisfaction": "Satisfaction",
-    "yearsSuffix": " years"
-  },
-  "featured": {
-    "title": "Featured properties",
-    "aria": "Featured properties",
-    "viewAll": "Explore all properties"
-  },
-  "services": {
-    "title": "We support every stage of your rental",
-    "items": {
-      "0": {
-        "title": "Valuation & pricing",
-        "body": "We analyze real comparables to position your rental competitively and transparently."
-      },
-      "1": {
-        "title": "Guided viewings",
-        "body": "We coordinate schedules, tenant profile and safe tours with professional support."
-      },
-      "2": {
-        "title": "Clear contracts",
-        "body": "Updated templates, explained clauses and basic legal review for peace of mind."
-      },
-      "3": {
-        "title": "End-to-end advice",
-        "body": "From first contact to key handover: moving, utilities and habitability checklist."
-      }
-    }
-  },
-  "howItWorks": {
-    "title": "Three steps, one team",
-    "steps": {
-      "0": {
-        "title": "Search",
-        "body": "Filter by area, type and budget. Save favorites to compare."
-      },
-      "1": {
-        "title": "Visit",
-        "body": "We arrange in-person or virtual tours with accurate information."
-      },
-      "2": {
-        "title": "Move in",
-        "body": "We close the lease, handover checklist and moving support."
-      }
-    }
-  },
-  "testimonials": {
-    "title": "Real stories from happy moves",
-    "view": "View testimonial {{n}}",
-    "items": {
-      "0": {
-        "name": "Lucía Fernández",
-        "role": "Tenant · Palermo",
-        "quote": "The viewing was on time, the listing matched the property and the contract was clear from day one. Very professional."
-      },
-      "1": {
-        "name": "Martín Acosta",
-        "role": "Owner · Vicente López",
-        "quote": "Within two weeks we had serious applicants and closed with solid guarantees. Excellent communication."
-      },
-      "2": {
-        "name": "Valentina Ríos",
-        "role": "Tenant · Belgrano",
-        "quote": "We loved the detail in the description and real photos. It saved us time and unnecessary trips."
-      },
-      "3": {
-        "name": "Diego Peralta",
-        "role": "Tenant · Nordelta",
-        "quote": "Transparent process, no fine print and support after signing. Highly recommend."
-      }
-    }
-  },
-  "cta": {
-    "title": "Ready to schedule a viewing?",
-    "body": "Tell us what you're looking for. We reply within 24 business hours with tailored options.",
-    "primary": "Send your inquiry",
-    "secondary": "View catalog"
   },
   "home": {
-    "metaTitle": "{{brand}} · Premium rentals in Buenos Aires",
-    "metaDescription": "Apartments and houses for rent with scheduled viewings, clear leases and professional support.",
-    "carousel": {
-      "title": "All properties",
-      "subtitle": "{{count}} rentals available for you",
-      "aria": "Full rental properties catalog",
-      "viewAll": "View full catalog",
-      "viewAllHint": "{{count}} listings in total"
+    "metaTitle": "{{brand}} · Curated rentals in Buenos Aires",
+    "metaDescription": "Apartments, PHs and houses for rent in Buenos Aires. Real photos, clear building fees and the monthly total up front.",
+    "hero": {
+      "title": "Buenos Aires rentals, chosen one by one.",
+      "lead": "We visit every home before listing it. Real photos, clear building fees and the monthly total from the very first click.",
+      "visitCta": "Book a viewing with the neighborhood advisor"
+    },
+    "search": {
+      "formAria": "Search properties",
+      "zone": "Neighborhood",
+      "anyZone": "All neighborhoods",
+      "type": "Type",
+      "anyType": "Any type",
+      "budget": "Rent up to",
+      "anyBudget": "No limit",
+      "upTo": "Up to {{amount}}",
+      "submit": "Search",
+      "juliaAria": "Tell Julia what you’re looking for",
+      "juliaPlaceholder": "Or tell Julia: “2 rooms in Palermo up to 1.2 million, pets ok”",
+      "clear": "Clear search",
+      "resultsAria": "Julia’s results",
+      "thinking": "Julia is searching…",
+      "found_one": "I found {{count}} property",
+      "found_other": "I found {{count}} properties",
+      "none": "No exact matches. Try another neighborhood or a higher budget.",
+      "seeAll": "See results in the catalog",
+      "juliaPlaceholderShort": "Tell Julia what you’re looking for…"
+    },
+    "types": {
+      "title": "Property types",
+      "names": {
+        "departamento": "Apartments",
+        "ph": "PH",
+        "casa": "Houses"
+      },
+      "count_one": "{{count}} for rent",
+      "count_other": "{{count}} for rent",
+      "from": "from {{amount}}"
+    },
+    "latest": {
+      "title": "Just listed",
+      "lead": "Every listing shows rent, building fees and the monthly total. No surprises on signing day.",
+      "all": "See all {{count}} properties"
+    },
+    "zones": {
+      "title": "By neighborhood",
+      "lead": "We work the neighborhoods we know by heart — each with its own advisor, its own tile and its favorite streets.",
+      "count_one": "{{count}} property",
+      "count_other": "{{count}} properties"
+    },
+    "process": {
+      "title": "How renting with Hougar works",
+      "lead": "Four straightforward steps. We’re with you from the first viewing to the key handover.",
+      "steps": [
+        {
+          "title": "Choose with the total up front",
+          "body": "Rent and building fees added up on every listing. Save the ones you like and compare calmly."
+        },
+        {
+          "title": "Visit within 48 hours",
+          "body": "We book the viewing with a neighborhood advisor at a time that suits you."
+        },
+        {
+          "title": "Submit your guarantee online",
+          "body": "Property guarantee or rental bond insurance. We review your paperwork the same day."
+        },
+        {
+          "title": "Sign and move in",
+          "body": "Digital contract and key handover with a photo inventory of the property."
+        }
+      ]
+    },
+    "tour": {
+      "title": "Step inside before you go",
+      "lead": "Some homes have a 360° tour. Turn around the room, check the light and decide if it’s worth a visit.",
+      "hint": "Drag the image to look around",
+      "aria": "360° tour of a living room"
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "lead": "What people ask us most before renting. Still unsure? Write to us.",
+      "contact": "Ask a question",
+      "items": [
+        {
+          "q": "What do I need to rent?",
+          "a": "ID, payslips or proof of income for the last three months, and a guarantee. If you’re self-employed, your latest tax filings are enough."
+        },
+        {
+          "q": "Which guarantees do you accept?",
+          "a": "A property guarantee in Buenos Aires City or Province, or rental bond insurance from the insurers we work with. We can get you a quote the same day."
+        },
+        {
+          "q": "Do tenants pay agency fees?",
+          "a": "No. At Hougar the landlord pays the agency fee. You pay the deposit and the first month."
+        },
+        {
+          "q": "How is the rent adjusted?",
+          "a": "It’s agreed in each contract. Most of our homes adjust every three or four months by inflation (CPI); your advisor details it before you reserve."
+        },
+        {
+          "q": "Can I bring pets?",
+          "a": "It depends on the property. We state it on every listing, and you can ask Julia to filter for pet-friendly homes."
+        },
+        {
+          "q": "How long does the whole process take?",
+          "a": "From viewing to signing usually takes 5 to 10 business days, depending on the guarantee and the property’s availability."
+        }
+      ]
+    },
+    "cta": {
+      "title": "Didn’t find what you need?",
+      "lead": "Tell us the neighborhood, rooms and budget. We’ll let you know as soon as something fits — before it’s listed.",
+      "primary": "Leave my search"
     }
   },
   "properties": {
-    "metaTitle": "Properties · {{brand}}",
-    "metaDescription": "Catalog of apartments and houses for rent with interactive map and filters by area and price.",
-    "results_one": "{{count}} result",
-    "results_other": "{{count}} results",
-    "onMap": " on the map",
+    "metaTitle": "Properties for rent · {{brand}}",
+    "metaDescription": "Apartments, PHs and houses for rent in Buenos Aires, with rent, building fees and monthly total up front.",
+    "results_one": "{{count}} property",
+    "results_other": "{{count}} properties",
     "tabList": "List",
     "tabMap": "Map",
-    "tabAria": "Catalog view",
+    "tabAria": "View",
     "typeAll": "All",
-    "typeFilterAria": "Filter by property type",
-    "emptyTitle": "No properties match these filters",
-    "emptyBody": "Try widening the price range or clearing the area.",
-    "viewDetail": "View details"
-  },
-  "filters": {
-    "label": "Filters",
-    "title": "Find your next rental",
-    "clear": "Clear",
-    "type": "Type",
-    "zone": "Area",
+    "typeFilterAria": "Property type",
+    "emptyTitle": "No properties match those filters",
+    "emptyBody": "Try a higher budget or remove a filter. You can also leave your search and we’ll let you know.",
+    "title": "Properties for rent",
+    "titleZone": "Rentals in {{zone}}",
+    "titleType": "{{type}} for rent",
+    "savedTitle": "Your saved homes",
     "rooms": "Rooms",
-    "sort": "Sort by",
-    "priceMin": "Min. price",
-    "priceMax": "Max. price",
-    "priceUnit": "(ARS/mo)",
-    "all": "All",
-    "allZones": "All areas",
-    "typeApartment": "Apartment",
-    "typeHouse": "House",
-    "roomsStudio": "Studio",
-    "roomsN": "{{n}} rooms",
-    "rooms4plus": "4+",
+    "anyRooms": "Any",
+    "roomsOption_one": "{{count}} room",
+    "roomsOption_other": "{{count}} rooms",
+    "sort": "Sort",
     "sortRecent": "Newest",
     "sortPriceAsc": "Lowest price",
     "sortPriceDesc": "Highest price",
-    "urlNote": "Filters are reflected in the URL for sharing results. Demo data."
+    "from": "From {{amount}}",
+    "savedOnly": "Saved only",
+    "removeFilter": "Remove filter {{label}}",
+    "clearAll": "Clear filters",
+    "emptyContact": "Leave my search",
+    "savedEmptyTitle": "You haven’t saved any homes yet",
+    "savedEmptyBody": "Tap the heart on any listing to save it here and compare later.",
+    "seeSaved_one": "See your saved property",
+    "seeSaved_other": "See your {{count}} saved properties"
   },
   "property": {
     "typeApartment": "Apt",
     "typeApartmentFull": "Apartment",
     "typeHouse": "House",
-    "roomsShort": "{{rooms}} rm · {{sqm}} m² · {{beds}} bed",
-    "perMonth": "/ mo",
+    "perMonth": "/mo",
     "breadcrumbHome": "Home",
     "breadcrumbProperties": "Properties",
-    "inquire": "Inquire about this property",
-    "backToList": "Back to listings",
     "description": "Description",
     "location": "Approximate location",
-    "similarBadge": "You may also like",
-    "similarTitle": "Similar properties",
-    "similarLink": "View full catalog",
+    "similarTitle": "You may also like",
+    "similarLink": "See all",
     "gallery": {
       "openLabel": "Enlarge photo {{n}} of {{count}}",
       "imageAlt": "{{title}} — photo {{n}} of {{count}}",
       "counter": "{{n}} / {{count}}",
-      "expand": "Enlarge",
       "thumbnailsAria": "Property thumbnails",
       "thumbnailLabel": "View photo {{n}}",
       "dialogLabel": "Photo gallery of {{title}}",
       "close": "Close gallery",
       "next": "Next photo",
-      "prev": "Previous photo"
+      "prev": "Previous photo",
+      "all": "See all {{count}} photos"
     },
     "specs": {
       "sqm": "Area",
@@ -317,22 +285,50 @@
       "bathrooms": "Bathrooms",
       "parking": "Parking",
       "pets": "Pets",
-      "expenses": "HOA fees",
       "yes": "Yes",
       "no": "No",
-      "petsAllowed": "Allowed",
-      "na": "N/A"
-    }
+      "petsAllowed": "Allowed"
+    },
+    "typePh": "PH",
+    "typePhFull": "PH",
+    "coverAlt": "{{title}}, in {{zone}}",
+    "noExpenses": "No building fees",
+    "roomsCount_one": "{{count}} room",
+    "roomsCount_other": "{{count}} rooms",
+    "bedsCount_one": "{{count}} bed",
+    "bedsCount_other": "{{count}} beds",
+    "bathsCount_one": "{{count}} bath",
+    "bathsCount_other": "{{count}} baths",
+    "availableNow": "Available now",
+    "availableFrom": "From {{date}}",
+    "save": "Save {{title}}",
+    "unsave": "Remove {{title}} from saved",
+    "saveShort": "Save",
+    "saved": "Saved",
+    "share": "Share",
+    "linkCopied": "Link copied",
+    "breadcrumbAria": "Breadcrumb",
+    "amenities": "Features",
+    "locationNote": "The exact address is shared when booking the viewing.",
+    "scheduleVisit": "Book a viewing",
+    "callUs": "Or call us",
+    "cost": {
+      "aria": "Monthly cost and contact",
+      "title": "Monthly cost",
+      "rent": "Rent",
+      "expenses": "Building fees",
+      "total": "Total per month",
+      "note": "To move in: one month’s deposit plus the first month’s rent. No agency fee for tenants."
+    },
+    "totalPerMonth": "Total per month",
+    "rentPlusExpenses": "{{rent}} + {{expenses}} in fees"
   },
   "contact": {
-    "metaTitle": "Contact · {{brand}}",
-    "metaDescription": "Send your rental inquiry. We reply within 24 business hours.",
-    "badge": "Contact",
-    "title": "Let's talk about your next home",
-    "intro": "Fill out the form with your inquiry.",
-    "office": "Main office",
-    "quickCall": "Call",
-    "quickEmail": "Email",
+    "metaTitle": "Contact & viewings · {{brand}}",
+    "metaDescription": "Book a viewing or ask about rentals in Buenos Aires. We reply the same business day.",
+    "title": "Book a viewing",
+    "intro": "Tell us which property you like and when you can go. A neighborhood advisor will confirm the day and time.",
+    "office": "Office",
     "name": "Full name",
     "email": "Email",
     "phone": "Phone",
@@ -342,10 +338,9 @@
     "message": "Message",
     "submit": "Send inquiry",
     "submitting": "Sending…",
-    "success": "Done! We'll get back to you shortly (demo — no real email sent).",
     "successTitle": "Inquiry sent!",
-    "successSubtitle": "We received your message and will reply within 24 business hours.",
-    "successNote": "Demo: no real email is sent.",
+    "successSubtitle": "We got your message. An advisor will write to you within the business day.",
+    "successNote": "If it’s urgent, call us at +54 11 4000-0000.",
     "successClose": "Send another inquiry",
     "progress": {
       "title": "Processing your inquiry",
@@ -358,8 +353,23 @@
       "nameMin": "Enter at least 2 characters",
       "email": "Invalid email",
       "phoneRequired": "Required",
-      "phoneMin": "Phone must have at least 10 digits",
       "messageMin": "Tell us a bit more (10 characters minimum)"
-    }
+    },
+    "formTitle": "Your details",
+    "aboutProperty": "Inquiry about",
+    "perMonthTotal": "per month",
+    "phoneLabel": "Phone",
+    "emailLabel": "Email",
+    "hoursLabel": "Hours",
+    "messagePlaceholder": "Tell us which days and times work for a viewing.",
+    "privacy": "We only use your details to reply to this inquiry.",
+    "responseTime": "We reply the same business day, by WhatsApp or email."
+  },
+  "notFound": {
+    "metaTitle": "Page not found · {{brand}}",
+    "title": "This tile is missing",
+    "body": "The page you’re looking for doesn’t exist, or the property has already been rented. Keep browsing the catalog.",
+    "catalog": "See properties",
+    "home": "Go home"
   }
 }

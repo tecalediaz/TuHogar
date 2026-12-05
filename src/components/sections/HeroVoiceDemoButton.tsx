@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { useCallback, useEffect, useRef, useState, type MutableRefObject } from 'react'
+import { useCallback, useEffect, useRef, useState, type MutableRefObject, useLayoutEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router-dom'
 import { useSpeechSearch } from '../../hooks/useSpeechSearch'
@@ -46,12 +46,17 @@ export function HeroVoiceDemoButton({
   const handleMissRef = useRef<() => void>(() => {})
   const missAttemptsRef = useRef(0)
   const closeRefInternal = useRef<() => void>(() => {})
+  const supportedRef = useRef(false)
+  const startRef = useRef<() => void>(() => {})
+  const stopRef = useRef<() => void>(() => {})
 
   const [phase, setPhase] = useState<HeroVoicePhase>('speaking')
   const [heard, setHeard] = useState('')
   const [errorKey, setErrorKey] = useState('')
 
-  openRef.current = open
+  useLayoutEffect(() => {
+    openRef.current = open
+  })
 
   const beginListening = useCallback(() => {
     stopSpeaking()
@@ -67,7 +72,9 @@ export function HeroVoiceDemoButton({
     startRef.current()
   }, [i18n.language, t])
 
-  beginListeningRef.current = beginListening
+  useLayoutEffect(() => {
+    beginListeningRef.current = beginListening
+  })
 
   const handleTranscript = useCallback(
     async (transcript: string) => {
@@ -132,19 +139,17 @@ export function HeroVoiceDemoButton({
     [i18n.language, t],
   )
 
-  const supportedRef = useRef(false)
-  const startRef = useRef<() => void>(() => {})
-  const stopRef = useRef<() => void>(() => {})
-
   const { supported, start, stop, isListening } = useSpeechSearch({
     lang: i18n.language,
     onResult: handleTranscript,
     onError: handleError,
   })
 
-  supportedRef.current = supported
-  startRef.current = start
-  stopRef.current = stop
+  useLayoutEffect(() => {
+    supportedRef.current = supported
+    startRef.current = start
+    stopRef.current = stop
+  })
 
   const cancelSession = useCallback(() => {
     flowIdRef.current += 1
@@ -161,7 +166,9 @@ export function HeroVoiceDemoButton({
     onOpenChange(false)
   }, [cancelSession, onOpenChange])
 
-  closeRefInternal.current = close
+  useLayoutEffect(() => {
+    closeRefInternal.current = close
+  })
 
   const handleMiss = useCallback(async () => {
     if (!openRef.current) return
@@ -179,9 +186,11 @@ export function HeroVoiceDemoButton({
     if (openRef.current) beginListeningRef.current()
   }, [close, i18n.language, t])
 
-  handleMissRef.current = () => {
-    void handleMiss()
-  }
+  useLayoutEffect(() => {
+    handleMissRef.current = () => {
+      void handleMiss()
+    }
+  })
 
   const runIntroFlow = useCallback(async () => {
     const flowId = flowIdRef.current + 1
@@ -257,8 +266,9 @@ export function HeroVoiceDemoButton({
 
   useEffect(() => {
     if (!open) return
-    void runIntroFlow()
+    const id = window.setTimeout(() => void runIntroFlow(), 0)
     return () => {
+      window.clearTimeout(id)
       cancelSession()
     }
   }, [open, runIntroFlow, cancelSession])
@@ -270,7 +280,7 @@ export function HeroVoiceDemoButton({
       aria-expanded={open}
       aria-controls="hero-voice-search-panel"
       aria-label={t('hero.voice.button')}
-      className="julia-ai-shell__mic"
+      className="inline-flex h-10 w-10 shrink-0 items-center justify-center bg-on-dark text-grafito transition-colors hover:bg-marca aria-expanded:bg-marca aria-expanded:text-on-marca"
     >
       <MicIcon active={open} />
     </button>

@@ -30,7 +30,7 @@ function readInitialTheme(): Theme {
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(readInitialTheme)
-  const [followsSystem, setFollowsSystem] = useState(() => getStoredTheme() === null)
+  const [followsSystem, setFollowsSystem] = useState(false)
 
   useEffect(() => {
     clearLegacyTheme()
@@ -75,6 +75,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useTheme() {
   const ctx = useContext(ThemeContext)
   if (!ctx) {

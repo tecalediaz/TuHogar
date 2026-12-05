@@ -1,62 +1,110 @@
 ﻿import clsx from 'clsx'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import type { Property } from '../../types/property'
+import { monthlyTotal } from '../../data/properties'
+import { useFavorites } from '../../hooks/useFavorites'
 import { useLocalizedProperty } from '../../hooks/useLocalizedProperty'
-import { CARD_RADIUS, CARD_RADIUS_TOP } from '../../lib/cardClass'
 import { formatPriceArs } from '../../lib/format'
 import { propertyTypeLabelKey } from '../../lib/propertyType'
-import { Badge } from '../ui/Badge'
-import { PropertyTiltImage } from './PropertyTiltImage'
+import { catalogNumber, zoneTile } from '../../lib/zoneTiles'
+import type { Property } from '../../types/property'
+import { Tile } from '../tiles/Tile'
+import { HeartIcon } from '../ui/icons'
+import { AvailabilityTag } from './AvailabilityTag'
 
-export function PropertyCard({
-  property,
-  highlight,
-}: {
+type Props = {
   property: Property
   highlight?: boolean
-}) {
+  /** Carga prioritaria para las primeras fichas visibles. */
+  eager?: boolean
+  className?: string
+}
+
+export function PropertyCard({ property, highlight, eager, className }: Props) {
   const { t, i18n } = useTranslation()
   const localized = useLocalizedProperty(property)
+  const { has, toggle } = useFavorites()
+  const saved = has(property.slug)
+  const tile = zoneTile(property.zone)
+  const lang = i18n.language
 
   return (
     <article
       data-property-id={property.id}
       className={clsx(
-        'group relative flex h-full flex-col bg-sand ring-1 ring-chocolate/10 transition duration-500 will-change-transform hover:-translate-y-2',
-        CARD_RADIUS,
-        highlight && 'ring-2 ring-gold/60',
+        'group relative flex h-full flex-col bg-tile transition-shadow duration-300 hover:shadow-[var(--shadow-lift)] has-[a:focus-visible]:outline-3 has-[a:focus-visible]:-outline-offset-3 has-[a:focus-visible]:outline-marca-ink',
+        highlight && 'outline-3 outline-offset-0 outline-marca',
+        className,
       )}
     >
-      <Link to={`/propiedades/${property.slug}`} className="absolute inset-0 z-10" aria-label={localized.title} />
-      <PropertyTiltImage
-        src={property.images[0]}
-        className={clsx('aspect-[4/3] w-full overflow-hidden border-b border-chocolate/10', CARD_RADIUS_TOP)}
-        maxTilt={6}
-      />
-      <div className="flex flex-1 flex-col gap-3 p-6">
-        <div className="flex flex-wrap gap-2">
-          <Badge className="bg-cream/95 text-carbon">
-            {t(propertyTypeLabelKey(property.type, 'short'))}
-          </Badge>
-          <Badge className="bg-gold text-cream">{property.zone}</Badge>
+      <div className="relative aspect-[4/3] overflow-hidden bg-sunk">
+        <img
+          src={property.images[0]}
+          alt={t('property.coverAlt', { title: localized.title, zone: property.zone })}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+          className="h-full w-full object-cover transition-transform duration-[900ms] ease-[var(--ease-settle)] group-hover:scale-[1.04]"
+        />
+        <div className="absolute left-0 top-0 h-11 w-11 border-b-[3px] border-r-[3px] border-joint">
+          <Tile
+            pattern={tile.pattern}
+            palette={tile.palette}
+            className="h-full w-full transition-transform duration-700 ease-[var(--ease-settle)] group-hover:rotate-90"
+          />
         </div>
-        <div>
-          <h3 className="font-display text-xl leading-snug text-carbon md:text-2xl">{localized.title}</h3>
-          <p className="mt-1 text-sm text-muted">
-            {t('property.roomsShort', {
-              rooms: property.rooms,
-              sqm: property.sqm,
-              beds: property.bedrooms,
-            })}
+        <AvailabilityTag availableFrom={property.availableFrom} className="absolute bottom-0 left-0" />
+      </div>
+
+      <div className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
+        <p className="plate flex flex-wrap items-center gap-x-2 text-[0.7rem] text-ink-3">
+          <span>N.º {catalogNumber(property.ref)}</span>
+          <span aria-hidden>·</span>
+          <span>{t(propertyTypeLabelKey(property.type, 'full'))}</span>
+          <span aria-hidden>·</span>
+          <span className="text-ink-2">{property.zone}</span>
+        </p>
+        <h3 className="text-[1.12rem] font-semibold leading-snug [font-stretch:104%] text-ink">
+          <Link
+            to={`/propiedades/${property.slug}`}
+            className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+          >
+            {localized.title}
+          </Link>
+        </h3>
+        <p className="nums text-sm text-ink-2">
+          {property.sqm} m² · {t('property.roomsCount', { count: property.rooms })}
+          {property.bedrooms > 0 ? ` · ${t('property.bedsCount', { count: property.bedrooms })}` : ''}
+          {` · ${t('property.bathsCount', { count: property.bathrooms })}`}
+        </p>
+
+        <div className="mt-auto border-t-[3px] border-ground pt-3">
+          <p className="plate text-[0.7rem] text-ink-3">{t('property.totalPerMonth')}</p>
+          <p className="nums mt-1 text-[1.35rem] font-bold leading-none tracking-tight [font-stretch:96%]">
+            {formatPriceArs(monthlyTotal(property), lang)}
+          </p>
+          <p className="nums mt-1.5 text-xs text-ink-3">
+            {property.expenses
+              ? t('property.rentPlusExpenses', {
+                  rent: formatPriceArs(property.price, lang),
+                  expenses: formatPriceArs(property.expenses, lang),
+                })
+              : t('property.noExpenses')}
           </p>
         </div>
-        <p className="line-clamp-2 text-sm text-muted">{localized.description}</p>
-        <div className="mt-auto flex items-end justify-between gap-3">
-          <p className="font-display text-2xl text-gold">{formatPriceArs(property.price, i18n.language)}</p>
-          <span className="text-xs font-semibold uppercase tracking-wider text-muted">{t('property.perMonth')}</span>
-        </div>
       </div>
+
+      <button
+        type="button"
+        onClick={() => toggle(property.slug)}
+        aria-pressed={saved}
+        aria-label={saved ? t('property.unsave', { title: localized.title }) : t('property.save', { title: localized.title })}
+        className={clsx(
+          'absolute right-0 top-0 z-10 inline-flex h-11 w-11 items-center justify-center border-b-[3px] border-l-[3px] border-joint transition-colors',
+          saved ? 'bg-marca text-on-marca' : 'bg-tile text-ink hover:text-marca-ink',
+        )}
+      >
+        <HeartIcon className="h-[18px] w-[18px]" filled={saved} />
+      </button>
     </article>
   )
 }

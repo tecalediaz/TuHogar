@@ -12,6 +12,10 @@ function normalize(text: string) {
 export function parseVoiceTranscript(transcript: string): Partial<PropertyFilters> | null {
   const text = normalize(transcript)
 
+  if (/\b(ph|p\.h\.|propiedad horizontal)\b/.test(text)) {
+    return { tipo: 'ph' }
+  }
+
   if (/\b(casa|casas|house|houses|home|homes)\b/.test(text)) {
     return { tipo: 'casa' }
   }

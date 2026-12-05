@@ -3,6 +3,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -354,7 +355,9 @@ export function JuliaVoiceProvider({ children }: { children: ReactNode }) {
     [emitAction, goContact, highlightHref, i18n.language, navigate, patch, t],
   )
 
-  handleToolCallRef.current = handleToolCall
+  useLayoutEffect(() => {
+    handleToolCallRef.current = handleToolCall
+  })
 
   const runAutoTour = useCallback(async () => {
     const session = sessionRef.current
@@ -522,7 +525,9 @@ export function JuliaVoiceProvider({ children }: { children: ReactNode }) {
     })
   }, [i18n.language, patch, stopSession])
 
-  runAutoTourRef.current = runAutoTour
+  useLayoutEffect(() => {
+    runAutoTourRef.current = runAutoTour
+  })
 
   const open = useCallback(() => {
     start()
@@ -556,6 +561,7 @@ export function JuliaVoiceProvider({ children }: { children: ReactNode }) {
   return <JuliaVoiceContext.Provider value={value}>{children}</JuliaVoiceContext.Provider>
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useJuliaVoice(): JuliaVoiceContextValue {
   const ctx = useContext(JuliaVoiceContext)
   if (!ctx) throw new Error('useJuliaVoice debe usarse dentro de JuliaVoiceProvider')

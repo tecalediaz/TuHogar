@@ -60,15 +60,15 @@ async function acquireMicrophone(): Promise<MediaStream> {
 
     if (error instanceof DOMException) {
       if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
-        throw new Error('MIC_DENIED: Permiso del micrófono denegado.')
+        throw new Error('MIC_DENIED: Permiso del micrófono denegado.', { cause: error })
       }
       if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
-        throw new Error('MIC_NOT_FOUND: No se encontró un micrófono conectado.')
+        throw new Error('MIC_NOT_FOUND: No se encontró un micrófono conectado.', { cause: error })
       }
       if (name === 'NotReadableError' || name === 'TrackStartError') {
-        throw new Error('MIC_BUSY: El micrófono está en uso por otra app.')
+        throw new Error('MIC_BUSY: El micrófono está en uso por otra app.', { cause: error })
       }
-      throw new Error(`MIC_FAILED: ${error.message || name}`)
+      throw new Error(`MIC_FAILED: ${error.message || name}`, { cause: error })
     }
 
     throw error instanceof Error ? error : new Error('MIC_FAILED: No se pudo abrir el micrófono.')

@@ -1,38 +1,24 @@
-import { forwardRef } from 'react'
+import clsx from 'clsx'
 import { useTranslation } from 'react-i18next'
 import { iconButtonClass } from '../../lib/buttonClass'
 
-type Variant = 'header' | 'cell' | 'mobile'
+export function LanguageSwitcher({ variant = 'header' }: { variant?: 'header' | 'mobile' }) {
+  const { i18n, t } = useTranslation()
+  const isEn = i18n.language.startsWith('en')
 
-type LanguageSwitcherProps = {
-  variant?: Variant
+  return (
+    <button
+      type="button"
+      onClick={() => void i18n.changeLanguage(isEn ? 'es' : 'en')}
+      aria-label={t('lang.switch')}
+      title={isEn ? 'Cambiar a español' : 'Switch to English'}
+      className={clsx(iconButtonClass(variant), 'plate text-[0.72rem]')}
+    >
+      <span className={clsx(!isEn ? 'underline decoration-2 underline-offset-4' : 'text-ink-3')}>ES</span>
+      <span aria-hidden className="opacity-40">
+        /
+      </span>
+      <span className={clsx(isEn ? 'underline decoration-2 underline-offset-4' : 'text-ink-3')}>EN</span>
+    </button>
+  )
 }
-
-export const LanguageSwitcher = forwardRef<HTMLButtonElement, LanguageSwitcherProps>(
-  function LanguageSwitcher({ variant = 'header' }, ref) {
-    const { i18n, t } = useTranslation()
-    const isEn = i18n.language.startsWith('en')
-
-    const toggle = () => {
-      void i18n.changeLanguage(isEn ? 'es' : 'en')
-    }
-
-    return (
-      <button
-        ref={ref}
-        type="button"
-        onClick={toggle}
-        aria-label={t('lang.switch')}
-        title={isEn ? 'Español' : 'English'}
-        className={iconButtonClass(variant)}
-      >
-        <span className="sr-only">{isEn ? 'English' : 'Español'}</span>
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
-          <circle cx="12" cy="12" r="10" />
-          <path d="M2 12h20" />
-          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-        </svg>
-      </button>
-    )
-  },
-)

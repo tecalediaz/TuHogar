@@ -1,71 +1,56 @@
-﻿import gsap from 'gsap'
-import { useLayoutEffect, useRef, useState } from 'react'
-import { brand } from '../../config/brand'
+﻿import clsx from 'clsx'
+import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { Tile } from '../tiles/Tile'
 
-const KEY = 'raiz_preloader_seen'
+const KEY = 'hougar-preloader-seen'
 
+/** Primera visita de la sesión: cuatro baldosas se asientan y forman el rosetón. */
 export function Preloader() {
+  const { t } = useTranslation()
   const reduced = useReducedMotion()
-  const panelRef = useRef<HTMLDivElement>(null)
-  const barRef = useRef<HTMLDivElement>(null)
-  const [show, setShow] = useState(() => {
-    if (typeof sessionStorage === 'undefined') return true
-    return !sessionStorage.getItem(KEY)
+  const [phase, setPhase] = useState<'in' | 'out' | 'done'>(() => {
+    if (typeof sessionStorage === 'undefined') return 'done'
+    return sessionStorage.getItem(KEY) ? 'done' : 'in'
   })
 
-  useLayoutEffect(() => {
-    if (!show) return
-
-    const panel = panelRef.current
-    const bar = barRef.current
-    if (!panel || !bar) return
-
-    const finish = () => {
-      sessionStorage.setItem(KEY, '1')
-      setShow(false)
-    }
-
-    if (reduced) {
-      gsap.set(bar, { scaleX: 1 })
-      gsap.to(panel, { autoAlpha: 0, duration: 0.2, onComplete: finish })
-      return
-    }
-
-    gsap.set(bar, { scaleX: 0, transformOrigin: 'left center' })
-
-    const tl = gsap.timeline()
-    tl.to(bar, { scaleX: 1, duration: 1.15, ease: 'power2.inOut' })
-    tl.to(panel, { autoAlpha: 0, duration: 0.4, ease: 'power2.inOut' }, '-=0.08')
-    tl.add(finish)
-
+  useEffect(() => {
+    if (phase !== 'in') return
+    sessionStorage.setItem(KEY, '1')
+    const outAt = reduced ? 150 : 1050
+    const a = window.setTimeout(() => setPhase('out'), outAt)
+    const b = window.setTimeout(() => setPhase('done'), outAt + 450)
     return () => {
-      tl.kill()
+      window.clearTimeout(a)
+      window.clearTimeout(b)
     }
-  }, [show, reduced])
+  }, [phase, reduced])
 
-  if (!show) return null
+  if (phase === 'done') return null
 
+  const rotations = [0, 90, 270, 180] as const
   return (
     <div
-      ref={panelRef}
-      className="fixed inset-0 z-[200] flex flex-col items-center justify-center gap-6 bg-cream px-6"
-      aria-busy="true"
-      aria-label={brand.name}
+      className={clsx(
+        'fixed inset-0 z-[200] grid place-items-center bg-ground transition-[opacity,visibility] duration-[450ms]',
+        phase === 'out' ? 'invisible opacity-0' : 'opacity-100',
+      )}
+      role="status"
+      aria-label={t('preloader.loading')}
     >
-      <img
-        src={brand.assets.logo}
-        alt={brand.name}
-        className="h-9 w-auto max-w-[min(100%,240px)] sm:h-10"
-      />
-      <div
-        className="h-1 w-44 max-w-[70vw] overflow-hidden rounded-full bg-sand sm:w-52"
-        role="progressbar"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-label="Cargando"
-      >
-        <div ref={barRef} className="block h-full w-full rounded-full bg-gold" />
+      <div className="grid grid-cols-2 gap-[3px] bg-joint p-[3px]">
+        {rotations.map((r, i) => (
+          <div
+            key={r}
+            className="h-14 w-14 sm:h-16 sm:w-16"
+            style={{
+              animation: reduced ? undefined : `settle 0.7s var(--ease-settle) ${i * 0.09}s both`,
+            }}
+          >
+            <Tile pattern="roseton" palette="marca" rotate={r} className="h-full w-full" />
+          </div>
+        ))}
       </div>
     </div>
   )

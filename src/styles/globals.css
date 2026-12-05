@@ -2,46 +2,265 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Archivo variable (wdth 62–125, wght 100–900), servido localmente. */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("/fonts/archivo-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("/fonts/archivo-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/*
+ * Mundo "mosaico calcáreo": piso de baldosas hidráulicas porteñas.
+ * - ground: gris cal del piso · tile: cara de la baldosa · joint: junta de cemento
+ * - marca: el dorado del logo, color principal (siempre con texto oscuro encima: on-marca)
+ * - marca-ink: dorado oscurecido para texto e íconos sobre fondos claros (AA)
+ * - grafito: campos oscuros · terracota / salvia: colores secundarios de patrón
+ */
 @theme {
-  --font-display: "Sansation", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Quicksand", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
 
-  /* Blanco Crema — fondos principales */
-  --color-cream: #faf6f0;
-  /* Beige Arena — fondos claros, tarjetas */
-  --color-sand: #ede4d5;
-  /* Marrón Chocolate — logo, títulos */
-  --color-chocolate: #3c2f2f;
-  /* Negro Carbón — textos fuertes, fondos oscuros */
-  --color-carbon: #1c1c1c;
-  /* Dorado Cálido — CTA, acentos */
-  --color-gold: #d4a017;
-  --color-gold-dark: #b8860b;
-  /* Marrón Claro — subtítulos, separadores */
-  --color-muted: #8c6f5e;
-  --color-surface: #ffffff;
+  --color-ground: #e7e3db;
+  --color-tile: #f4f1eb;
+  --color-sunk: #dcd7cd;
+  --color-joint: #c9c2b5;
+  --color-ink: #1f2a2a;
+  --color-ink-2: #46504e;
+  --color-ink-3: #58615e;
 
-  /* Fijos: secciones siempre oscuras (footer, overlays) */
-  --color-ink: #1c1c1c;
-  --color-ivory: #faf6f0;
+  --color-marca: #d4a017;
+  --color-marca-deep: #b8860b;
+  --color-marca-soft: #f5ebcc;
+  --color-marca-ink: #7a5a0c;
+  --color-on-marca: #1f2a2a;
+  --color-terracota: #a9502f;
+  --color-terracota-deep: #853c21;
+  --color-salvia: #5e7a5c;
+  --color-salvia-soft: #dfe6dc;
 
-  /* Bordes adaptativos */
-  --color-edge: rgb(28 28 28 / 0.06);
-  --color-edge-strong: rgb(28 28 28 / 0.1);
+  /* Campos siempre oscuros (footer, placa del buscador). */
+  --color-grafito: #1f2a2a;
+  --color-grafito-2: #2b3837;
+  --color-on-dark: #f1ece3;
+  --color-on-dark-2: #b9c0bb;
+
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-lift: 0 18px 40px -24px rgb(31 42 42 / 0.45), 0 2px 6px -2px rgb(31 42 42 / 0.12);
 }
 
 .dark {
-  --color-cream: #0a0a0a;
-  --color-sand: #141414;
-  --color-chocolate: #ededed;
-  --color-carbon: #f5f5f5;
-  --color-muted: #8a8a8a;
-  --color-surface: #111111;
-  --color-ink: #050505;
-  --color-edge: rgb(255 255 255 / 0.06);
-  --color-edge-strong: rgb(255 255 255 / 0.1);
+  --color-ground: #121817;
+  --color-tile: #1a2221;
+  --color-sunk: #0d1211;
+  --color-joint: #2c3735;
+  --color-ink: #efe9df;
+  --color-ink-2: #c3c8c3;
+  --color-ink-3: #939c97;
+  --color-marca: #dcaa26;
+  --color-marca-deep: #c4921a;
+  --color-marca-soft: #2e2713;
+  --color-marca-ink: #e3b53f;
+  --color-on-marca: #161c1b;
+  --color-terracota: #c4694a;
+  --color-terracota-deep: #a9502f;
+  --color-salvia: #86a283;
+  --color-salvia-soft: #22302a;
+  --color-grafito: #0b1010;
+  --color-grafito-2: #18201f;
+  --shadow-lift: 0 18px 40px -24px rgb(0 0 0 / 0.8), 0 2px 6px -2px rgb(0 0 0 / 0.4);
 }
 
+@utility scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+/* Titulares: Archivo ancho, la voz de las placas del catálogo. */
+@utility display {
+  font-family: var(--font-display);
+  font-stretch: 118%;
+  font-weight: 760;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+/* Cifras y rótulos de catálogo: angostos, tabulares. */
+@utility plate {
+  font-stretch: 82%;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@utility nums {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--color-joint) var(--color-ground);
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-ground text-ink font-sans antialiased;
+    font-stretch: 100%;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+  }
+
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  dd,
+  li {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-marca);
+    color: var(--color-on-marca);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-marca-ink);
+    outline-offset: 3px;
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: var(--color-marca-ink);
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-ground);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-joint);
+    border: 3px solid var(--color-ground);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-ink-3);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Paño: grilla con juntas de cemento visibles entre celdas. */
+.pano {
+  display: grid;
+  gap: 3px;
+  background: var(--color-joint);
+  border: 3px solid var(--color-joint);
+}
+
+/* Asentar baldosa: cae y gira levemente hasta quedar en su lugar. */
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) rotate(-3deg) scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.settle {
+  animation: settle 0.9s var(--ease-settle) both;
+}
+
+@keyframes tile-turn {
+  from {
+    transform: rotate(-90deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes rotate-placeholder {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Panorama 360 */
 .panorama-viewer .psv-container {
   cursor: grab;
 }
@@ -60,401 +279,85 @@
   display: none;
 }
 
-@utility scrollbar-none {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-    width: 0;
-    height: 0;
-  }
-}
-
-@layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
-  html.dark {
-    color-scheme: dark;
-  }
-
-  body {
-    @apply bg-cream text-carbon font-sans antialiased transition-colors duration-300;
-  }
-
-  .font-display {
-    @apply text-chocolate tracking-tight;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-
-    body {
-      transition-duration: 0ms;
-    }
-  }
-}
-
-/* Leaflet warm tile overlay */
-.leaflet-warm-tiles .leaflet-tile-pane {
-  filter: sepia(0.08) saturate(0.95) hue-rotate(5deg) brightness(1.02);
-}
-
-.dark .leaflet-warm-tiles .leaflet-tile-pane {
-  filter: sepia(0.04) saturate(0.65) hue-rotate(5deg) brightness(0.55);
-}
-
+/* Leaflet en el mundo del sitio */
 .leaflet-container {
   font-family: var(--font-sans);
   z-index: 0;
+  background: var(--color-sunk);
 }
 
-.leaflet-warm-tiles .leaflet-container {
-  height: 100%;
-  width: 100%;
-  background: var(--color-cream);
+.map-tiles .leaflet-tile-pane {
+  filter: grayscale(0.55) sepia(0.12) contrast(0.95) brightness(1.03);
 }
 
-@keyframes hero-cursor {
-  0%,
-  45% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
+.dark .map-tiles .leaflet-tile-pane {
+  filter: grayscale(0.7) invert(0.9) hue-rotate(180deg) brightness(0.85) contrast(0.9);
 }
 
-@keyframes hero-placeholder {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.leaflet-control-zoom a {
+  border-radius: 0 !important;
+  color: var(--color-ink) !important;
+  background: var(--color-tile) !important;
 }
 
-@keyframes hero-dot {
-  0%,
-  80%,
-  100% {
-    opacity: 0.35;
-    transform: scale(0.85);
-  }
-  40% {
-    opacity: 1;
-    transform: scale(1);
-  }
+.leaflet-control-attribution {
+  background: color-mix(in srgb, var(--color-tile) 85%, transparent) !important;
+  color: var(--color-ink-3) !important;
 }
 
-@keyframes hero-voice-bar {
-  0%,
-  100% {
-    transform: scaleY(0.3);
-    opacity: 0.45;
-  }
-  50% {
-    transform: scaleY(1);
-    opacity: 1;
-  }
+.leaflet-control-attribution a {
+  color: var(--color-ink-2) !important;
 }
 
-@property --hero-ai-border-angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
+.hougar-marker {
+  background: none;
+  border: none;
 }
 
-@keyframes hero-ai-border-spin {
-  to {
-    --hero-ai-border-angle: 360deg;
-  }
+.hougar-marker__pin {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  padding: 0.3rem 0.45rem;
+  background: var(--color-tile);
+  color: var(--color-ink);
+  border: 2px solid var(--color-ink);
+  font: 600 0.72rem/1 var(--font-sans);
+  font-stretch: 82%;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  box-shadow: var(--shadow-lift);
+  transform: translate(-50%, -100%);
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
 }
 
-.hero-ai-name-tag {
-  position: relative;
-  display: inline-flex;
-  overflow: hidden;
-  border-radius: 9999px;
-  padding: 1.5px;
-  isolation: isolate;
-}
-
-.hero-ai-name-tag__ring {
+.hougar-marker__pin::after {
+  content: "";
   position: absolute;
-  inset: 0;
-  background: conic-gradient(
-    from var(--hero-ai-border-angle),
-    #d4a017,
-    #f5e6b8,
-    #9b8cff,
-    #5ec4d4,
-    #d4a017
-  );
-  animation: hero-ai-border-spin 2.6s linear infinite;
+  left: 50%;
+  bottom: -7px;
+  width: 10px;
+  height: 10px;
+  background: inherit;
+  border-right: 2px solid var(--color-ink);
+  border-bottom: 2px solid var(--color-ink);
+  transform: translateX(-50%) rotate(45deg);
 }
 
-.hero-ai-name-tag__label {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  border-radius: 9999px;
-  background: rgb(12 12 14 / 0.94);
-  padding: 0.2rem 0.85rem;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-  font-weight: 600;
-  color: var(--color-ivory);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.04);
+.hougar-marker--active .hougar-marker__pin {
+  background: var(--color-marca);
+  color: var(--color-on-marca);
+  border-color: var(--color-on-marca);
 }
 
-.hero-ai-name-tag__label--inline {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-  font-weight: 600;
-  color: var(--color-ivory);
+.hougar-marker--active .hougar-marker__pin::after {
+  border-color: var(--color-on-marca);
 }
 
-.hero-ai-name-tag__divider {
-  width: 1px;
-  height: 0.85rem;
-  background: rgb(255 255 255 / 0.18);
-}
-
-.hero-ai-name-tag__badge {
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgb(255 255 255 / 0.6);
-}
-
-@property --julia-beam-angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
-
-@keyframes julia-beam-spin {
-  to {
-    --julia-beam-angle: 360deg;
-  }
-}
-
-.julia-ai-shell {
-  width: 100%;
-  border-radius: 1.25rem;
-  transition: box-shadow 0.35s ease;
-}
-
-.julia-ai-shell--panel-open,
-.julia-ai-shell--voice-active {
-  box-shadow: 0 18px 44px -22px rgb(0 0 0 / 0.65);
-}
-
-/* Fondo 100% opaco: el beam nunca puede verse “girando” detrás del contenido */
-.julia-ai-shell__face {
-  position: relative;
-  overflow: hidden;
-  border-radius: 1.25rem;
-  background: #0c0c0e;
-}
-
-/* Capas de borde: solo perímetro vía mask (nunca rellenan el centro) */
-.julia-ai-shell__border,
-.julia-ai-shell__beam {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  border-radius: inherit;
-  padding: 1px;
-  pointer-events: none;
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-}
-
-.julia-ai-shell__border {
-  background: linear-gradient(
-    145deg,
-    rgb(255 255 255 / 0.16),
-    rgb(212 160 23 / 0.22) 45%,
-    rgb(255 255 255 / 0.08)
-  );
-}
-
-/* Haz corto y con cola suave — duración escalada al perímetro vía --julia-beam-duration */
-.julia-ai-shell__beam {
-  background: conic-gradient(
-    from var(--julia-beam-angle),
-    transparent 0deg,
-    transparent 318deg,
-    rgb(212 160 23 / 0) 328deg,
-    rgb(212 160 23 / 0.35) 338deg,
-    rgb(245 230 184 / 0.85) 346deg,
-    #fff8e7 351deg,
-    #d4a017 354deg,
-    rgb(245 230 184 / 0.75) 357deg,
-    transparent 360deg
-  );
-  animation: julia-beam-spin var(--julia-beam-duration, 3.2s) linear infinite;
-}
-
-.julia-ai-shell__header,
-.julia-ai-shell__row {
-  position: relative;
-  z-index: 1;
-}
-
-.julia-ai-shell__header {
-  padding: 0.75rem 1rem 0.5rem;
-}
-
-.julia-ai-shell__row {
-  display: flex;
-  align-items: stretch;
-  border-top: 1px solid rgb(255 255 255 / 0.08);
-}
-
-.julia-ai-shell__input {
-  position: relative;
-  min-width: 0;
-  flex: 1;
-}
-
-.julia-ai-shell__field {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.875rem 1rem;
-}
-
-@media (min-width: 640px) {
-  .julia-ai-shell__field {
-    padding: 0.875rem 1.25rem;
-  }
-}
-
-.julia-ai-shell__mic {
-  display: inline-flex;
-  height: 3.25rem;
-  width: 3.25rem;
-  flex-shrink: 0;
-  cursor: pointer;
-  align-items: center;
-  justify-content: center;
-  align-self: flex-start;
-  margin-right: 0.35rem;
-  border-radius: 0.75rem;
-  color: var(--color-ivory);
-}
-
-@media (min-width: 640px) {
-  .julia-ai-shell__mic {
-    height: 3.375rem;
-    width: 3.375rem;
-    margin-right: 0.5rem;
-  }
-}
-
-/* Julia en el header: reemplaza idioma/tema mientras la sesión está activa */
-.header-julia {
-  position: relative;
-  display: flex;
-  height: calc(100% - 0.75rem);
-  width: 100%;
-  align-self: center;
-  overflow: hidden;
-  isolation: isolate;
-  border-radius: 9999px;
-  padding: 1.5px;
-}
-
-.header-julia__ring {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: conic-gradient(
-    from var(--hero-ai-border-angle),
-    #d4a017,
-    #f5e6b8,
-    #9b8cff,
-    #5ec4d4,
-    #d4a017
-  );
-  animation: hero-ai-border-spin 2.6s linear infinite;
-}
-
-.header-julia__face {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  height: 100%;
-  width: 100%;
-  align-items: center;
-  gap: 0.45rem;
-  border-radius: inherit;
-  padding: 0 0.45rem 0 0.65rem;
-  background: rgb(12 12 14 / 0.99);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.04);
-}
-
+/* Onda de voz de Julia en el header */
 .header-julia__wave {
   height: 1.05rem;
   flex: 1;
   min-width: 0;
-}
-
-.header-julia__close {
-  display: inline-flex;
-  height: 1.75rem;
-  width: 1.75rem;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  color: rgb(255 255 255 / 0.7);
-  transition: color 0.2s ease, background-color 0.2s ease;
-}
-
-.header-julia__close:hover {
-  color: rgb(255 255 255);
-  background: rgb(255 255 255 / 0.08);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-ai-name-tag__ring,
-  .header-julia__ring {
-    animation: none;
-    inset: 0;
-    background: linear-gradient(135deg, #d4a017, #9b8cff);
-  }
-
-  .julia-ai-shell__beam {
-    animation: none;
-    background: linear-gradient(
-      135deg,
-      rgb(212 160 23 / 0.85),
-      transparent 40%,
-      transparent 60%,
-      rgb(245 230 184 / 0.55)
-    );
-  }
 }

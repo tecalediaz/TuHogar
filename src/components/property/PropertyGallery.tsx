@@ -3,20 +3,16 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useJuliaVoice } from '../../context/JuliaVoiceProvider'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
-import { CARD_RADIUS } from '../../lib/cardClass'
 import type { JuliaGalleryAction } from '../../lib/juliaActions'
 import type { Property } from '../../types/property'
+import { ExpandIcon } from '../ui/icons'
 import { PropertyLightbox } from './PropertyLightbox'
 
 const SLIDESHOW_MS = 2500
 const SLIDESHOW_MAX_PASSES = 2
 
-type PropertyGalleryProps = {
-  property: Property
-  title: string
-}
-
-export function PropertyGallery({ property, title }: PropertyGalleryProps) {
+/** Galería en paño: foto principal grande + hasta cuatro baldosas. Julia puede manejarla por voz. */
+export function PropertyGallery({ property, title }: { property: Property; title: string }) {
   const { t } = useTranslation()
   const { subscribeJuliaAction } = useJuliaVoice()
   const reduced = useReducedMotion()
@@ -51,7 +47,6 @@ export function PropertyGallery({ property, title }: PropertyGalleryProps) {
   const handleGalleryAction = useCallback(
     (action: JuliaGalleryAction) => {
       if (action.slug && action.slug !== property.slug) return
-
       switch (action.op) {
         case 'open':
           stopSlideshow()
@@ -71,9 +66,7 @@ export function PropertyGallery({ property, title }: PropertyGalleryProps) {
           break
         case 'goto':
           stopSlideshow()
-          if (typeof action.index === 'number' && action.index >= 0 && action.index < count) {
-            setActive(action.index)
-          }
+          if (typeof action.index === 'number' && action.index >= 0 && action.index < count) setActive(action.index)
           break
         case 'play':
           setLightboxOpen(true)
@@ -89,82 +82,76 @@ export function PropertyGallery({ property, title }: PropertyGalleryProps) {
     [count, property.slug, startSlideshow, stopSlideshow],
   )
 
-  useEffect(() => {
-    return subscribeJuliaAction((action) => {
-      if (action.type === 'gallery') handleGalleryAction(action)
-    })
-  }, [handleGalleryAction, subscribeJuliaAction])
+  useEffect(
+    () =>
+      subscribeJuliaAction((action) => {
+        if (action.type === 'gallery') handleGalleryAction(action)
+      }),
+    [handleGalleryAction, subscribeJuliaAction],
+  )
 
   useEffect(() => () => stopSlideshow(), [stopSlideshow])
 
-  const onManualChange = (index: number) => {
+  const open = (index: number) => {
     stopSlideshow()
     setActive(index)
-  }
-
-  const onManualOpen = () => {
-    stopSlideshow()
     setLightboxOpen(true)
   }
 
-  if (count === 0) {
-    return (
-      <div
-        className={clsx('relative aspect-[16/10] overflow-hidden bg-sand/45 ring-1 ring-edge', CARD_RADIUS)}
-        aria-hidden
-      />
-    )
-  }
+  if (count === 0) return <div className="aspect-[16/10] bg-sunk" aria-hidden />
+
+  const thumbs = images.slice(1, 5)
 
   return (
-    <div className="space-y-3">
+    <div className="pano relative lg:h-[min(72vh,640px)] lg:grid-cols-4 lg:grid-rows-2">
       <button
         type="button"
-        onClick={onManualOpen}
-        className={clsx(
-          'group relative block aspect-[16/10] w-full overflow-hidden bg-sand/45 ring-1 ring-edge',
-          CARD_RADIUS,
-        )}
-        aria-label={t('property.gallery.openLabel', { n: active + 1, count })}
+        onClick={() => open(0)}
+        className="group relative block aspect-[4/3] overflow-hidden bg-sunk lg:col-span-2 lg:row-span-2 lg:aspect-auto"
+        aria-label={t('property.gallery.openLabel', { n: 1, count })}
       >
         <img
-          src={images[active]}
-          alt={t('property.gallery.imageAlt', { title, n: active + 1, count })}
-          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-          loading="eager"
+          src={images[0]}
+          alt={t('property.gallery.imageAlt', { title, n: 1, count })}
+          className="h-full w-full object-cover transition-transform duration-[900ms] ease-[var(--ease-settle)] group-hover:scale-[1.03]"
+          fetchPriority="high"
         />
-        <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/25 via-transparent to-transparent opacity-0 transition group-hover:opacity-100" />
-        <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-ink/70 px-3 py-1.5 text-xs font-semibold text-ivory opacity-0 transition group-hover:opacity-100">
-          <ExpandIcon />
-          {t('property.gallery.expand')}
-        </span>
-        {count > 1 ? (
-          <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-ink/70 px-2.5 py-1 text-[11px] font-semibold tabular-nums text-ivory">
-            {t('property.gallery.counter', { n: active + 1, count })}
-          </span>
-        ) : null}
       </button>
-
-      {count > 1 ? (
-        <div className="flex gap-2 overflow-x-auto pb-1" aria-label={t('property.gallery.thumbnailsAria')}>
-          {images.map((src, i) => (
+      <div className="grid grid-cols-4 gap-[3px] lg:contents">
+        {thumbs.map((src, i) => {
+          const n = i + 2
+          const last = i === thumbs.length - 1 && count > 5
+          return (
             <button
               key={src}
               type="button"
-              onClick={() => onManualChange(i)}
-              onDoubleClick={onManualOpen}
-              className={clsx(
-                'relative h-16 w-24 shrink-0 overflow-hidden rounded-lg ring-2 transition',
-                i === active ? 'ring-gold' : 'ring-edge opacity-70 hover:opacity-100',
-              )}
-              aria-current={i === active}
-              aria-label={t('property.gallery.thumbnailLabel', { n: i + 1 })}
+              onClick={() => open(n - 1)}
+              className={clsx('group relative block aspect-square overflow-hidden bg-sunk lg:aspect-auto')}
+              aria-label={t('property.gallery.openLabel', { n, count })}
             >
-              <img src={src} alt="" className="h-full w-full object-cover" loading="lazy" draggable={false} />
+              <img
+                src={src}
+                alt={t('property.gallery.imageAlt', { title, n, count })}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-[900ms] ease-[var(--ease-settle)] group-hover:scale-[1.05]"
+              />
+              {last ? (
+                <span className="absolute inset-0 grid place-items-center bg-grafito/70 font-semibold text-on-dark">
+                  +{count - 5}
+                </span>
+              ) : null}
             </button>
-          ))}
-        </div>
-      ) : null}
+          )
+        })}
+      </div>
+      <button
+        type="button"
+        onClick={() => open(active)}
+        className="plate absolute bottom-3 right-3 z-10 hidden items-center gap-2 bg-tile px-3 py-2 text-[0.7rem] text-ink shadow-[var(--shadow-lift)] hover:bg-ground sm:inline-flex"
+      >
+        <ExpandIcon className="h-3.5 w-3.5" />
+        {t('property.gallery.all', { count })}
+      </button>
 
       {lightboxOpen ? (
         <PropertyLightbox
@@ -182,13 +169,5 @@ export function PropertyGallery({ property, title }: PropertyGalleryProps) {
         />
       ) : null}
     </div>
-  )
-}
-
-function ExpandIcon() {
-  return (
-    <svg aria-hidden className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M8 3H4a1 1 0 0 0-1 1v4M16 3h4a1 1 0 0 1 1 1v4M8 21H4a1 1 0 0 1-1-1v-4M16 21h4a1 1 0 0 0 1-1v-4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
   )
 }

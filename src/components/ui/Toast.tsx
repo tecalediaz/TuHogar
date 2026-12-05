@@ -13,8 +13,8 @@ export function Toast({
     <div
       role="status"
       className={clsx(
-        'fixed inset-x-4 bottom-4 z-[80] max-w-none rounded-2xl px-4 py-3.5 text-sm font-medium shadow-xl ring-1 ring-edge sm:inset-x-auto sm:bottom-6 sm:right-6 sm:max-w-sm sm:px-5 sm:py-4',
-        variant === 'success' && 'bg-chocolate text-cream ring-1 ring-gold/30',
+        'fixed inset-x-4 bottom-4 z-[80] max-w-none px-4 py-3.5 text-sm font-medium shadow-xl ring-1 ring-joint sm:inset-x-auto sm:bottom-6 sm:right-6 sm:max-w-sm sm:px-5 sm:py-4',
+        variant === 'success' && 'bg-grafito text-on-dark ring-1 ring-marca',
         variant === 'error' && 'bg-red-700 text-white',
       )}
     >
@@ -24,7 +24,7 @@ export function Toast({
           <button
             type="button"
             onClick={onClose}
-            className="shrink-0 rounded-md px-1 text-cream/90 hover:text-cream"
+            className="shrink-0 px-1 text-on-dark-2 hover:text-on-dark"
             aria-label="Cerrar"
           >
             ✕

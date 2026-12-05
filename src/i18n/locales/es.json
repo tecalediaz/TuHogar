@@ -1,32 +1,40 @@
 {
-  "lang": { "es": "ES", "en": "EN", "switch": "Idioma" },
+  "lang": {
+    "switch": "Idioma"
+  },
   "theme": {
-    "toggle": "Cambiar tema claro u oscuro",
     "light": "Modo claro",
     "dark": "Modo oscuro"
   },
   "brand": {
-    "tagline": "Alquileres con calidez y respaldo profesional",
-    "hours": "Lun a Vie 9:00–19:00 · Sáb 10:00–14:00"
+    "hours": "Lun a vie 9 a 19 h · Sáb 10 a 14 h"
   },
   "nav": {
     "home": "Inicio",
     "properties": "Propiedades",
     "contact": "Contacto",
-    "consult": "Consultar",
-    "consultNow": "Consultar ahora",
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
-    "close": "Cerrar",
     "main": "Principal",
-    "mobile": "Menú móvil"
+    "mobile": "Menú móvil",
+    "apartments": "Departamentos",
+    "ph": "PH",
+    "houses": "Casas",
+    "saved": "Guardados ({{count}})",
+    "scheduleVisit": "Agendar visita"
   },
   "footer": {
-    "nav": "Navegación",
-    "office": "Oficina",
-    "viewProperties": "Ver propiedades",
-    "copyright": "© {{year}} {{name}}",
-    "designedBy": "Sitio web creado y diseñado por"
+    "designedBy": "Diseño y desarrollo:",
+    "pitch": "Alquileres residenciales en CABA y GBA Norte. Cada propiedad, visitada y fotografiada antes de publicarse.",
+    "address": "Dirección",
+    "phone": "Teléfono",
+    "hours": "Horario",
+    "navLabel": "Mapa del sitio",
+    "explore": "Explorar",
+    "allProperties": "Todas las propiedades",
+    "saved": "Mis guardados",
+    "north": "GBA Norte",
+    "demoNote": "Todos los derechos reservados."
   },
   "a11y": {
     "skipToContent": "Saltar al contenido principal"
@@ -38,46 +46,6 @@
     "loading": "Cargando experiencia"
   },
   "hero": {
-    "eyebrow": "Alquileres en CABA y GBA",
-    "titleLead": "Encontrá tu próximo",
-    "titleAccent": "hogar",
-    "subtitle": "Filtrá por zona, tipo y ambientes. Visitas coordinadas, contratos claros y acompañamiento humano desde el primer clic.",
-    "searchAria": "Buscar propiedades en alquiler",
-    "searchZone": "¿Dónde?",
-    "searchType": "Tipo",
-    "searchRooms": "Ambientes",
-    "searchSubmit": "Buscar",
-    "searchFilterPlaceholder": "Escribí para filtrar…",
-    "searchNoResults": "Sin resultados",
-    "searchHint": "Precios demo entre ${{min}} y ${{max}} ARS/mes · Los filtros se guardan en la URL",
-    "popularLabel": "Búsquedas populares",
-    "chipApartments": "Departamentos",
-    "chipHouses": "Casas",
-    "chipBudgetMid": "Hasta $900k",
-    "chipBudgetHigh": "Desde $900k",
-    "quickPicksTitle": "Destacados para empezar",
-    "quickPicksSubtitle": "Propiedades seleccionadas con disponibilidad inmediata para visitar",
-    "quickPicksViewAll": "Ver todas",
-    "quickPicksAria": "Propiedades destacadas en el inicio",
-    "ctaProperties": "Ver propiedades",
-    "ctaContact": "Contactanos",
-    "imageAlt": "Llaves con llavero en forma de casa sobre madera",
-    "julia": {
-      "name": "Julia",
-      "badge": "Asistente IA",
-      "thinking": "Estoy buscando en el catálogo…",
-      "resultsLead": "Encontré {{count}} opciones para vos:",
-      "noResults": "No encontré coincidencias. Probá con una zona o tipo de vivienda.",
-      "close": "Cerrar resultados",
-      "clear": "Borrar búsqueda",
-      "placeholders": [
-        "Hola, soy Julia, tu asistente…",
-        "Uso inteligencia artificial para ayudarte",
-        "¿Buscás departamento o casa?",
-        "Decime una zona: Palermo, Recoleta…",
-        "Preguntame por ambientes o precio"
-      ]
-    },
     "voice": {
       "button": "Búsqueda por voz",
       "cancel": "Cancelar búsqueda por voz",
@@ -135,180 +103,180 @@
         "connection": "No pudimos conectar la voz con el servidor. Revisá tu conexión e intentá de nuevo.",
         "generic": "No pudimos abrir el micrófono. Intentá de nuevo."
       }
-    },
-    "spotlight": {
-      "eyebrow": "Destacado ahora",
-      "title": "Una propiedad cada momento",
-      "goTo": "Ver destacado {{n}}"
-    },
-    "typePicks": {
-      "title": "¿Qué estás buscando?",
-      "aria": "Elegí un tipo de propiedad"
-    },
-    "trust": {
-      "headline": "Mirá cada hogar en detalle",
-      "subline": "Explorá los ambientes con tecnología 360° antes de coordinar tu visita.",
-      "hint": "Arrastrá o deslizá para mirar alrededor",
-      "aria": "Recorrido virtual 360 grados del interior de una propiedad"
     }
-  },
-  "stats": {
-    "aria": "Estadísticas",
-    "rentals": "Alquileres",
-    "market": "En el mercado",
-    "satisfaction": "Satisfacción",
-    "yearsSuffix": " años"
-  },
-  "featured": {
-    "title": "Propiedades destacadas",
-    "aria": "Propiedades destacadas",
-    "viewAll": "Explorar todas las propiedades"
-  },
-  "services": {
-    "title": "Acompañamos cada etapa del alquiler",
-    "items": {
-      "0": {
-        "title": "Tasación y pricing",
-        "body": "Analizamos comparables reales para posicionar tu alquiler con competitividad y sin sorpresas."
-      },
-      "1": {
-        "title": "Visitas guiadas",
-        "body": "Coordinamos agendas, perfil de inquilino y recorrido seguro con acompañamiento profesional."
-      },
-      "2": {
-        "title": "Contratos claros",
-        "body": "Modelos actualizados, cláusulas explicadas y revisión jurídica básica para mayor tranquilidad."
-      },
-      "3": {
-        "title": "Asesoramiento integral",
-        "body": "Del primer contacto a la entrega de llaves: mudanza, servicios y checklist de habitabilidad."
-      }
-    }
-  },
-  "howItWorks": {
-    "title": "Tres pasos, un solo equipo",
-    "steps": {
-      "0": {
-        "title": "Buscá",
-        "body": "Filtrá por zona, tipo y presupuesto. Guardá tus favoritas para comparar."
-      },
-      "1": {
-        "title": "Visitá",
-        "body": "Coordinamos recorridos presenciales o virtuales con información precisa."
-      },
-      "2": {
-        "title": "Mudate",
-        "body": "Cerramos contrato, checklist de entrega y soporte en la mudanza."
-      }
-    }
-  },
-  "testimonials": {
-    "title": "Historias reales de mudanzas felices",
-    "view": "Ver testimonio {{n}}",
-    "items": {
-      "0": {
-        "name": "Lucía Fernández",
-        "role": "Inquilina · Palermo",
-        "quote": "La visita fue puntual, la ficha coincidía con la propiedad y el contrato se entendió a la primera. Muy profesional."
-      },
-      "1": {
-        "name": "Martín Acosta",
-        "role": "Propietario · Vicente López",
-        "quote": "En dos semanas tuvimos candidatos serios y cerramos con garantías sólidas. Excelente comunicación."
-      },
-      "2": {
-        "name": "Valentina Ríos",
-        "role": "Inquilina · Belgrano",
-        "quote": "Amamos el detalle en la descripción y las fotos reales. Nos ahorró tiempo y viajes innecesarios."
-      },
-      "3": {
-        "name": "Diego Peralta",
-        "role": "Inquilino · Nordelta",
-        "quote": "Proceso transparente, sin letra chica y con acompañamiento post firma. Recomiendo totalmente."
-      }
-    }
-  },
-  "cta": {
-    "title": "¿Listo para coordinar una visita?",
-    "body": "Contanos qué estás buscando. Respondemos en menos de 24 hs hábiles con opciones a medida.",
-    "primary": "Dejanos tu consulta",
-    "secondary": "Ver catálogo"
   },
   "home": {
-    "metaTitle": "{{brand}} · Alquileres premium en CABA y GBA",
-    "metaDescription": "Departamentos y casas en alquiler con visitas coordinadas, contratos claros y acompañamiento profesional.",
-    "carousel": {
-      "title": "Todas las propiedades",
-      "subtitle": "{{count}} alquileres disponibles para vos",
-      "aria": "Catálogo completo de propiedades en alquiler",
-      "viewAll": "Ver catálogo completo",
-      "viewAllHint": "{{count}} alquileres en total"
+    "metaTitle": "{{brand}} · Alquileres curados en Buenos Aires",
+    "metaDescription": "Departamentos, PH y casas en alquiler en CABA y GBA Norte. Fotos reales, expensas claras y el total del mes a la vista.",
+    "hero": {
+      "title": "Alquileres en Buenos Aires, elegidos uno por uno.",
+      "lead": "Visitamos cada propiedad antes de publicarla. Fotos reales, expensas claras y el total del mes a la vista desde el primer clic.",
+      "visitCta": "Coordiná una visita con el asesor del barrio"
+    },
+    "search": {
+      "formAria": "Buscar propiedades",
+      "zone": "Barrio",
+      "anyZone": "Todos los barrios",
+      "type": "Tipo",
+      "anyType": "Cualquier tipo",
+      "budget": "Alquiler hasta",
+      "anyBudget": "Sin tope",
+      "upTo": "Hasta {{amount}}",
+      "submit": "Buscar",
+      "juliaAria": "Contale a Julia qué estás buscando",
+      "juliaPlaceholder": "O contale a Julia: «2 ambientes en Palermo hasta 1,2 millones con mascota»",
+      "clear": "Borrar búsqueda",
+      "resultsAria": "Resultados de Julia",
+      "thinking": "Julia está buscando…",
+      "found_one": "Encontré {{count}} propiedad",
+      "found_other": "Encontré {{count}} propiedades",
+      "none": "No encontré coincidencias exactas. Probá con otro barrio o un tope más alto.",
+      "seeAll": "Ver resultados en el catálogo",
+      "juliaPlaceholderShort": "Contale a Julia qué buscás…"
+    },
+    "types": {
+      "title": "Tipos de propiedad",
+      "names": {
+        "departamento": "Departamentos",
+        "ph": "PH",
+        "casa": "Casas"
+      },
+      "count_one": "{{count}} en alquiler",
+      "count_other": "{{count}} en alquiler",
+      "from": "desde {{amount}}"
+    },
+    "latest": {
+      "title": "Recién publicadas",
+      "lead": "Cada ficha muestra alquiler, expensas y el total del mes. Sin sorpresas el día de la firma.",
+      "all": "Ver las {{count}} propiedades"
+    },
+    "zones": {
+      "title": "Por barrio",
+      "lead": "Trabajamos en los barrios que conocemos de memoria: cada uno con su asesor, su baldosa y sus calles favoritas.",
+      "count_one": "{{count}} propiedad",
+      "count_other": "{{count}} propiedades"
+    },
+    "process": {
+      "title": "Cómo se alquila con Hougar",
+      "lead": "Cuatro pasos, sin vueltas. Te acompañamos desde la primera visita hasta la entrega de llaves.",
+      "steps": [
+        {
+          "title": "Elegí con el total a la vista",
+          "body": "Alquiler y expensas sumados en cada ficha. Guardá las que te gusten y compará tranquilo."
+        },
+        {
+          "title": "Visitá en 48 horas",
+          "body": "Coordinamos la visita con un asesor del barrio, en el horario que te quede cómodo."
+        },
+        {
+          "title": "Presentá la garantía online",
+          "body": "Garantía propietaria o seguro de caución. Revisamos la documentación en el día."
+        },
+        {
+          "title": "Firmá y mudate",
+          "body": "Contrato digital y entrega de llaves con inventario fotográfico de la propiedad."
+        }
+      ]
+    },
+    "tour": {
+      "title": "Entrá antes de ir",
+      "lead": "Algunas propiedades tienen recorrido 360°. Girá el ambiente, mirá la luz y decidí si vale la visita.",
+      "hint": "Arrastrá la imagen para mirar alrededor",
+      "aria": "Recorrido 360° de un living"
+    },
+    "faq": {
+      "title": "Preguntas frecuentes",
+      "lead": "Lo que más nos consultan antes de alquilar. Si te queda una duda, escribinos.",
+      "contact": "Hacer una consulta",
+      "items": [
+        {
+          "q": "¿Qué necesito para alquilar?",
+          "a": "DNI, recibos de sueldo o constancia de ingresos de los últimos tres meses y una garantía. Si sos monotributista o autónomo, alcanza con tus últimas declaraciones."
+        },
+        {
+          "q": "¿Qué garantías aceptan?",
+          "a": "Garantía propietaria en CABA o GBA, o seguro de caución de las aseguradoras con las que trabajamos. Te ayudamos a cotizarlo el mismo día."
+        },
+        {
+          "q": "¿Cobran honorarios al inquilino?",
+          "a": "No. En Hougar los honorarios de la operación los paga el propietario. Vos pagás el depósito y el primer mes."
+        },
+        {
+          "q": "¿Cómo se ajusta el alquiler?",
+          "a": "Se pacta en cada contrato. La mayoría de nuestras propiedades ajusta cada tres o cuatro meses por IPC; el asesor te lo detalla antes de reservar."
+        },
+        {
+          "q": "¿Puedo ir con mascotas?",
+          "a": "Depende de la propiedad. Lo indicamos en cada ficha y podés filtrar por mascotas pidiéndoselo a Julia."
+        },
+        {
+          "q": "¿Cuánto tarda todo el proceso?",
+          "a": "Entre la visita y la firma suelen pasar entre 5 y 10 días hábiles, según la garantía y la disponibilidad de la propiedad."
+        }
+      ]
+    },
+    "cta": {
+      "title": "¿No encontraste lo que buscás?",
+      "lead": "Contanos barrio, ambientes y presupuesto. Te avisamos apenas entre algo que encaje, antes de publicarlo.",
+      "primary": "Dejar mi búsqueda"
     }
   },
   "properties": {
-    "metaTitle": "Propiedades · {{brand}}",
-    "metaDescription": "Catálogo de departamentos y casas en alquiler con mapa interactivo y filtros por zona y precio.",
-    "results_one": "{{count}} resultado",
-    "results_other": "{{count}} resultados",
-    "onMap": " en el mapa",
+    "metaTitle": "Propiedades en alquiler · {{brand}}",
+    "metaDescription": "Departamentos, PH y casas en alquiler en CABA y GBA Norte, con alquiler, expensas y total mensual a la vista.",
+    "results_one": "{{count}} propiedad",
+    "results_other": "{{count}} propiedades",
     "tabList": "Lista",
     "tabMap": "Mapa",
-    "tabAria": "Vista del catálogo",
-    "typeAll": "Todos",
-    "typeFilterAria": "Filtrar por tipo de propiedad",
+    "tabAria": "Vista",
+    "typeAll": "Todas",
+    "typeFilterAria": "Tipo de propiedad",
     "emptyTitle": "No hay propiedades con esos filtros",
-    "emptyBody": "Probá ampliar el rango de precio o limpiar la zona.",
-    "viewDetail": "Ver detalle"
-  },
-  "filters": {
-    "label": "Filtros",
-    "title": "Encontrá tu próximo alquiler",
-    "clear": "Limpiar",
-    "type": "Tipo",
-    "zone": "Zona",
+    "emptyBody": "Probá ampliar el presupuesto o quitar algún filtro. También podés dejarnos tu búsqueda y te avisamos.",
+    "title": "Propiedades en alquiler",
+    "titleZone": "Alquileres en {{zone}}",
+    "titleType": "{{type}} en alquiler",
+    "savedTitle": "Tus guardados",
     "rooms": "Ambientes",
+    "anyRooms": "Cualquiera",
+    "roomsOption_one": "{{count}} ambiente",
+    "roomsOption_other": "{{count}} ambientes",
     "sort": "Ordenar",
-    "priceMin": "Precio mín.",
-    "priceMax": "Precio máx.",
-    "priceUnit": "(ARS/mes)",
-    "all": "Todos",
-    "allZones": "Todas las zonas",
-    "typeApartment": "Departamento",
-    "typeHouse": "Casa",
-    "roomsStudio": "Monoambiente",
-    "roomsN": "{{n}} ambientes",
-    "rooms4plus": "4 o más",
     "sortRecent": "Más recientes",
-    "sortPriceAsc": "Precio menor",
-    "sortPriceDesc": "Precio mayor",
-    "urlNote": "Los filtros se reflejan en la URL para compartir resultados. Datos de demostración."
+    "sortPriceAsc": "Menor precio",
+    "sortPriceDesc": "Mayor precio",
+    "from": "Desde {{amount}}",
+    "savedOnly": "Solo guardados",
+    "removeFilter": "Quitar filtro {{label}}",
+    "clearAll": "Limpiar filtros",
+    "emptyContact": "Dejar mi búsqueda",
+    "savedEmptyTitle": "Todavía no guardaste propiedades",
+    "savedEmptyBody": "Tocá el corazón en cualquier ficha para guardarla acá y compararlas después.",
+    "seeSaved_one": "Ver tu propiedad guardada",
+    "seeSaved_other": "Ver tus {{count}} propiedades guardadas"
   },
   "property": {
     "typeApartment": "Depto",
     "typeApartmentFull": "Departamento",
     "typeHouse": "Casa",
-    "roomsShort": "{{rooms}} amb. · {{sqm}} m² · {{beds}} dorm.",
-    "perMonth": "/ mes",
+    "perMonth": "/mes",
     "breadcrumbHome": "Inicio",
     "breadcrumbProperties": "Propiedades",
-    "inquire": "Consultar por esta propiedad",
-    "backToList": "Volver al listado",
     "description": "Descripción",
     "location": "Ubicación aproximada",
-    "similarBadge": "Te puede interesar",
-    "similarTitle": "Propiedades similares",
-    "similarLink": "Ver catálogo completo",
+    "similarTitle": "También te pueden gustar",
+    "similarLink": "Ver todas",
     "gallery": {
       "openLabel": "Ampliar foto {{n}} de {{count}}",
       "imageAlt": "{{title}} — foto {{n}} de {{count}}",
       "counter": "{{n}} / {{count}}",
-      "expand": "Ampliar",
       "thumbnailsAria": "Miniaturas de la propiedad",
       "thumbnailLabel": "Ver foto {{n}}",
       "dialogLabel": "Galería de fotos de {{title}}",
       "close": "Cerrar galería",
       "next": "Foto siguiente",
-      "prev": "Foto anterior"
+      "prev": "Foto anterior",
+      "all": "Ver las {{count}} fotos"
     },
     "specs": {
       "sqm": "Superficie",
@@ -317,22 +285,50 @@
       "bathrooms": "Baños",
       "parking": "Cochera",
       "pets": "Mascotas",
-      "expenses": "Expensas",
       "yes": "Sí",
       "no": "No",
-      "petsAllowed": "Permitidas",
-      "na": "N/A"
-    }
+      "petsAllowed": "Permitidas"
+    },
+    "typePh": "PH",
+    "typePhFull": "PH",
+    "coverAlt": "{{title}}, en {{zone}}",
+    "noExpenses": "Sin expensas",
+    "roomsCount_one": "{{count}} amb.",
+    "roomsCount_other": "{{count}} amb.",
+    "bedsCount_one": "{{count}} dorm.",
+    "bedsCount_other": "{{count}} dorm.",
+    "bathsCount_one": "{{count}} baño",
+    "bathsCount_other": "{{count}} baños",
+    "availableNow": "Disponible ya",
+    "availableFrom": "Desde el {{date}}",
+    "save": "Guardar {{title}}",
+    "unsave": "Quitar {{title}} de guardados",
+    "saveShort": "Guardar",
+    "saved": "Guardada",
+    "share": "Compartir",
+    "linkCopied": "Link copiado",
+    "breadcrumbAria": "Ruta de navegación",
+    "amenities": "Comodidades",
+    "locationNote": "La dirección exacta se comparte al coordinar la visita.",
+    "scheduleVisit": "Agendar visita",
+    "callUs": "O llamanos",
+    "cost": {
+      "aria": "Costo mensual y contacto",
+      "title": "Costo mensual",
+      "rent": "Alquiler",
+      "expenses": "Expensas",
+      "total": "Total por mes",
+      "note": "Para entrar: depósito de un mes y primer mes de alquiler. Sin honorarios para el inquilino."
+    },
+    "totalPerMonth": "Total por mes",
+    "rentPlusExpenses": "{{rent}} + {{expenses}} de expensas"
   },
   "contact": {
-    "metaTitle": "Contacto · {{brand}}",
-    "metaDescription": "Enviá tu consulta sobre alquileres. Respondemos en menos de 24 hs hábiles.",
-    "badge": "Contacto",
-    "title": "Hablemos de tu próximo hogar",
-    "intro": "Completá el formulario con tu consulta.",
-    "office": "Oficina central",
-    "quickCall": "Llamar",
-    "quickEmail": "Email",
+    "metaTitle": "Contacto y visitas · {{brand}}",
+    "metaDescription": "Agendá una visita o hacé tu consulta sobre alquileres en CABA y GBA Norte. Respondemos en el día hábil.",
+    "title": "Agendá una visita",
+    "intro": "Contanos qué propiedad te interesa y cuándo podés ir. Un asesor del barrio te confirma día y horario.",
+    "office": "Oficina",
     "name": "Nombre y apellido",
     "email": "Email",
     "phone": "Teléfono",
@@ -342,10 +338,9 @@
     "message": "Mensaje",
     "submit": "Enviar consulta",
     "submitting": "Enviando…",
-    "success": "¡Listo! Te respondemos a la brevedad (demo sin envío real).",
     "successTitle": "¡Consulta enviada!",
-    "successSubtitle": "Recibimos tu mensaje. Te respondemos en menos de 24 hs hábiles.",
-    "successNote": "Demo: no se envía un email real.",
+    "successSubtitle": "Recibimos tu mensaje. Un asesor te escribe dentro del día hábil.",
+    "successNote": "Si es urgente, llamanos al +54 11 4000-0000.",
     "successClose": "Enviar otra consulta",
     "progress": {
       "title": "Estamos procesando tu consulta",
@@ -358,8 +353,23 @@
       "nameMin": "Ingresá al menos 2 caracteres",
       "email": "Email inválido",
       "phoneRequired": "Requerido",
-      "phoneMin": "Teléfono con al menos 10 dígitos",
       "messageMin": "Contanos un poco más (10 caracteres mín.)"
-    }
+    },
+    "formTitle": "Tus datos",
+    "aboutProperty": "Consulta por",
+    "perMonthTotal": "por mes",
+    "phoneLabel": "Teléfono",
+    "emailLabel": "Email",
+    "hoursLabel": "Horario",
+    "messagePlaceholder": "Contanos qué días y horarios te quedan cómodos para visitar.",
+    "privacy": "Usamos tus datos solo para responder esta consulta.",
+    "responseTime": "Respondemos dentro del mismo día hábil, por WhatsApp o email."
+  },
+  "notFound": {
+    "metaTitle": "Página no encontrada · {{brand}}",
+    "title": "Esta baldosa no está",
+    "body": "La página que buscás no existe o la propiedad ya se alquiló. Seguí buscando en el catálogo.",
+    "catalog": "Ver propiedades",
+    "home": "Ir al inicio"
   }
 }
